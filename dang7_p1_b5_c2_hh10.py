@@ -130,9 +130,7 @@ from mpl_toolkits.mplot3d import Axes3D  # Cần cho 3D
 def bt_dang7_p1_b5_c2_hh10(self):
             # Khai báo biến
             a=randint(1,20)
-            i=randint(-3,3)
-            if i==0:
-                i=randint(-3,3)
+            i=random.choice([1,2,3,-1,-2,-3])
             lis0=[30,45,60]
             g1=random.choice(lis0)
             g2=90-g1

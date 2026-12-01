@@ -132,9 +132,6 @@ def bt_dang4_p2_b2_c2_hh10(self):
             # 1. Random bộ chữ cái đỉnh của hình bình hành và tên giao điểm
             danh_sach_bo_dinh = [
                 ['A', 'B', 'C', 'D'],
-                ['M', 'N', 'P', 'Q'],
-                ['E', 'F', 'G', 'H'],
-                ['X', 'Y', 'Z', 'T']
             ]
             bo_dinh = random.choice(danh_sach_bo_dinh)
             giao_diem = random.choice(['O', 'I', 'K', 'H'])

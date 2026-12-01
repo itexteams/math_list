@@ -140,9 +140,9 @@ def bt_dang12_p1_b2_c2_hh10(self):
 
             oc=sqrt(a**2+a**2-2*a*a*cos(goc1_rad))
             kq=round(sqrt(a**2+a**2-2*a*a*cos(goc1_rad)),1)
-            kq1=round(sqrt(1+2*a**2+a**2-2*a*a*cos(goc1_rad)),1)
-            kq2=round(sqrt(2+a**2+a**2+2*a*a*cos(goc1_rad)),1)
-            kq3=round(sqrt(3+a**2+a**2+a*a*cos(goc1_rad)),1)
+            kq1=round(sqrt(10+2*a**2+a**2-2*a*a*cos(goc1_rad)),1)
+            kq2=round(sqrt(20+a**2+a**2+2*a*a*cos(goc1_rad)),1)
+            kq3=round(sqrt(30+a**2+a**2+a*a*cos(goc1_rad)),1)
 
             #Nội ung câu hỏi
             noidungcauhoi = ('''Có hai lực $\\overrightarrow{F_1}, \\overrightarrow{F_2}$ cùng tác động vào một vật tại điểm $O$, biết hai lực $\\overrightarrow{F_1}, \\overrightarrow{F_2}$ đều có cường độ là $%s$ (N) và hợp với nhau một góc $%s^\\circ$$zz$ Cường độ của lực tổng hợp mà vật đó phải chịu là\n'''
@@ -177,7 +177,7 @@ def bt_dang12_p1_b2_c2_hh10(self):
                         '\\draw (0$zz$5862122526714753,1$zz$6441177832024716) node[anchor=north west] {$\\overrightarrow{F_1}$}; \n'
                         '\\draw (1$zz$0760767312598688,-1$zz$0215243480500522) node[anchor=north west] {$\\overrightarrow{F_2}$}; \n'
                     '\\end{tikzpicture} \n'
-                        '\\end{center} \n'
+                        '\\end{center} '
 
                     'Giẳ sử $\\overrightarrow{F_1}=\\overrightarrow{OA}$ và $\\overrightarrow{F_2}=\\overrightarrow{OB}$$zz$\\\\\n'
                     'Theo quy tắc hình bình hành $\\overrightarrow{F_1}+\\overrightarrow{F_2}=\\overrightarrow{OA}+\\overrightarrow{OB}=\\overrightarrow{OC}$$zz$ \\\\ \n'

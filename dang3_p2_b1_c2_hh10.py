@@ -197,8 +197,8 @@ def bt_dang3_p2_b1_c2_hh10(self):
 
             ######################################################################## Thông hiểu ############################################
             # Các đáp án
-            th_da_1_d = '\\True Có $7$ vectơ cùng phương với vectơ $\\vec{BC}$'
-            th_da_1_s = 'Có $%s$ vectơ cùng phương với vectơ $\\vec{BC}$'%(latex(a))
+            th_da_1_d = '\\True Có $7$ vectơ khác vectơ-không có điểm đầu và điểm cuối được tạo từ các điểm đã cho cùng phương với vectơ $\\vec{BC}$'
+            th_da_1_s = 'Có $%s$ vectơ khác vectơ-không có điểm đầu và điểm cuối được tạo từ các điểm đã cho cùng phương với vectơ $\\vec{BC}$'%(latex(a))
             list_th_da_1=[th_da_1_d,th_da_1_s]
             th_da_1=random.choice(list_th_da_1)
 

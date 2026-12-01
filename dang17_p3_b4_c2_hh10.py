@@ -176,7 +176,7 @@ def bt_dang17_p3_b4_c2_hh10(self):
         xmax_g = math.ceil(bx_t + 1.0)
         ymax_g = math.ceil(dy_t + 1.0)
         tikz_code = (
-            '\n\n\\centerline{\\begin{tikzpicture}[line cap=round,line join=round,line width=1pt]\n'
+            '\\begin{center} \\begin{tikzpicture}[line cap=round,line join=round,line width=1pt]\n'
             '\\draw[dotted,line width=0.6pt] (-1,-1) grid (%s,%s);\n'
             '\\draw[->,line width=1pt] (-1.2,0)--(%s,0) node[below left] {$x$};\n'
             '\\draw[->,line width=1pt] (0,-1.2)--(0,%s) node[below left] {$y$};\n'
@@ -196,7 +196,7 @@ def bt_dang17_p3_b4_c2_hh10(self):
             '\\fill (C3) circle (1.6pt) node[below right] {$C_3$};\n'
             '\\fill (C4) circle (1.6pt) node[below right] {$C_4$};\n'
             '\\fill (C5) circle (1.6pt) node[above] {$C_5$};\n'
-            '\\end{tikzpicture}}\n\n'
+            '\\end{tikzpicture} \\end{center}'
         ) % (xmax_g, ymax_g, xmax_g + 0.4, ymax_g + 0.4, bx_t, bx_t, dy_t, dy_t, c_pts[0][0], c_pts[0][1], c_pts[1][0], c_pts[1][1], c_pts[2][0], c_pts[2][1], c_pts[3][0], c_pts[3][1], c_pts[4][0], c_pts[4][1], bx_t, L, bx_t, dy_t, dy_t, W)
         noidungcauhoi = fix_signs('''Để kéo đường dây điện băng qua một hồ hình chữ nhật $ABCD$ với độ dài $AB = %s\\,\\mathrm{m}$, $AD = %s\\,\\mathrm{m}$. Người ta dự định làm $5$ cột điện liên tiếp thẳng hàng và cách đều nhau. Cột thứ nhất nằm trên bờ $AB$ và cách đỉnh $A$ một khoảng bằng $%s\\,\\mathrm{m}$. Cột thứ năm nằm trên bờ $CD$ và cách đỉnh $C$ một khoảng bằng $%s\\,\\mathrm{m}$. Khoảng cách từ cột %s đến bờ $AD$ (tính theo đơn vị mét) bằng bao nhiêu?''' % (L, W, d1, d5, ten_cot[k]))
         lg_part1 = fix_signs('''Chọn hệ trục như hình vẽ $A(0; 0)$, $B(%s; 0)$, $C(%s; %s)$, $D(0; %s)$.''' % (L, L, W, W))

@@ -159,9 +159,9 @@ def bt_dang8_p1_b4_c2_hh10(self):
                                 ))
                 # Các đáp án
                 da_d = '\\True $\\left( %s; %s \\right)$' %(latex(x1-x2+x3), latex(y1-y2+y3))
-                da_s1 = '$\\left( %s; %s \\right)$' %(latex(x1-x2+x3+i), latex(y1-y2+y3))
-                da_s2 = '$\\left( %s; %s \\right)$' %(latex(x1-x2+x3), latex(y1-y2+y3+i))
-                da_s3 = '$\\left( %s; %s \\right)$' %(latex(x1-x2+x3-i), latex(y1-y2+y3))
+                da_s1 = '$\\left( %s; %s \\right)$' %(latex(x1-x2+x3+1), latex(y1-y2+y3))
+                da_s2 = '$\\left( %s; %s \\right)$' %(latex(x1-x2+x3), latex(y1-y2+y3+2))
+                da_s3 = '$\\left( %s; %s \\right)$' %(latex(x1-x2+x3-3), latex(y1-y2+y3))
                 # Đưa các đáp án vào 1 danh sách chọn ngẫu nhiên
                 list_1 = [da_d,da_s1,da_s2,da_s3]
                 random.shuffle(list_1)
