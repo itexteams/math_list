@@ -1,153 +1,204 @@
-import google.generativeai as genai
-from sympy.abc import x, y, z, t
 import sys
-import os
-from PyQt5.QtWidgets import (
-    QApplication, QWidget, QVBoxLayout, QPushButton, QLabel, QFileDialog, QMessageBox
-)
-from pdf2image import convert_from_path
-from math import degrees
-import openpyxl
-from openpyxl import Workbook
-from openpyxl.styles import Alignment, Font
-from openpyxl.utils import get_column_letter
-from sympy import simplify, collect
-from itertools import combinations
-import itertools
-from PyQt5.QtCore import QSettings
-import sys
-import os
-import platform
-import subprocess
+from PyQt5.QtWidgets import QApplication, QMainWindow, QTreeWidget, QTreeWidgetItem, QCheckBox, QFileDialog, QVBoxLayout, QTextEdit, QPushButton, QWidget, QLabel, QLineEdit, QDialog, QAction, QMessageBox
+from sympy import *
+from sympy.abc import x
+import sympy as sp
+from sympy import symbols, sqrt, evaluate, Subs, latex, Rational
+import random
+import math
+from sympy import Rational
+from fractions import Fraction as frac
+from random import randint
+from PyQt5.QtGui import QTextCursor
+from PyQt5.QtGui import QFont
 import hashlib
-import time
-from datetime import datetime, timedelta
-# Bổ sung các widget và core cho Splash Screen
-from PyQt5.QtWidgets import (
-    QApplication, QMainWindow, QWidget, QDialog, QLabel, QLineEdit, 
-    QPushButton, QComboBox, QCheckBox, QTextEdit, QVBoxLayout, 
-    QHBoxLayout, QGridLayout, QMessageBox, QColorDialog,
-    QSplashScreen, QProgressBar  # <-- BỔ SUNG 2 CÁI NÀY
-)
-from PyQt5.QtCore import Qt, QSettings, QThread, pyqtSignal  # <-- BỔ SUNG QThread, pyqtSignal
-from PyQt5.QtGui import QIcon, QPixmap, QFont
-from PyQt5.QtGui import QFont, QBrush, QColor
-from PyQt5.QtWidgets import (
-    QApplication, QMainWindow, QWidget, QVBoxLayout, QHBoxLayout,
-    QSplitter, QTreeWidget, QTreeWidgetItem, QTextEdit, QLabel, 
-    QSpacerItem, QSizePolicy, QStackedWidget, QPushButton, QCheckBox, QSpinBox,
-    QScrollArea  # <-- Thêm mục này vào đây
-)
-from PyQt5.QtWidgets import QCheckBox
-from PyQt5.QtGui import QPainter, QColor, QPen
-from PyQt5.QtCore import Qt, QPropertyAnimation, pyqtProperty
-from functools import wraps
-import re
 import uuid
-import json, base64
-from datetime import datetime
-from nacl.signing import VerifyKey
-from nacl.encoding import HexEncoder
-from nacl.exceptions import BadSignatureError
-### CÔNG CỤ
-import sys
-import numpy as np
-from PyQt5.QtWidgets import (
-    QApplication, QMainWindow, QPushButton, QDialog, 
-    QVBoxLayout, QHBoxLayout, QTabWidget, QWidget, 
-    QLabel, QSlider, QDoubleSpinBox, QGroupBox
-)
-from PyQt5.QtCore import Qt
-from matplotlib.backends.backend_qt5agg import FigureCanvasQTAgg as FigureCanvas
-from matplotlib.figure import Figure
-from mpl_toolkits.mplot3d import Axes3D  # Cần cho 3D
+import os
+from PyQt5.QtWidgets import QDialog, QVBoxLayout, QLabel, QLineEdit, QPushButton, QMessageBox
 
-
-def bt_dang17_p4_b1_c1_ds11(self):
-        # Khai báo biến
-        lisdang = ['1']
-        dang = random.choice(lisdang)
-        
-        if dang == '1':
-            # Random cot(alpha) = m/n
-            n = randint(1, 4)
-            m = randint(1, 5)
-            cot_val = Rational(m, n)
-            
-            # Random các hệ số của biểu thức A = (a*sin + b*cos) / (c*sin - d*cos)
-            while True:
-                a = randint(2, 6)
-                b = randint(2, 6)
-                c = randint(2, 6)
-                d = randint(2, 6)
-                
-                # Đảm bảo mẫu số sau khi rút gọn khác 0: c*n - d*m != 0
-                if c * n - d * m != 0:
-                    break
-                    
-            # Tính giá trị biểu thức A = (a + b*cot) / (c - d*cot)
-            A_val = (a + b * cot_val) / (c - d * cot_val)
-            
-            # Lấy tử số và mẫu số tối giản của A (đảm bảo b > 0)
-            tu_so = A_val.p
-            mau_so = A_val.q
-            
-            # Đáp án đúng là tổng a + b (lưu ý: tu_so có thể âm)
-            kq_dung = tu_so + mau_so
-            
-            # Định dạng đáp án đúng bằng LaTeX
-            du = ['$%s$' % (latex(kq_dung))]
-            da = random.choice(du)
-            
-            # Tạo các phương án nhiễu (không trùng với đáp án đúng)
-            s = set()
-            while len(s) < 3:
-                # Nới rộng khoảng random và bỏ điều kiện sai > 0 để tránh treo máy
-                sai = kq_dung + randint(-10, 10) 
-                if sai != kq_dung:
-                    s.add('$%s$' % (latex(sai)))
-                        
-            s = list(s)
-            das1 = s[0]
-            das2 = s[1]
-            das3 = s[2]
-            
-            # Hiển thị số dưới dạng phân số lượng giác đẹp mắt
-            cot_str = '\\frac{%s}{%s}' % (latex(m), latex(n)) if n > 1 else latex(m)
-            
-            # Câu hỏi yêu cầu tính tổng a + b
-            noidungcauhoi = ('''Cho $\\cot \\alpha = %s$. Biết giá trị của biểu thức $A = \\frac{%s\\sin \\alpha + %s\\cos \\alpha}{%s\\sin \\alpha - %s\\cos \\alpha} = \\frac{a}{b}$ (với $\\frac{a}{b}$ là phân số tối giản và $b > 0$). Tính tổng $a + b$.'''
-                             % (cot_str, latex(a), latex(b), latex(c), latex(d)))
-                             
-            # Các đáp án
-            da_d = ('\\True ' + str(da))
-            da_s1 = str(das1)
-            da_s2 = str(das2) 
-            da_s3 = str(das3) 
-            
-            # Đưa các đáp án vào 1 danh sách chọn ngẫu nhiên
-            list_1 = [da_d, da_s1, da_s2, da_s3]
-            random.shuffle(list_1)
-            
-            # Nội dung lời giải chi tiết từng bước (đã fix lỗi rớt dòng ở phần dấu trừ)
-            loigiai = ('''Vì $\\cot \\alpha = %s$ nên $\\sin \\alpha \\neq 0$. \\\\
-Chia cả tử số và mẫu số của biểu thức $A$ cho $\\sin \\alpha$, ta được: \\\\
-- $A = \\frac{%s + %s\\cot \\alpha}{%s - %s\\cot \\alpha}$. \\\\
-Thay $\\cot \\alpha = %s$ vào biểu thức trên, ta được: \\\\
-- $A = \\frac{%s + %s \\cdot %s}{%s - %s \\cdot %s} = \\frac{%s}{%s} = \\frac{%s}{%s}$. \\\\
-Vì $\\frac{%s}{%s}$ là phân số tối giản và có mẫu số dương nên ta chọn $a = %s$ và $b = %s$. \\\\
-Vậy tổng $a + b = %s + %s = %s$.'''
-                       % (cot_str, latex(a), latex(b), latex(c), latex(d), cot_str,
-                          latex(a), latex(b), cot_str, latex(c), latex(d), cot_str,
-                          latex(a + b * cot_val), latex(c - d * cot_val), latex(tu_so), latex(mau_so),
-                          latex(tu_so), latex(mau_so), latex(tu_so), latex(mau_so),
-                          latex(tu_so), latex(mau_so), latex(kq_dung)))
-
-        # Xuất câu trắc nghiệm
-        content = ('\\begin{minipage}{\\textwidth} \n'
-                   '\\begin{ex}\n' + str(noidungcauhoi) + '\n' +
-                   '\\loigiai{' + str(loigiai) + '}\n'
-                   '\\end{ex}\n'
-                   '\\end{minipage} \n\n')
-        
-        return content
+def bt_dang17_p2_b2_c4_ds10(self):
+    # Khai báo biến
+    x = symbols('x')
+    
+    # Random các thông số thực tế cho cổng Parabol sao cho số liệu đẹp
+    while True:
+        half_W = random.choice([4, 5, 6])  # Nửa chiều rộng chân cổng (m)
+        W = 2 * half_W  # Khoảng cách hai chân cổng (m)
+        h_real = random.choice([9, 10, 12, 15, 16])  # Chiều cao đỉnh cổng (m)
+        d = Rational(1, 2)  # Khoảng cách từ điểm đo đến chân cổng (0.5 m)
+        x0 = half_W - d
+    
+        # Phương trình parabol: y = a*x^2 + h_real, qua (half_W, 0) => a = -h_real / (half_W^2)
+        a_coef = Rational(-h_real, half_W**2)
+        y0 = a_coef * (x0**2) + h_real
+    
+        # Đảm bảo y0 là số thập phân hữu hạn đẹp (tối đa 2 chữ số thập phân)
+        if (y0 * 100).is_integer and y0 > 0:
+            break
+    
+    # Kết quả bạn An tính sai lệch 1m so với thực tế
+    h_an = h_real - 1 if random.choice([True, False]) else h_real + 1
+    y0_float = float(y0)
+    parabola_func = a_coef * x**2 + h_real
+    
+    # Độ cao cắt ngang cổng để tính bề rộng thông thủy (Vận dụng cao)
+    h_cut = Rational(3 * h_real, 4)
+    width_cut = half_W
+    
+    # Nội dung câu hỏi
+    noidungcauhoi = ('''Một cổng chào có dạng hình parabol, khoảng cách giữa hai chân cổng trên mặt đất là $%s\\text{ m}$. Chọn hệ trục tọa độ $Oxy$ sao cho gốc $O$ là trung điểm của đoạn thẳng nối hai chân cổng, trục $Ox$ nằm trên mặt đất và trục $Oy$ hướng thẳng đứng lên trên (đơn vị trên mỗi trục là mét). Người ta đo được chiều cao của cổng tại điểm trên mặt đất cách một chân cổng $0{,}5\\text{ m}$ là $%s\\text{ m}$. Bạn An dựa vào số liệu này và tính được chiều cao của cổng (tính từ mặt đất đến đỉnh cổng) là $%s\\text{ m}$.''' % (latex(W), str(y0_float).replace('.', '{,}'), latex(h_an)))
+    
+    ######################################################################## Nhận biết ############################################
+    # Các đáp án
+    nb_da_1_d = '\\True Trong hệ trục tọa độ đã chọn, tọa độ hai chân cổng là $A(-%s; 0)$ và $B(%s; 0)$' % (latex(half_W), latex(half_W))
+    nb_da_1_s = 'Trong hệ trục tọa độ đã chọn, tọa độ hai chân cổng là $A(0; 0)$ và $B(%s; 0)$' % (latex(W))
+    list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
+    nb_da_1 = random.choice(list_nb_da_1)
+    
+    # Đưa các đáp án vào 1 danh sách chọn ngẫu nhiên
+    list_nb_1 = [nb_da_1]
+    
+    # Nội dung lời giải
+    loigiai_nb_1 = ('''Vì gốc tọa độ $O$ là trung điểm đoạn nối hai chân cổng và khoảng cách giữa hai chân cổng là $%s\\text{ m}$ nên hai chân cổng nằm trên trục $Ox$ và đối xứng qua $O$, có tọa độ là $A(-%s; 0)$ và $B(%s; 0)$.''' % (latex(W), latex(half_W), latex(half_W)))
+    
+    # Đưa các lời giải vào danh sách lời giải
+    list_nb_2 = [loigiai_nb_1]
+    
+    # Kết hợp các đáp án và lời giải vào cùng một danh sách
+    combined_nb = list(zip(list_nb_1, list_nb_2))
+    
+    # Xáo trộn danh sách kết hợp
+    random.shuffle(combined_nb)
+    
+    # Tách lại danh sách đã xáo trộn thành các danh sách đáp án và lời giải
+    shuffled_answers_nb, shuffled_solutions_nb = zip(*combined_nb)
+    
+    ######################################################################## Thông hiểu ############################################
+    # Các đáp án
+    th_da_1_d = '\\True Điểm nằm trên cổng ứng với vị trí cách chân cổng $0{,}5\\text{ m}$ có tọa độ là $M\\left(%s; %s\\right)$' % (latex(x0), str(y0_float).replace('.', '{,}'))
+    th_da_1_s = 'Điểm nằm trên cổng ứng với vị trí cách chân cổng $0{,}5\\text{ m}$ có tọa độ là $M\\left(0{,}5; %s\\right)$' % (str(y0_float).replace('.', '{,}'))
+    list_th_da_1 = [th_da_1_d, th_da_1_s]
+    th_da_1 = random.choice(list_th_da_1)
+    
+    # Đưa các đáp án vào 1 danh sách chọn ngẫu nhiên
+    list_th_1 = [th_da_1]
+    
+    # Nội dung lời giải
+    loigiai_th_1 = ('''Vị trí trên mặt đất cách một chân cổng $0{,}5\\text{ m}$ sẽ cách gốc tọa độ $O$ một khoảng là $%s - 0{,}5 = %s\\text{ m}$. Do đó điểm tương ứng trên parabol có tọa độ là $M\\left(%s; %s\\right)$.''' % (latex(half_W), str(float(x0)).replace('.', '{,}'), latex(x0), str(y0_float).replace('.', '{,}')))
+    
+    # Đưa các lời giải vào danh sách lời giải
+    list_th_2 = [loigiai_th_1]
+    
+    # Kết hợp các đáp án và lời giải vào cùng một danh sách
+    combined_th = list(zip(list_th_1, list_th_2))
+    
+    # Xáo trộn danh sách kết hợp
+    random.shuffle(combined_th)
+    
+    # Tách lại danh sách đã xáo trộn thành các danh sách đáp án và lời giải
+    shuffled_answers_th, shuffled_solutions_th = zip(*combined_th)
+    
+    ######################################################################## Vận dụng ############################################
+    # Các đáp án
+    vd_da_1_s = '\\True Chiều cao thực tế của cổng parabol là $%s\\text{ m}$, do đó kết quả bạn An tính được là không chính xác' % (latex(h_real))
+    vd_da_1_d = 'Chiều cao thực tế của cổng parabol đúng bằng $%s\\text{ m}$ như bạn An đã tính' % (latex(h_an))
+    list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
+    vd_da_1 = random.choice(list_vd_da_1)
+    
+    # Đưa các đáp án vào 1 danh sách chọn ngẫu nhiên
+    list_vd_1 = [vd_da_1]
+    
+    # Nội dung lời giải
+    loigiai_vd_1 = ('''Parabol có trục đối xứng là $Oy$ nên có phương trình dạng $y = ax^2 + c$ ($a < 0$). \\\\ Vì parabol đi qua $B(%s; 0)$ và $M\\left(%s; %s\\right)$ nên ta có hệ phương trình: $\\begin{cases} %sa + c = 0 \\\\ \\left(%s\\right)^2 a + c = %s \\end{cases} \\Leftrightarrow \\begin{cases} a = %s \\\\ c = %s \\end{cases}$. \\\\ Vậy chiều cao của cổng là $c = %s\\text{ m}$, nên kết quả $%s\\text{ m}$ của bạn An là không chính xác.''' % (latex(half_W), latex(x0), str(y0_float).replace('.', '{,}'), latex(half_W**2), latex(x0), str(y0_float).replace('.', '{,}'), latex(a_coef), latex(h_real), latex(h_real), latex(h_an)))
+    
+    # Đưa các lời giải vào danh sách lời giải
+    list_vd_2 = [loigiai_vd_1]
+    
+    # Kết hợp các đáp án và lời giải vào cùng một danh sách
+    combined_vd = list(zip(list_vd_1, list_vd_2))
+    
+    # Xáo trộn danh sách kết hợp
+    random.shuffle(combined_vd)
+    
+    # Tách lại danh sách đã xáo trộn thành các danh sách đáp án và lời giải
+    shuffled_answers_vd, shuffled_solutions_vd = zip(*combined_vd)
+    
+    ######################################################################## Vận dụng cao ############################################
+    # Các đáp án
+    vdc_da_1_s = '\\True Ở độ cao $%s\\text{ m}$ so với mặt đất, bề rộng theo phương ngang của cổng là $%s\\text{ m}$' % (str(float(h_cut)).replace('.', '{,}'), latex(width_cut))
+    vdc_da_1_d = 'Ở độ cao $%s\\text{ m}$ so với mặt đất, bề rộng theo phương ngang của cổng là $%s\\text{ m}$' % (str(float(h_cut)).replace('.', '{,}'), str(float(Rational(half_W, 2))).replace('.', '{,}'))
+    list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
+    vdc_da_1 = random.choice(list_vdc_da_1)
+    
+    # Đưa các đáp án vào 1 danh sách chọn ngẫu nhiên
+    list_vdc_1 = [vdc_da_1]
+    
+    # Nội dung lời giải
+    loigiai_vdc_1 = ('''Phương trình của parabol là $y = %s$. \\\\ Tại độ cao $y = %s\\text{ m}$, ta có: $%s = %s \\Leftrightarrow x^2 = %s \\Leftrightarrow x = \\pm %s$. \\\\ Vậy bề rộng của cổng ở độ cao này là $2 \\cdot %s = %s\\text{ m}$.''' % (latex(parabola_func), str(float(h_cut)).replace('.', '{,}'), latex(parabola_func), latex(h_cut), latex(Rational(half_W**2, 4)), latex(Rational(half_W, 2)), latex(Rational(half_W, 2)), latex(width_cut)))
+    
+    # Đưa các lời giải vào danh sách lời giải
+    list_vdc_2 = [loigiai_vdc_1]
+    
+    # Kết hợp các đáp án và lời giải vào cùng một danh sách
+    combined_vdc = list(zip(list_vdc_1, list_vdc_2))
+    
+    # Xáo trộn danh sách kết hợp
+    random.shuffle(combined_vdc)
+    
+    # Tách lại danh sách đã xáo trộn thành các danh sách đáp án và lời giải
+    shuffled_answers_vdc, shuffled_solutions_vdc = zip(*combined_vdc)
+    
+    def count_true_answers(answers):
+        return sum('\\True' in ans for ans in answers)
+    
+    # Lặp đến khi đáp án có từ 1 đến 3 đúng
+    while True:
+        nb_da_1 = random.choice(list_nb_da_1)
+        th_da_1 = random.choice(list_th_da_1)
+        vd_da_1 = random.choice(list_vd_da_1)
+        vdc_da_1 = random.choice(list_vdc_da_1)
+    
+        answers = [nb_da_1, th_da_1, vd_da_1, vdc_da_1]
+        true_count = count_true_answers(answers)
+    
+        if 1 <= true_count <= 3:
+            break
+    
+    # Gán lại vào list
+    list_nb_1 = [nb_da_1]
+    list_th_1 = [th_da_1]
+    list_vd_1 = [vd_da_1]
+    list_vdc_1 = [vdc_da_1]
+    
+    combined_nb = list(zip(list_nb_1, list_nb_2))
+    combined_th = list(zip(list_th_1, list_th_2))
+    combined_vd = list(zip(list_vd_1, list_vd_2))
+    combined_vdc = list(zip(list_vdc_1, list_vdc_2))
+    
+    random.shuffle(combined_nb)
+    random.shuffle(combined_th)
+    random.shuffle(combined_vd)
+    random.shuffle(combined_vdc)
+    
+    shuffled_answers_nb, shuffled_solutions_nb = zip(*combined_nb)
+    shuffled_answers_th, shuffled_solutions_th = zip(*combined_th)
+    shuffled_answers_vd, shuffled_solutions_vd = zip(*combined_vd)
+    shuffled_answers_vdc, shuffled_solutions_vdc = zip(*combined_vdc)
+    
+    # Xuất câu hỏi với đáp án và lời giải đã được xáo trộn
+    content = ('\\begin{minipage}{\\textwidth} \n'
+    '\\begin{ex}\n' + str(noidungcauhoi) + '\n'
+    '\\choiceTFn \n'
+    '{' + str(shuffled_answers_nb[0]) + '}\n'
+    '{' + str(shuffled_answers_th[0]) + '}\n'
+    '{' + str(shuffled_answers_vd[0]) + '}\n'
+    '{' + str(shuffled_answers_vdc[0]) + '}\n'
+    '\\loigiai{ \n'
+    '\\begin{enumEX}[a)]{1} \n'
+    '\\item ' + str(shuffled_solutions_nb[0]) + '\n'
+    '\\item ' + str(shuffled_solutions_th[0]) + '\n'
+    '\\item ' + str(shuffled_solutions_vd[0]) + '\n'
+    '\\item ' + str(shuffled_solutions_vdc[0]) + '\n'
+    '\\end{enumEX}} \n'
+    '\\end{ex}\n \\end{minipage}\n\n')       
+return content
