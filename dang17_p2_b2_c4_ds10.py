@@ -201,4 +201,4 @@ def bt_dang17_p2_b2_c4_ds10(self):
     '\\item ' + str(shuffled_solutions_vdc[0]) + '\n'
     '\\end{enumEX}} \n'
     '\\end{ex}\n \\end{minipage}\n\n')       
-return content
+    return content
