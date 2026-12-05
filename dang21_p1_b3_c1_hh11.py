@@ -173,7 +173,7 @@ def bt_dang21_p1_b3_c1_hh11(self):
             '$(ABC)$',
             '$(ABD)$',
             '$(AMN)$',
-            '$(ACD)$'
+            '$(AND)$'
         ]
 
         das1 = random.choice(s)
@@ -230,7 +230,7 @@ def bt_dang21_p1_b3_c1_hh11(self):
 
         s = [
             '$(ABC)$',
-            '$(ACD)$',
+            '$(AMB)$',
             '$(AMN)$',
             '$(ABD)$'
         ]

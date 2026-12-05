@@ -128,24 +128,25 @@ from mpl_toolkits.mplot3d import Axes3D  # Cần cho 3D
 
 
 def bt_dang29_p1_b3_c1_hh11(self):
-    # Dạng 3: I là trung điểm AB, M = BD giao CI, K thuộc SD sao cho SK = 1/2 KD => MK // (SAB)
     lisdang = ['1', '2', '3']
     dang = random.choice(lisdang)
 
     if dang == '1':
+        # I là trung điểm BC, M = BD giao AI (trọng tâm tam giác ABC) => BM = 1/2 MD
+        # K thuộc SD sao cho SK = 1/2 KD => MK // SB => MK // (SBC)
         canh_day = 'BC'
         doan1 = 'BD'
         doan2 = 'AI'
         canh_ben = 'SD'
+        ti_le_k = 'SK = \\frac{1}{2}KD'
         tam_giac = 'ABC'
         duong_cheo = 'BD'
+        ti_le_m = 'BM = \\frac{1}{2}MD'
         canh_song_song = 'SB'
         mp_song_song = '(SBC)'
 
-        # Đáp án đúng
         da = '$MK // %s$' % (mp_song_song)
 
-        # Tập hợp các phương án gây nhiễu
         s = [
             '$MK // (ABCD)$',
             '$MK // (SBD)$',
@@ -161,21 +162,17 @@ def bt_dang29_p1_b3_c1_hh11(self):
         s.remove(das2)
         das3 = random.choice(s)
 
-        # Câu hỏi
-        noidungcauhoi = ('''Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thoi tâm $O$. Gọi $I$ là trung điểm của $%s$, $K$ thuộc cạnh $%s$ sao cho $SK = \\frac{1}{2}KD$. $M$ là giao điểm của $%s$ và $%s$. Tìm khẳng định đúng trong các khẳng định sau?'''
-                         % (canh_day, canh_ben, doan1, doan2))
+        noidungcauhoi = ('''Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thoi tâm $O$. Gọi $I$ là trung điểm của $%s$, $K$ thuộc cạnh $%s$ sao cho $%s$. $M$ là giao điểm của $%s$ và $%s$. Tìm khẳng định đúng trong các khẳng định sau?'''
+                         % (canh_day, canh_ben, ti_le_k, doan1, doan2))
 
-        # Các đáp án
         da_d = ('\\True ' + str(da))
         da_s1 = str(das1)
         da_s2 = str(das2)
         da_s3 = str(das3)
 
-        # Đưa các đáp án vào danh sách chọn ngẫu nhiên
         list_1 = [da_d, da_s1, da_s2, da_s3]
         random.shuffle(list_1)
 
-        # Nội dung lời giải kèm hình vẽ TikZ
         loigiai = ('''\\begin{center}
     \\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
     \\coordinate (A) at (0,0);
@@ -200,29 +197,34 @@ def bt_dang29_p1_b3_c1_hh11(self):
     \\fill (K) circle (1pt) node[above right] {$K$};
     \\end{tikzpicture}
     \\end{center}
-    Có điểm $M$ là trọng tâm của tam giác $%s$ và $O$ là trung điểm của $%s$ nên $BM = \\frac{1}{2}MD$.\\\\
-    Theo giả thiết ta có $SK = \\frac{1}{2}KD$.\\\\
+    Trong tam giác $%s$, hai đường trung tuyến $AI$ và $BO$ cắt nhau tại $M$ nên $M$ là trọng tâm của tam giác $%s$.\\\\
+    Suy ra $BM = \\frac{2}{3}BO$, mà $O$ là trung điểm của $%s$ ($BO = \\frac{1}{2}BD$) nên $BM = \\frac{1}{3}BD$, hay $%s$.\\\\
+    Theo giả thiết ta có $%s$. Xét tam giác $SBD$ có $\\frac{DM}{DB} = \\frac{DK}{DS} = \\frac{2}{3}$ nên $MK // %s$.\\\\
     Do đó $\\begin{cases} MK // %s \\\\ %s \\subset %s \\\\ MK \\not\\subset %s \\end{cases} \\Rightarrow MK // %s$.\\\\
     Vậy $MK // %s$.'''
-                   % (tam_giac, duong_cheo, canh_song_song, canh_song_song, mp_song_song, mp_song_song, mp_song_song, mp_song_song))
+                   % (tam_giac, tam_giac, duong_cheo, ti_le_m, ti_le_k, canh_song_song, canh_song_song, canh_song_song, mp_song_song, mp_song_song, mp_song_song, mp_song_song))
 
     elif dang == '2':
+        # I là trung điểm CD, M = AC giao DI (trọng tâm tam giác ACD) => CM = 1/2 MA
+        # K thuộc SC sao cho SK = 1/2 KC => MK // SA => MK // (SAD)
         canh_day = 'CD'
         doan1 = 'AC'
         doan2 = 'DI'
-        canh_ben = 'SB'
+        canh_ben = 'SC'
+        ti_le_k = 'SK = \\frac{1}{2}KC'
         tam_giac = 'ACD'
         duong_cheo = 'AC'
-        canh_song_song = 'SD'
-        mp_song_song = '(SCD)'
+        ti_le_m = 'CM = \\frac{1}{2}MA'
+        canh_song_song = 'SA'
+        mp_song_song = '(SAD)'
 
         da = '$MK // %s$' % (mp_song_song)
 
         s = [
             '$MK // (ABCD)$',
-            '$MK // (SBD)$',
+            '$MK // (SAC)$',
             '$MK // (SBC)$',
-            '$MK // (SAB)$'
+            '$MK // (SCD)$'
         ]
         if da in s:
             s.remove(da)
@@ -233,8 +235,8 @@ def bt_dang29_p1_b3_c1_hh11(self):
         s.remove(das2)
         das3 = random.choice(s)
 
-        noidungcauhoi = ('''Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thoi tâm $O$. Gọi $I$ là trung điểm của $%s$, $K$ thuộc cạnh $%s$ sao cho $SK = \\frac{1}{2}KB$. $M$ là giao điểm của $%s$ và $%s$. Tìm khẳng định đúng trong các khẳng định sau?'''
-                         % (canh_day, canh_ben, doan1, doan2))
+        noidungcauhoi = ('''Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thoi tâm $O$. Gọi $I$ là trung điểm của $%s$, $K$ thuộc cạnh $%s$ sao cho $%s$. $M$ là giao điểm của $%s$ và $%s$. Tìm khẳng định đúng trong các khẳng định sau?'''
+                         % (canh_day, canh_ben, ti_le_k, doan1, doan2))
 
         da_d = ('\\True ' + str(da))
         da_s1 = str(das1)
@@ -254,7 +256,7 @@ def bt_dang29_p1_b3_c1_hh11(self):
     \\coordinate (O) at (intersection of A--C and B--D);
     \\coordinate (I) at ($(C)!0.5!(D)$);
     \\coordinate (M) at (intersection of A--C and D--I);
-    \\coordinate (K) at ($(S)!0.3333!(B)$);
+    \\coordinate (K) at ($(S)!0.3333!(C)$);
     \\draw[line width=1pt] (S)--(A)--(B)--(C)--(S)--(B) (S)--(C);
     \\draw[line width=1pt, dashed] (A)--(D)--(C) (S)--(D) (A)--(C) (B)--(D) (D)--(I) (M)--(K);
     \\fill (A) circle (1pt) node[left] {$A$};
@@ -265,22 +267,27 @@ def bt_dang29_p1_b3_c1_hh11(self):
     \\fill (O) circle (1pt) node[above] {$O$};
     \\fill (I) circle (1pt) node[right] {$I$};
     \\fill (M) circle (1pt) node[below] {$M$};
-    \\fill (K) circle (1pt) node[left] {$K$};
+    \\fill (K) circle (1pt) node[right] {$K$};
     \\end{tikzpicture}
     \\end{center}
-    Có điểm $M$ là trọng tâm của tam giác $%s$ và $O$ là trung điểm của $%s$ nên $DM = \\frac{1}{2}MB$.\\\\
-    Theo giả thiết ta có $SK = \\frac{1}{2}KB$.\\\\
+    Trong tam giác $%s$, hai đường trung tuyến $DI$ và $DO$ cắt nhau tại $M$ nên $M$ là trọng tâm của tam giác $%s$.\\\\
+    Suy ra $CM = \\frac{2}{3}CO$, mà $O$ là trung điểm của $%s$ ($CO = \\frac{1}{2}AC$) nên $CM = \\frac{1}{3}AC$, hay $%s$.\\\\
+    Theo giả thiết ta có $%s$. Xét tam giác $SAC$ có $\\frac{AM}{AC} = \\frac{AK}{AS} = \\frac{2}{3}$ nên $MK // %s$.\\\\
     Do đó $\\begin{cases} MK // %s \\\\ %s \\subset %s \\\\ MK \\not\\subset %s \\end{cases} \\Rightarrow MK // %s$.\\\\
     Vậy $MK // %s$.'''
-                   % (tam_giac, duong_cheo, canh_song_song, canh_song_song, mp_song_song, mp_song_song, mp_song_song, mp_song_song))
+                   % (tam_giac, tam_giac, duong_cheo, ti_le_m, ti_le_k, canh_song_song, canh_song_song, canh_song_song, mp_song_song, mp_song_song, mp_song_song, mp_song_song))
 
     elif dang == '3':
+        # I là trung điểm AB, M = AC giao BI (trọng tâm tam giác ABC) => AM = 1/2 MC
+        # K thuộc SC sao cho SK = 1/2 KC => MK // SA => MK // (SAB)
         canh_day = 'AB'
-        doan1 = 'BD'
-        doan2 = 'CI'
-        canh_ben = 'SD'
-        tam_giac = 'ABD'
-        duong_cheo = 'BD'
+        doan1 = 'AC'
+        doan2 = 'BI'
+        canh_ben = 'SC'
+        ti_le_k = 'SK = \\frac{1}{2}KC'
+        tam_giac = 'ABC'
+        duong_cheo = 'AC'
+        ti_le_m = 'AM = \\frac{1}{2}MC'
         canh_song_song = 'SA'
         mp_song_song = '(SAB)'
 
@@ -288,7 +295,7 @@ def bt_dang29_p1_b3_c1_hh11(self):
 
         s = [
             '$MK // (ABCD)$',
-            '$MK // (SBD)$',
+            '$MK // (SAC)$',
             '$MK // (SBC)$',
             '$MK // (SCD)$'
         ]
@@ -301,8 +308,8 @@ def bt_dang29_p1_b3_c1_hh11(self):
         s.remove(das2)
         das3 = random.choice(s)
 
-        noidungcauhoi = ('''Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thoi tâm $O$. Gọi $I$ là trung điểm của $%s$, $K$ thuộc cạnh $%s$ sao cho $SK = \\frac{1}{2}KD$. $M$ là giao điểm của $%s$ và $%s$. Tìm khẳng định đúng trong các khẳng định sau?'''
-                         % (canh_day, canh_ben, doan1, doan2))
+        noidungcauhoi = ('''Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thoi tâm $O$. Gọi $I$ là trung điểm của $%s$, $K$ thuộc cạnh $%s$ sao cho $%s$. $M$ là giao điểm của $%s$ và $%s$. Tìm khẳng định đúng trong các khẳng định sau?'''
+                         % (canh_day, canh_ben, ti_le_k, doan1, doan2))
 
         da_d = ('\\True ' + str(da))
         da_s1 = str(das1)
@@ -321,10 +328,10 @@ def bt_dang29_p1_b3_c1_hh11(self):
     \\coordinate (S) at (1.5,3.5);
     \\coordinate (O) at (intersection of A--C and B--D);
     \\coordinate (I) at ($(A)!0.5!(B)$);
-    \\coordinate (M) at (intersection of B--D and C--I);
-    \\coordinate (K) at ($(S)!0.3333!(D)$);
+    \\coordinate (M) at (intersection of A--C and B--I);
+    \\coordinate (K) at ($(S)!0.3333!(C)$);
     \\draw[line width=1pt] (S)--(A)--(B)--(C)--(S)--(B) (S)--(C);
-    \\draw[line width=1pt, dashed] (A)--(D)--(C) (S)--(D) (A)--(C) (B)--(D) (C)--(I) (M)--(K);
+    \\draw[line width=1pt, dashed] (A)--(D)--(C) (S)--(D) (A)--(C) (B)--(D) (B)--(I) (M)--(K);
     \\fill (A) circle (1pt) node[left] {$A$};
     \\fill (B) circle (1pt) node[below] {$B$};
     \\fill (C) circle (1pt) node[right] {$C$};
@@ -333,14 +340,15 @@ def bt_dang29_p1_b3_c1_hh11(self):
     \\fill (O) circle (1pt) node[above] {$O$};
     \\fill (I) circle (1pt) node[left] {$I$};
     \\fill (M) circle (1pt) node[below] {$M$};
-    \\fill (K) circle (1pt) node[above right] {$K$};
+    \\fill (K) circle (1pt) node[right] {$K$};
     \\end{tikzpicture}
     \\end{center}
-    Có điểm $M$ là trọng tâm của tam giác $%s$ và $O$ là trung điểm của $%s$ nên $BM = \\frac{1}{2}MD$.\\\\
-    Theo giả thiết ta có $SK = \\frac{1}{2}KD$.\\\\
+    Trong tam giác $%s$, hai đường trung tuyến $BI$ và $BO$ cắt nhau tại $M$ nên $M$ là trọng tâm của tam giác $%s$.\\\\
+    Suy ra $AM = \\frac{2}{3}AO$, mà $O$ là trung điểm của $%s$ ($AO = \\frac{1}{2}AC$) nên $AM = \\frac{1}{3}AC$, hay $%s$.\\\\
+    Theo giả thiết ta có $%s$. Xét tam giác $SAC$ có $\\frac{CM}{CA} = \\frac{CK}{CS} = \\frac{2}{3}$ nên $MK // %s$.\\\\
     Do đó $\\begin{cases} MK // %s \\\\ %s \\subset %s \\\\ MK \\not\\subset %s \\end{cases} \\Rightarrow MK // %s$.\\\\
     Vậy $MK // %s$.'''
-                   % (tam_giac, duong_cheo, canh_song_song, canh_song_song, mp_song_song, mp_song_song, mp_song_song, mp_song_song))
+                   % (tam_giac, tam_giac, duong_cheo, ti_le_m, ti_le_k, canh_song_song, canh_song_song, canh_song_song, mp_song_song, mp_song_song, mp_song_song, mp_song_song))
 
     # Xuất câu trắc nghiệm
     content = ('\\begin{minipage}{\\textwidth} \n'

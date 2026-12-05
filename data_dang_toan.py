@@ -1255,6 +1255,7 @@ dang_p3_b2_c4_ds10 = [
     (35, "[0D42CV35] Ứng dụng: Tính chiều cao của dây cáp cầu treo"),
 ]
 dang_p4_b2_c4_ds10 = [
+    (74, "[0D42DV74] Kỹ năng: Khảo sát vẽ đồ thị hàm số y=ax^2+bx+c"),
     (49, "[0D42DT49] Đồ thị: Tìm tọa độ giao điểm của parabol và đường thẳng"),
     (50, "[0D42DT50] Đồ thị: Tìm tọa độ giao điểm của 2 parabol"),
     (1, "[0D42DV01] Đồ thị: Xác định hàm số biết đồ thị đi qua ba điểm"),
@@ -5272,6 +5273,7 @@ dang_p4_b1_c4_ds11 = [
     (27, "[1D41DV27] Giới hạn chứa căn thức: Tính giới hạn (sqrt(n+a)-sqrt(n+b))/sqrt(n+c)"),
     (47, "[1D41DV47] Nhân lượng liên hợp: Tính giới hạn sqrt(a)-b"),
     (48, "[1D41DV48] Nhân lượng liên hợp: Tính giới hạn a-sqrt(b)"),
+    (49, "[1D41DV49] Nhân lượng liên hợp: Tính giới hạn [3]sqrt(a)-b"),
     (24, "[1D41DV24] Nhân lượng liên hợp: Tính giới hạn sqrt(n)(sqrt(an+b)-sqrt(cn+d))"),
     (25, "[1D41DV25] Nhân lượng liên hợp: Tính giới hạn n(sqrt(an^2+b)-sqrt(cn^2+d))"),
     (28, "[1D41DV28] Nhân lượng liên hợp: Tính giới hạn (3sqrt(an+b)-3sqrt(cn+d))"),
