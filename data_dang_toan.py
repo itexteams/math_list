@@ -8669,6 +8669,8 @@ dang_p3_b2_c2_ds12 = [
     (8, "[2D22CV08] Độ lệch chuẩn: Tốc độ bóng của cú giao bóng bàn"),
     (9, "[2D22CV09] Độ lệch chuẩn: Thống kê lượng mưa"),
     (10, "[2D22CV10] Độ lệch chuẩn: Thống kê lượng điện tiêu thụ hàng tháng"),
+    (16, "[2D22CV16] Độ lệch chuẩn: Tính sai số tương đối của độ lệch chuẩn"),
+    (17, "[2D22CV17] Độ lệch chuẩn: Cho số liệu chứa tham số. Tìm độ lệch chuẩn"),
 ]
 
 dang_p4_b2_c2_ds12 = [

@@ -163,7 +163,7 @@ def bt_dang14_p4_b3_c1_hh12(self):
         len_BC_str = sp.latex(sp.sqrt(BC_x**2 + BC_y**2 + BC_z**2))
         len_AD_str = sp.latex(sp.Rational(k_num, k_den) * sp.sqrt(BC_x**2 + BC_y**2 + BC_z**2))
         area_str = sp.latex(sp.simplify(sp.Rational(1, 2) * sp.sqrt(AB_x**2 + AB_y**2 + AB_z**2) * (sp.Rational(k_num, k_den) + 1) * sp.sqrt(BC_x**2 + BC_y**2 + BC_z**2)))
-        noidungcauhoi = f"Trong không gian $Oxyz$, cho hình thang $ABCD$ vuông tại $A$ và $B$. Biết ba đỉnh $A({xA}; {yA}; {zA}), B({xB}; {yB}; {zB}), C({xC}; {yC}; {zC})$ và hình thang $ABCD$ có diện tích bằng ${area_str}$. Giả sử đỉnh $D(a; b; c)$, tính $a + b + c$."
+        noidungcauhoi = f"Trong không gian $Oxyz$, cho hình thang $ABCD$ vuông tại $A$ và $B$. Biết ba đỉnh $A({xA}; {yA}; {zA})$, $B({xB}; {yB}; {zB})$, $C({xC}; {yC}; {zC})$ và hình thang $ABCD$ có diện tích bằng ${area_str}$. Giả sử đỉnh $D(a; b; c)$, tính $a + b + c$."
         loigiai = f"Ta có $\\overrightarrow{{AB}} = ({AB_x}; {AB_y}; {AB_z}) \\Rightarrow |\\overrightarrow{{AB}}| = {len_AB_str}; \\overrightarrow{{BC}} = ({BC_x}; {BC_y}; {BC_z}) \\Rightarrow |\\overrightarrow{{BC}}| = {len_BC_str}$.\\\\\n"
         loigiai += f"Theo giả thiết $ABCD$ là hình thang vuông tại $A$ và $B$ và có diện tích bằng ${area_str}$ nên\\\\\n"
         loigiai += f"$\\frac{{1}}{{2}}AB(AD + BC) = {area_str} \\Leftrightarrow \\frac{{1}}{{2}}.{len_AB_str}.(AD + {len_BC_str}) = {area_str} \\Rightarrow AD = {len_AD_str} \\Rightarrow AD = {sp.latex(k)}BC$.\\\\\n"
