@@ -175,10 +175,10 @@ def bt_dang16_p1_b3_c1_hh11(self):
         da = '$%s$ cắt $(%s)$' % (d1, mp)
 
         s = [
-            '$%s$ không thể cắt $(%s)$' % (d1, mp),
+            '$%s$ không cắt $(%s)$' % (d1, mp),
             '$%s // (%s)$ hoặc $%s \\subset (%s)$' % (d1, mp, d1, mp),
-            '$%s$ có thể song song với $(%s)$' % (d1, mp),
-            '$%s$ có thể nằm trong $(%s)$' % (d1, mp)
+            '$%s$ song song với $(%s)$' % (d1, mp),
+            '$%s$ nằm trong $(%s)$' % (d1, mp)
         ]
 
         das1 = random.choice(s)

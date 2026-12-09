@@ -6965,7 +6965,7 @@ dang_p3_b3_c1_hh11 = [
     (4, "[1H13CV04] Kỹ năng: Tìm số mặt phẳng song song với một đường và số đường song song với một mặt"),
     (6, "[1H13CV06] Kỹ năng: Cho tứ diện ABCD. Tính độ dài cạnh"),
     (10, "[1H13CV10] Kỹ năng: Cho hình chóp S.ABCD. Biết tỉ số, tính k"),
-    (17, "[1H13CV10] Kỹ năng: Cho tứ diện ABCD. Tính diện tích tam giác AMN"),
+    (17, "[1H13CV17] Kỹ năng: Cho tứ diện ABCD. Tính diện tích tam giác AMN"),
 ]
 
 dang_p4_b3_c1_hh11 = [

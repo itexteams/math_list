@@ -125,7 +125,7 @@ from PyQt5.QtCore import Qt
 from matplotlib.backends.backend_qt5agg import FigureCanvasQTAgg as FigureCanvas
 from matplotlib.figure import Figure
 from mpl_toolkits.mplot3d import Axes3D  # Cần cho 3D
-
+from decimal import Decimal, ROUND_HALF_UP
 
 def bt_dang17_p3_b3_c1_hh11(self):
     # Khai báo biến
@@ -138,6 +138,7 @@ def bt_dang17_p3_b3_c1_hh11(self):
 
         # Các giá trị hình học tương ứng
         mn_exact = Rational(2 * a_val, 3)
+        mg_exact = Rational(a_val, 3)
         bm_exact = Rational(a_val, 3)
 
         # Tính toán diện tích tam giác AMN
@@ -151,8 +152,8 @@ def bt_dang17_p3_b3_c1_hh11(self):
         # B4: Điều chỉnh các phương án sai không trùng với đáp án đúng
         s_set = set()
         offsets = [Decimal('0.3'), Decimal('-0.3'), Decimal('0.5'), Decimal('-0.5'),
-                   Decimal('0.7'), Decimal('-0.7'), Decimal('1.0'), Decimal('-1.0'),
-                   Decimal('1.2'), Decimal('-1.2'), Decimal('1.5'), Decimal('-1.5')]
+                Decimal('0.7'), Decimal('-0.7'), Decimal('1.0'), Decimal('-1.0'),
+                Decimal('1.2'), Decimal('-1.2'), Decimal('1.5'), Decimal('-1.5')]
         for off in offsets:
             val = kq_dec + off
             if val > 0 and val != kq_dec:
@@ -178,7 +179,7 @@ def bt_dang17_p3_b3_c1_hh11(self):
 
         # B1 & B2: Đề bài
         noidungcauhoi = ('''Cho tứ diện đều $ABCD$ cạnh $%s$, $G$ là trọng tâm tam giác $BDC$. Mặt phẳng qua $A, G$ và song song với $BC$ cắt $DB, DC$ lần lượt tại $M, N$. Diện tích tam giác $AMN$ bằng bao nhiêu? (kết quả làm tròn đến hàng phần chục).'''
-                         % (latex(a_val)))
+                        % (latex(a_val)))
 
         # Hình vẽ TikZ vẽ 100% như ảnh cung cấp, nét 1pt, điểm 1pt, màu black
         tikz_code = '''\\begin{center}
@@ -191,8 +192,8 @@ def bt_dang17_p3_b3_c1_hh11(self):
         \\coordinate (N) at ($(D)!0.667!(C)$);
         \\coordinate (G) at ($(M)!0.5!(N)$);
         \\coordinate (E) at ($(B)!0.5!(C)$);
-        \\draw[line width=1pt] (D)--(A)--(B)--(D)--(C)--(D) (D)--(M) (M)--(A) (M)--(G)--(N);
-        \\draw[line width=1pt, dashed] (A)--(C) (A)--(N) (A)--(G) (D)--(E);
+        \\draw[line width=1pt] (D)--(A)--(B)--(D)--(C)--(D) (D)--(M) (M)--(A) (M)--(G)--(N) (B)--(C) (D)--(E);
+        \\draw[line width=1pt, dashed] (A)--(C) (A)--(N) (A)--(G);
         \\fill (D) circle (1pt) node[above left] {$D$};
         \\fill (A) circle (1pt) node[below left] {$A$};
         \\fill (B) circle (1pt) node[below] {$B$};
@@ -205,6 +206,7 @@ def bt_dang17_p3_b3_c1_hh11(self):
 
         # Biểu thức tính toán chi tiết cho lời giải
         val_am_squared = Rational(7 * a_val**2, 9)
+        val_mg_squared = Rational(a_val**2, 9)
         val_ag_squared = Rational(6 * a_val**2, 9)
         am_expr = sp.sqrt(val_am_squared)
         ag_expr = sp.sqrt(val_ag_squared)
@@ -213,19 +215,30 @@ def bt_dang17_p3_b3_c1_hh11(self):
     Gọi $(\\alpha)$ là mặt phẳng qua $A, G$ và song song với $BC$. \\\\
     Vì $(\\alpha)$ và $(BCD)$ có $G$ chung, $(\\alpha) // BC$, $BC \\subset (BCD)$ nên giao tuyến của $(\\alpha)$ và $(BCD)$ là đường thẳng đi qua $G$ và song song với $BC$ cắt $DB, DC$ lần lượt tại $M, N$. \\\\
     Vì tứ diện $ABCD$ đều cạnh $%s$, $G$ là trọng tâm tam giác $BDC$ nên: \\\\
-    $MN = \\frac{2}{3} BC = \\frac{2 \\cdot %s}{3} = %s, BM = \\frac{%s}{3} = %s$. \\\\
-    $AM = AN = \\sqrt{%s^2 + %s^2 - 2 \\cdot %s \\cdot %s \\cdot \\cos 60^\\circ} = %s, AG = %s$. \\\\
-    Vậy diện tích tam giác $AMN$ là: $S = \\frac{1}{2} \\cdot AG \\cdot MN = \\frac{1}{2} \\cdot %s \\cdot %s = %s \\approx %s$.'''
-                   % (tikz_code,
-                      latex(a_val),
-                      latex(a_val), latex(mn_exact), latex(a_val), latex(bm_exact),
-                      latex(a_val), latex(bm_exact), latex(a_val), latex(bm_exact), latex(am_expr), latex(ag_expr),
-                      latex(ag_expr), latex(mn_exact), latex(s_exact), kq))
-    dapan='\\shortans[0]{$%s$}\n'%(kq)
+    $\\dfrac{DM}{DB} = \\dfrac{DN}{DC} = \\dfrac{DG}{DE} = \\dfrac{2}{3}$ (với $E$ là trung điểm $BC$). \\\\
+    Suy ra $MN = \\dfrac{2}{3} BC = \\dfrac{2 \\cdot %s}{3} = %s$ và $BM = CN = \\dfrac{%s}{3} = %s$. \\\\
+    Xét $\\triangle ABM$ và $\\triangle ACN$ có $AB = AC = %s$, $BM = CN = %s$, $\\widehat{ABM} = \\widehat{ACN} = 60^\\circ$ nên $\\triangle ABM = \\triangle ACN$ (c.g.c), suy ra $AM = AN$. \\\\
+    Áp dụng định lí côsin trong tam giác $ABM$, ta có: \\\\
+    $AM = AN = \\sqrt{AB^2 + BM^2 - 2 \\cdot AB \\cdot BM \\cdot \\cos 60^\\circ} = \\sqrt{%s^2 + \\left(%s\\right)^2 - 2 \\cdot %s \\cdot %s \\cdot \\dfrac{1}{2}} = %s$. \\\\
+    Vì tam giác $AMN$ cân tại $A$ và $G$ là trung điểm của $MN$ nên $AG \\perp MN$ và $MG = \\dfrac{MN}{2} = %s$. \\\\
+    Áp dụng định lí Pythagore trong tam giác $AGM$ vuông tại $G$, ta có: \\\\
+    $AG = \\sqrt{AM^2 - MG^2} = \\sqrt{\\left(%s\\right)^2 - \\left(%s\\right)^2} = \\sqrt{%s - %s} = \\sqrt{%s} = %s$. \\\\
+    Vậy diện tích tam giác $AMN$ là: $S = \\dfrac{1}{2} \\cdot AG \\cdot MN = \\dfrac{1}{2} \\cdot %s \\cdot %s = %s \\approx %s$.'''
+                % (tikz_code,
+                    latex(a_val),
+                    latex(a_val), latex(mn_exact), latex(a_val), latex(bm_exact),
+                    latex(a_val), latex(bm_exact),
+                    latex(a_val), latex(bm_exact), latex(a_val), latex(bm_exact), latex(am_expr),
+                    latex(mg_exact),
+                    latex(am_expr), latex(mg_exact), latex(val_am_squared), latex(val_mg_squared), latex(val_ag_squared), latex(ag_expr),
+                    latex(ag_expr), latex(mn_exact), latex(s_exact), kq))
+
+    dapan = '\\shortans[0]{$%s$}\n' % (kq)
+
     # Xuất câu trắc nghiệm
     content = ('\\begin{minipage}{\\textwidth} \n'
-               '\\begin{ex}\n' + str(noidungcauhoi) +dapan+
-               '\\loigiai{' + str(loigiai) + '}\n'
-               '\\end{ex}\n \\end{minipage} \n\n')
+            '\\begin{ex}\n' + str(noidungcauhoi) + dapan +
+            '\\loigiai{' + str(loigiai) + '}\n'
+            '\\end{ex}\n \\end{minipage} \n\n')
     return content
 
