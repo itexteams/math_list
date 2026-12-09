@@ -213,11 +213,6 @@ def bt_dang31_p4_b2_c4_ds10(self):
             # Xuất câu trắc nghiệm
             content = ('\\begin{minipage}{\\textwidth} \n'
                 '\\begin{ex}\n'+ str(noidungcauhoi)+ '\n'
-                '\\choice \n'
-                '{'+str(list_1[0])+'}\n'
-                '{'+str(list_1[1])+'}\n'
-                '{'+str(list_1[2])+'}\n'
-                '{'+str(list_1[3])+'}\n'
                 '\\loigiai{'+str(loigiai)+'}\n'
                 '\\end{ex}\n \\end{minipage} \n\n')
 

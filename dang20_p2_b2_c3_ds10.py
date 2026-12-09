@@ -61,7 +61,7 @@ def bt_dang20_p2_b2_c3_ds10(self):
             med_val = full_sorted[5]
             # Số nhân viên có số hợp đồng lớn hơn trung vị med_val
             count_bonus = sum(1 for v in full_sorted if v > med_val)
-            if med_val == mode_val and count_bonus == 5:
+            if med_val == mode_val and count_bonus == 4:
                 break
     
     str_known_9 = format_list_num(known_9)

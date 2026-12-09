@@ -19,7 +19,9 @@ from decimal import Decimal, ROUND_HALF_UP
 
 def bt_dang24_p2_b2_c3_ds10(self):
     def format_dec(val):
-        s = str(val).rstrip('0').rstrip('.')
+        s = str(val)
+        if '.' in s:
+            s = s.rstrip('0').rstrip('.')
         if s == '':
             s = '0'
         return s.replace('.', ',')
@@ -44,7 +46,7 @@ def bt_dang24_p2_b2_c3_ds10(self):
         x6 = x5 + random.randint(2, 3)
         x7 = x6 + random.randint(2, 3)
         x8 = x7 + random.randint(2, 3)
-        x9 = x8 + random.randint(3, 5)
+        x9 = x8 + random.randint(6, 22)
         
         data = [x1, x2, x3, x4, x5, x6, x7, x8, x9]
         sum_9 = sum(data)
@@ -82,7 +84,7 @@ def bt_dang24_p2_b2_c3_ds10(self):
     wrong_mean_val = mean_val + random.choice([-1, 1])
     wrong_diff_mean_str = format_dec(diff_mean_dec + Decimal('0.25'))
     wrong_m_example = x5 - 1
-    wrong_k_str = format_dec(k_dec + Decimal('1'))
+    wrong_k_str = str(int(k_dec) + 1)
     
     # Nội dung câu hỏi
     noidungcauhoi = ('''Cho mẫu số liệu gồm $9$ số thực đã sắp xếp không giảm: %s.''' % (str_data))
