@@ -29,13 +29,7 @@ def bt_dang24_p2_b2_c3_ds10(self):
     def format_list_num(lst):
         return '; '.join('$' + str(v) + '$' for v in lst)
     
-    # Random 9 số nguyên dương tăng dần: x1 < x2 < x3 < x4 < x5 < x6 < x7 < x8 < x9
-    # Điều kiện giống bài mẫu:
-    # - Tổng 9 số chia hết cho 9 => số trung bình mean_val nguyên
-    # - Tổng (x1 + x9) > 2 * mean_val sao cho khi xóa x1 và x9 thì số trung bình mới giảm một lượng thập phân đẹp (chia hết cho 0,25)
-    # - x6 - x5 >= 2 để khi bổ sung m >= x6, trung vị mới của 10 số là (x5 + x6)/2 đẹp và m có thể nhận giá trị > x6
-    # - Khi thêm hai số bằng nhau k (k thuộc N) để mẫu 11 số có số trung bình bằng đúng trung vị mới và cùng bằng x5:
-    #   Tổng 11 số = 11 * x5 => 2k = 11 * x5 - sum_9. Chọn 11 * x5 - sum_9 là số lẻ dương (k = ... ,5 không thuộc N)
+
     while True:
         x5 = random.randint(14, 20)
         x4 = x5 - random.randint(1, 2)

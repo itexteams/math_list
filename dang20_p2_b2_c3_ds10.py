@@ -77,7 +77,7 @@ def bt_dang20_p2_b2_c3_ds10(self):
         wrong_count_bonus = count_bonus - 1
     
     # Nội dung câu hỏi
-    noidungcauhoi = ('''Số hợp đồng ký được trong quý I của $11$ nhân viên phòng kinh doanh được thống kê như sau (trong đó có hai nhân viên mới vào làm nên số liệu được kí hiệu là $a$ và $b$, với $a, b \\in \\mathbb{N}$ và $%s \\le a \\le b$): \\\\ %s; $a$; $b$. \\\\ Biết rằng số hợp đồng trung bình mỗi nhân viên ký được là $%s$ hợp đồng và mẫu số liệu trên có duy nhất một mốt là $%s$.''' % (x3, str_known_9, mean_val, mode_val))
+    noidungcauhoi = ('''Số hợp đồng ký được trong quý I của $11$ nhân viên phòng kinh doanh được thống kê như sau (trong đó có hai nhân viên mới vào làm nên số liệu được kí hiệu là $a$ và $b$, với $a, b \\in \\mathbb{N}$ và $%s \\le a \\le b$): \\begin{center} %s; $a$; $b$. \\end{center} Biết rằng số hợp đồng trung bình mỗi nhân viên ký được là $%s$ hợp đồng và mẫu số liệu trên có duy nhất một mốt là $%s$.''' % (x3, str_known_9, mean_val, mode_val))
     
     ######################################################################## Nhận biết ############################################
     
