@@ -766,6 +766,7 @@ dang_p3_b2_c3_ds10 = [
     (25, "[0D32CV25] Kỹ năng: Tính điểm trung bình thực tế"),
     (26, "[0D32CV26] Kỹ năng: Giá trị nhỏ nhất có thể đạt được của tổng tất cả các số liệu"),
     (27, "[0D32CV27] Kỹ năng: Tính khoảng tứ phân vị thực tế sau khi đã chỉnh sai số"),
+    (28, "[0D32CV28] Kỹ năng: Cho trước Trung vị ($M_e$) hoặc Tứ phân vị ($Q_1$), tìm ẩn số $x$ để tính Số trung bình"),
 ]
 dang_p4_b2_c3_ds10 = [
     (1, "[0D32DT01] Số trung bình: Tìm số trung bình của dãy số liệu"),
@@ -864,10 +865,13 @@ dang_p3_b3_c3_ds10 = [
     (2, "[0D33CN02] Khoảng biến thiên: Thời gian sử dụng điều hòa"),
     (9, "[0D33CT09] Khoảng tứ phân vị: Khoảng tứ phân vị (không bảng)"),            
     (3, "[0D33CV03] Khoảng tứ phân vị: Thời gian hoàn thành công việc"),
+    (12, "[0D33CV12] Khoảng tứ phân vị: Dãy số liệu liệt kê trực tiếp chứa hai tham số x, y"),
     (4, "[0D33CT04] Phương sai: Phương sai của dãy số liệu"),
     (6, "[0D33CV06] Phương sai: Lượng nước sinh hoạt tiêu thụ"),
     (5, "[0D33CT05] Độ lệch chuẩn: Độ lệch chuẩn của dãy số liệu"),
     (7, "[0D33CV07] Độ lệch chuẩn: Sản lượng chè thu hoạch"),
+    (11, "[0D33CV11] Độ lệch chuẩn: Bảng tần số không ghép nhóm khuyết hai tần số $x, y$ tính Độ lệch chuẩn $s$"),
+    (13, "[0D33CV13] Độ lệch chuẩn: Bài toán thực tế về độ ổn định/sai lệch khi loại bỏ hoặc thêm số liệu ngoại lai"),
     (8, "[0D33CT08] Giá trị bất thường: Giá trị bất thường của dãy số liệu"),
     (10, "[0D33CV10] Kỹ năng: Thời gian hoàn thành bài thi chạy bộ của các thí sinh"),
 ]
