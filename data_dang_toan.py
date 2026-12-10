@@ -3240,7 +3240,16 @@ dang_p3_b5_c2_hh10 = [
     (7, "[0H25CT07] Góc: Cho tam giác vuông. Tìm góc của hai vectơ"),            
     (3, "[0H25CV03] Góc: Tính số đo góc của tam giác"),
     (13, "[0H25CV13] Góc: Cho độ dài và tích vô hướng hai vectơ. Tìm cosin của góc giữa hai vetơ được biểu diễn qua hai vectơ đã cho"),
+    (14, "[0H25CV14] Kỹ năng: Biết tọa độ 2 đỉnh và trọng tâm, tìm tọa độ trực tâm của tam giác"),
+    (15, "[0H25CV15] Kỹ năng: Cho đoạn thẳng, điểm thỏa mãn tỷ lệ, trọng tâm, tính tích độ dài"),
+    (16, "[0H25CV16] Kỹ năng: Cho tam giác đều, các điểm thỏa mãn tỷ lệ, xác định tham số để vecto vuông góc"),
+    (17, "[0H25CV17] Kỹ năng: Cho tọa độ 3 điểm, tìm độ dài nhỏ nhất của biểu thức tổng hiệu vecto"),
+    (18, "[0H25CV18] Kỹ năng: Cho tọa độ 3 đỉnh tam giác, tìm tọa độ trực tâm"),
+    (19, "[0H25CV19] Kỹ năng: Cho tọa độ điểm M, tìm tọa độ để tam giác vuông có diện tích nhỏ nhất"),
     (2, "[0H25CV02] Ứng dụng: Tính công của lực tác dụng lên vật"),
+    (20, "[0H25CV20] Ứng dụng: Mắc ròng rọc lệch tìm cận nặng để dậy tạo với nhau góc vuông"),
+    (21, "[0H25CV21] Ứng dụng: Phân tử hóa học có cấu tạo chữ V, biết góc liên kết, tìm sự phân cực thông qua vecto"),
+    (22, "[0H25CV22] Ứng dụng: Tính vận tốc thay đổi của máy bay khi gặp gió"),
 ]
 
 dang_p4_b5_c2_hh10 = [
@@ -3257,6 +3266,18 @@ dang_p4_b5_c2_hh10 = [
     (3, "[0H25DV03] Góc: Tính số đo góc của tam giác"),
     (13, "[0H25DV13] Góc: Cho độ dài và tích vô hướng hai vectơ. Tìm cosin của góc giữa hai vetơ được biểu diễn qua hai vectơ đã cho"),            
     (2, "[0H25DV02] Ứng dụng: Tính công của lực tác dụng lên vật"),
+    (14, "[0H25DV14] Tổng hợp: Cho hai vec to biết độ dài, điều kiện độ dài, tính góc"),
+    (15, "[0H25DV15] Tổng hợp: Cho hình chữ nhật, điểm thỏa mãn tỷ lệ, tính độ dài đoạn thẳng"),
+    (16, "[0H25DV16] Tổng hợp: Cho hình thang, biết cạnh, trung điểm, tính tích vô hướng, góc"),
+    (17, "[0H25DV17] Tổng hợp: Cho hình vuông, biết cạnh, trọng tâm. tính các tích vô hướng"),
+    (18, "[0H25DV18] Tổng hợp: Cho tam giác biết độ dài 3 cạnh, trung điểm, chân đường phân giác, tính các tích vô hướng"),
+    (19, "[0H25DV19] Tổng hợp: Cho tam giác biết tọa độ 3 đỉnh, độ dài cạnh, góc"),
+    (20, "[0H25DV20] Tổng hợp: Cho tam giác biết tọa độ 3 đỉnh, tính tích vô hướng, tìm tọa độ hình chiếu"),
+    (21, "[0H25DV21] Tổng hợp: Cho tam giác vuông, biết cạnh, trọng tâm. tính các tích vô hướng"),
+    (22, "[0H25DV22] Tổng hợp: Cho tọa độ 2 điểm, tìm tọa độ điểm cách đều, tính chu vi tam giác"),
+    (23, "[0H25DV23] Tổng hợp: Cho tọa độ 3 điểm, chứng minh không thẳng hàng, tính diện tích tam giác"),
+    (24, "[0H25DV24] Tổng hợp: Cho tọa độ 3 điểm, tìm tọa độ điểm trên trục tọa độ thỏa mãn biểu thức độ dài nhỏ nhất"),
+    (25, "[0H25DV25] Tổng hợp: Cho tọa độ 3 điểm, tìmtọa độ điểm trên canh thỏa mãn góc"),
 ]
 
 dang_p1_b1_c3_hh10 = [
