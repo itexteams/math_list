@@ -5119,10 +5119,14 @@ dang_p3_b2_c3_ds11 = [
     (7, "[1D32CT07] Số trung bình: Cho biểu đồ hình cột. Tìm số trung bình"),            
     (3, "[1D32CV03] Trung vị: Tìm trung vị của mẫu số liệu ghép nhóm"),
     (8, "[1D32CV08] Trung vị: Tính giá trị biểu thức chứa Me"),
+    (13, "[1D32CVV13] Trung vị: Đánh giá sai số tương đối của Trung vị ($M_e$) khi ghép nhóm số liệu rời rạc"),
     (4, "[1D32CV04] Tứ phân vị: Tìm tứ phân vị thứ nhất của mẫu số liệu ghép nhóm"),
     (5, "[1D32CV05] Tứ phân vị: Tìm tứ phân vị thứ ba của mẫu số liệu ghép nhóm"),
     (9, "[1D32CV09] Tứ phân vị: Thói quen học trực tuyến của học sinh"),
+    (12, "[1D32CV12] Tứ phân vị: Cho trước Số trung bình ($\overline{x}$), tìm hai ẩn số để tính Khoảng tứ phân vị ($\Delta_Q$)"),
     (6, "[1D32CT06] Mốt: Mốt của mẫu số liệu ghép nhóm"),
+    (10, "[1D32CV10] Mốt: Cho trước Mốt ($M_o$), tìm ẩn số để tính Tứ phân vị thứ ba ($Q_3$)"),
+    (11, "[1D32CV11] Mốt: Cho trước Trung vị ($M_e$), tìm ẩn số để tính Mốt ($M_o$)"),
 ]
 
 dang_p4_b2_c3_ds11 = [
