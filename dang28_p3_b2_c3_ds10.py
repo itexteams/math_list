@@ -20,7 +20,10 @@ from decimal import Decimal, ROUND_HALF_UP
 
 def bt_dang28_p3_b2_c3_ds10(self):
     def format_num(val, dec_places=2):
-        d = Decimal(str(float(val)))
+        if hasattr(val, 'p') and hasattr(val, 'q'):
+            d = Decimal(val.p) / Decimal(val.q)
+        else:
+            d = Decimal(str(float(val)))
         if dec_places == 1:
             q = d.quantize(Decimal('0.1'), rounding=ROUND_HALF_UP)
         else:
@@ -34,16 +37,16 @@ def bt_dang28_p3_b2_c3_ds10(self):
     if dang == '1':
         while True:
             v1, v2, v3, v4, v5 = 35, 36, 37, 38, 39
-            n1 = randint(4, 8)
-            n2 = randint(6, 10)
-            x_val = randint(8, 14) # Tần số ẩn tại cỡ giày 37
-            n4 = randint(6, 10)
-            n5 = randint(3, 7)
+            n1 = randint(2, 6)
+            n2 = randint(3, 7)
+            n4 = randint(7, 14)
+            n5 = randint(6, 12)
+            # Chọn tần số ẩn x_val tại cỡ giày 37 sao cho vị trí N/2 nằm đúng ranh giới giữa cỡ 37 và cỡ 38
+            # Khi đó n1 + n2 + x_val == n4 + n5 == N/2 => x_{N/2} = 37 và x_{N/2 + 1} = 38 => Me = 37,5 duy nhất chốt được x!
+            x_val = (n4 + n5) - (n1 + n2)
             
-            N = n1 + n2 + x_val + n4 + n5
-            # Chọn cỡ mẫu chẵn sao cho vị trí N/2 nằm đúng ranh giới giữa cỡ 37 và cỡ 38
-            # Khi đó x_{N/2} = 37 và x_{N/2 + 1} = 38 => Me = 37,5 duy nhất chốt được x!
-            if N % 2 == 0 and (n1 + n2 + x_val == N // 2):
+            if 4 <= x_val <= 12:
+                N = n1 + n2 + x_val + n4 + n5
                 me_val = Rational(v3 + v4, 2) # 37,5
                 tong_val = n1*v1 + n2*v2 + x_val*v3 + n4*v4 + n5*v5
                 x_tb = Rational(tong_val, N)
@@ -52,7 +55,7 @@ def bt_dang28_p3_b2_c3_ds10(self):
                 if 10 <= kq_float < 100:
                     kq_str = format_num(x_tb, 1) # Dạng xx,x (4 ký tự)
                     round_text = "hàng phần mười"
-                    if len(kq_str) == 4 and int(x_tb * 10) != x_tb * 10:
+                    if len(kq_str) == 4 and (x_tb * 10).q != 1:
                         break
     
         c12 = n1 + n2
