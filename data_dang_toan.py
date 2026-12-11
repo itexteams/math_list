@@ -767,6 +767,7 @@ dang_p3_b2_c3_ds10 = [
     (26, "[0D32CV26] Kỹ năng: Giá trị nhỏ nhất có thể đạt được của tổng tất cả các số liệu"),
     (27, "[0D32CV27] Kỹ năng: Tính khoảng tứ phân vị thực tế sau khi đã chỉnh sai số"),
     (28, "[0D32CV28] Kỹ năng: Cho trước Trung vị Me hoặc Tứ phân vị Q1, tìm ẩn số x để tính Số trung bình"),
+    (29, "[0D32CV29] Kỹ năng: Khoảng tứ phân vị và giá trị bất thường chứa tham số"),
 ]
 dang_p4_b2_c3_ds10 = [
     (1, "[0D32DT01] Số trung bình: Tìm số trung bình của dãy số liệu"),
