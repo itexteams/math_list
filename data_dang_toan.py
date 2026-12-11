@@ -5148,7 +5148,7 @@ dang_p3_b2_c3_ds11 = [
     (4, "[1D32CV04] Tứ phân vị: Tìm tứ phân vị thứ nhất của mẫu số liệu ghép nhóm"),
     (5, "[1D32CV05] Tứ phân vị: Tìm tứ phân vị thứ ba của mẫu số liệu ghép nhóm"),
     (9, "[1D32CV09] Tứ phân vị: Thói quen học trực tuyến của học sinh"),
-    (12, "[1D32CV12] Tứ phân vị: Cho trước Số trung bình ($\overline{x}$), tìm hai ẩn số để tính Khoảng tứ phân vị ($\Delta_Q$)"),
+    (12, "[1D32CV12] Tứ phân vị: Cho trước Số trung bình, tìm hai ẩn số để tính Khoảng tứ phân vị"),
     (6, "[1D32CT06] Mốt: Mốt của mẫu số liệu ghép nhóm"),
     (10, "[1D32CV10] Mốt: Cho trước Mốt ($M_o$), tìm ẩn số để tính Tứ phân vị thứ ba ($Q_3$)"),
     (11, "[1D32CV11] Mốt: Cho trước Trung vị ($M_e$), tìm ẩn số để tính Mốt ($M_o$)"),
