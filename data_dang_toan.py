@@ -870,7 +870,7 @@ dang_p3_b3_c3_ds10 = [
     (6, "[0D33CV06] Phương sai: Lượng nước sinh hoạt tiêu thụ"),
     (5, "[0D33CT05] Độ lệch chuẩn: Độ lệch chuẩn của dãy số liệu"),
     (7, "[0D33CV07] Độ lệch chuẩn: Sản lượng chè thu hoạch"),
-    (11, "[0D33CV11] Độ lệch chuẩn: Bảng tần số không ghép nhóm khuyết hai tần số $x, y$ tính Độ lệch chuẩn $s$"),
+    (11, "[0D33CV11] Độ lệch chuẩn: Bảng tần số không ghép nhóm khuyết hai tần số x, y tính Độ lệch chuẩn s"),
     (13, "[0D33CV13] Độ lệch chuẩn: Bài toán thực tế về độ ổn định/sai lệch khi loại bỏ hoặc thêm số liệu ngoại lai"),
     (8, "[0D33CT08] Giá trị bất thường: Giá trị bất thường của dãy số liệu"),
     (10, "[0D33CV10] Kỹ năng: Thời gian hoàn thành bài thi chạy bộ của các thí sinh"),
@@ -5144,14 +5144,14 @@ dang_p3_b2_c3_ds11 = [
     (7, "[1D32CT07] Số trung bình: Cho biểu đồ hình cột. Tìm số trung bình"),            
     (3, "[1D32CV03] Trung vị: Tìm trung vị của mẫu số liệu ghép nhóm"),
     (8, "[1D32CV08] Trung vị: Tính giá trị biểu thức chứa Me"),
-    (13, "[1D32CVV13] Trung vị: Đánh giá sai số tương đối của Trung vị ($M_e$) khi ghép nhóm số liệu rời rạc"),
+    (13, "[1D32CVV13] Trung vị: Đánh giá sai số tương đối của Trung vị (M_e) khi ghép nhóm số liệu rời rạc"),
     (4, "[1D32CV04] Tứ phân vị: Tìm tứ phân vị thứ nhất của mẫu số liệu ghép nhóm"),
     (5, "[1D32CV05] Tứ phân vị: Tìm tứ phân vị thứ ba của mẫu số liệu ghép nhóm"),
     (9, "[1D32CV09] Tứ phân vị: Thói quen học trực tuyến của học sinh"),
     (12, "[1D32CV12] Tứ phân vị: Cho trước Số trung bình, tìm hai ẩn số để tính Khoảng tứ phân vị"),
     (6, "[1D32CT06] Mốt: Mốt của mẫu số liệu ghép nhóm"),
-    (10, "[1D32CV10] Mốt: Cho trước Mốt ($M_o$), tìm ẩn số để tính Tứ phân vị thứ ba ($Q_3$)"),
-    (11, "[1D32CV11] Mốt: Cho trước Trung vị ($M_e$), tìm ẩn số để tính Mốt ($M_o$)"),
+    (10, "[1D32CV10] Mốt: Cho trước Mốt (M_o), tìm ẩn số để tính Tứ phân vị thứ ba (Q_3)"),
+    (11, "[1D32CV11] Mốt: Cho trước Trung vị (M_e), tìm ẩn số để tính Mốt (M_o)"),
 ]
 
 dang_p4_b2_c3_ds11 = [
