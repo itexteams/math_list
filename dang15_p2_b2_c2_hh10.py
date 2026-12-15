@@ -134,7 +134,7 @@ def bt_dang15_p2_b2_c2_hh10(self):
     canh = '%sa' % k
     ad2 = '%sa^2' % (k ** 2)
     de2 = 'a^2' if m == 1 else '%sa^2' % (m ** 2)
-    noidungcauhoi = 'Cho hình vuông $ABCD$ có cạnh bằng $%s$. Xét tính đúng sai của các khẳng định sau:' % canh
+    noidungcauhoi = 'Cho hình vuông $ABCD$ có cạnh bằng $%s$.' % canh
     nb_v1, nb_v2, nb_kq_d, nb_kq_s = random.choice([('AB', 'BC', 'AC', 'CA'), ('AD', 'DC', 'AC', 'CA'), ('BA', 'AD', 'BD', 'DB'), ('BC', 'CD', 'BD', 'DB')])
     nb_da_1_d = '\\True $\\overrightarrow{%s} + \\overrightarrow{%s} = \\overrightarrow{%s}$' % (nb_v1, nb_v2, nb_kq_d)
     nb_da_1_s = '$\\overrightarrow{%s} + \\overrightarrow{%s} = \\overrightarrow{%s}$' % (nb_v1, nb_v2, nb_kq_s)

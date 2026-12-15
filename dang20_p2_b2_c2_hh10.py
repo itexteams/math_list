@@ -146,7 +146,7 @@ def bt_dang20_p2_b2_c2_hh10(self):
     '\\fill (O) circle (1.5pt) node[below] {$%s$};\n'
     '\\end{tikzpicture}\n'
     '\\end{center}' % (A, B, C, D, O))
-    noidungcauhoi = 'Cho $%s$ là tâm hình bình hành $%s%s%s%s$. Xét tính đúng sai của các khẳng định sau:' % (O, A, B, C, D)
+    noidungcauhoi = 'Cho $%s$ là tâm hình bình hành $%s%s%s%s$.' % (O, A, B, C, D)
     vong = [A, B, C, D]
     s = random.randint(0, 3)
     X, Y, Z, T = vong[s % 4], vong[(s + 1) % 4], vong[(s + 2) % 4], vong[(s + 3) % 4]

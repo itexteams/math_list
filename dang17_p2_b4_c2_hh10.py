@@ -162,7 +162,7 @@ def bt_dang17_p2_b4_c2_hh10(self):
     ac1, ac2 = xC - xA, yC - yA
     bc1, bc2 = xC - xB, yC - yB
     side_tex = latex(sp.sqrt(u**2 + v**2))
-    noidungcauhoi = f'Trong mặt phẳng tọa độ $Oxy$, cho bốn điểm $A({xA};{yA})$, $B({xB};{yB})$, $C({xC};{yC})$ và $D({xD};{yD})$. Xét tính đúng sai của các khẳng định sau:\n'
+    noidungcauhoi = f'Trong mặt phẳng tọa độ $Oxy$, cho bốn điểm $A({xA};{yA})$, $B({xB};{yB})$, $C({xC};{yC})$ và $D({xD};{yD})$.'
     wrong_ab_ac = random.choice([p for p in [((ab1, -ab2), (ac1, ac2)), ((-ab1, ab2), (ac1, ac2)), ((ab1, ab2), (-ac1, ac2)), ((ab1, ab2), (ac1, -ac2)), ((ab1 + 1, ab2), (ac1, ac2))] if p != ((ab1, ab2), (ac1, ac2))])
     nb_da_1_d = f'\\True $\\overrightarrow{{AB}}=({ab1};{ab2}), \\overrightarrow{{AC}}=({ac1};{ac2})$'
     nb_da_1_s = f'$\\overrightarrow{{AB}}=({wrong_ab_ac[0][0]};{wrong_ab_ac[0][1]}), \\overrightarrow{{AC}}=({wrong_ab_ac[1][0]};{wrong_ab_ac[1][1]})$'

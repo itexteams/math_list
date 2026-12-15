@@ -153,7 +153,7 @@ def bt_dang19_p2_b2_c2_hh10(self):
     '\\fill (H) circle (1.5pt) node[below left] {$%s$};\n'
     '\\end{tikzpicture}\n'
     '\\end{center}' % (A, B, C, D, H))
-    noidungcauhoi = 'Cho $\\triangle %s%s%s$ đều cạnh $%s$, với $%s$ là trung điểm cạnh $%s%s$. Xét tính đúng sai của các khẳng định sau:' % (A, B, C, canh, I, A, C)
+    noidungcauhoi = 'Cho $\\triangle %s%s%s$ đều cạnh $%s$, với $%s$ là trung điểm cạnh $%s%s$.' % (A, B, C, canh, I, A, C)
     nb_opt_d, nb_opt_s = random.choice([('=%s%s' % (I, C), '=%s%s' % (C, I)), ('=-%s%s' % (C, I), '=%s%s' % (C, I))])
     if nb_opt_d.startswith('=-'):
         nb_da_1_d = '\\True $\\overrightarrow{%s%s} = -\\overrightarrow{%s%s}$' % (A, I, C, I)

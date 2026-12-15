@@ -163,7 +163,7 @@ def bt_dang13_p2_b2_c2_hh10(self):
     '\\fill (H) circle (1.5pt) node[below] {$%s$};\n'
     '\\end{tikzpicture}\n'
     '\\end{center}' % (cx, cy, dx, dy, hx, hy, A, B, C, D, H))
-    noidungcauhoi = 'Cho hình thoi $%s%s%s%s$ tâm $%s$ có cạnh bằng $%s$ và $\\widehat{%s%s%s} = %d^\\circ$. Xét tính đúng sai của các khẳng định sau:' % (A, B, C, D, H, canh, A, B, C, ang)
+    noidungcauhoi = 'Cho hình thoi $%s%s%s%s$ tâm $%s$ có cạnh bằng $%s$ và $\\widehat{%s%s%s} = %d^\\circ$.' % (A, B, C, D, H, canh, A, B, C, ang)
     nb_s_vec = random.choice([C + A, B + D, D + B])
     nb_da_1_d = '\\True $\\overrightarrow{%s%s} + \\overrightarrow{%s%s} = \\overrightarrow{%s%s}$' % (A, B, A, D, A, C)
     nb_da_1_s = '$\\overrightarrow{%s%s} + \\overrightarrow{%s%s} = \\overrightarrow{%s}$' % (A, B, A, D, nb_s_vec)

@@ -130,7 +130,7 @@ from mpl_toolkits.mplot3d import Axes3D  # Cần cho 3D
 
 def bt_dang18_p2_b2_c2_hh10(self):
     A, B, C, M, N, P = random.choice([('A', 'B', 'C', 'M', 'N', 'P'), ('A', 'B', 'C', 'I', 'J', 'K'), ('D', 'E', 'F', 'M', 'N', 'P'), ('M', 'N', 'P', 'I', 'J', 'K')])
-    noidungcauhoi = 'Cho tam giác $%s%s%s$. Các điểm $%s, %s, %s$ lần lượt là trung điểm của $%s%s, %s%s, %s%s$. Xét tính đúng sai của các khẳng định sau:' % (A, B, C, M, N, P, A, B, A, C, B, C)
+    noidungcauhoi = 'Cho tam giác $%s%s%s$. Các điểm $%s, %s, %s$ lần lượt là trung điểm của $%s%s, %s%s, %s%s$.' % (A, B, C, M, N, P, A, B, A, C, B, C)
     mid_map = {frozenset([A, B]): M, frozenset([A, C]): N, frozenset([B, C]): P}
     dinh = [A, B, C]
     random.shuffle(dinh)

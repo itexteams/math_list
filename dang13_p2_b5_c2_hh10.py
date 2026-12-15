@@ -170,7 +170,7 @@ def bt_dang13_p2_b5_c2_hh10(self):
     lhs_j = fmt_coef_seg(q, 'AJ')
     rhs_j = fmt_coef_seg(p, 'AC')
     t_tex = r'\dfrac{%d}{%d}' % (p, q)
-    noidungcauhoi = r'Cho tam giác $ABC$ có $AB=%s$, $AC=%s$, $\widehat{BAC}=%d^\circ$. Gọi $I$ là trung điểm đoạn thẳng $BC$. Điểm $J$ thuộc đoạn $AC$ thỏa mãn $%s=%s$. Xét tính đúng sai của các khẳng định sau:' % (ab_str, ac_str, ang, lhs_j, rhs_j)
+    noidungcauhoi = r'Cho tam giác $ABC$ có $AB=%s$, $AC=%s$, $\widehat{BAC}=%d^\circ$. Gọi $I$ là trung điểm đoạn thẳng $BC$. Điểm $J$ thuộc đoạn $AC$ thỏa mãn $%s=%s$.' % (ab_str, ac_str, ang, lhs_j, rhs_j)
     wrong_a = random.choice([v for v in [d + 1, d - 1, -d, 2 * d] if v != d and v != 0])
     nb_da_1_d = fix_signs(r'\True $\overrightarrow{AB}\cdot\overrightarrow{AC}=%s$' % fmt_a2(d))
     nb_da_1_s = fix_signs(r'$\overrightarrow{AB}\cdot\overrightarrow{AC}=%s$' % fmt_a2(wrong_a))

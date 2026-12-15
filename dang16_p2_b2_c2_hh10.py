@@ -159,7 +159,7 @@ def bt_dang16_p2_b2_c2_hh10(self):
     '\\fill (H) circle (1.5pt) node[above right] {$%s$};\n'
     '\\end{tikzpicture}\n'
     '\\end{center}' % (canh, A, B, C, D, H))
-    noidungcauhoi = 'Cho tam giác đều $%s%s%s$ có cạnh bằng $%s$. Xét tính đúng sai của các khẳng định sau:' % (A, B, C, canh)
+    noidungcauhoi = 'Cho tam giác đều $%s%s%s$ có cạnh bằng $%s$.' % (A, B, C, canh)
     nb_s_vec = random.choice([C + A, B + A, C + B])
     nb_da_1_d = '\\True $\\overrightarrow{%s%s} + \\overrightarrow{%s%s} = \\overrightarrow{%s%s}$' % (A, B, B, C, A, C)
     nb_da_1_s = '$\\overrightarrow{%s%s} + \\overrightarrow{%s%s} = \\overrightarrow{%s}$' % (A, B, B, C, nb_s_vec)

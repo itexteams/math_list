@@ -165,7 +165,7 @@ def bt_dang3_p2_b3_c2_hh10(self):
     \\fill[red] (%s,%s) circle (2pt) node[above right, black] {$B$};
     \\end{tikzpicture}
     \\end{center}''' % (xA1, yA1, xA2, yA2, xA1, yA1, xB1, yB1, xB2, yB2, xB1, yB1)
-    noidungcauhoi = clean_sign('''Máy bay $A$ đang bay về hướng %s với tốc độ $%s\\text{ km/h}$. Cùng lúc đó, máy bay $B$ đang bay về hướng %s với tốc độ $%s\\text{ km/h}$ (như hình vẽ). Xét tính đúng sai của các khẳng định sau:''' % (hA, vA, hB, vB)) + ' \\\\\n' + tikz_hinh
+    noidungcauhoi = clean_sign('''Máy bay $A$ đang bay về hướng %s với tốc độ $%s\\text{ km/h}$. Cùng lúc đó, máy bay $B$ đang bay về hướng %s với tốc độ $%s\\text{ km/h}$ (như hình vẽ).''' % (hA, vA, hB, vB)) + ' \\\\\n' + tikz_hinh
     nb_da_1_d = '\\True Vectơ vận tốc $\\vec{b}$ của máy bay $B$ ngược hướng với vectơ vận tốc $\\vec{a}$ của máy bay $A$'
     nb_da_1_s = 'Vectơ vận tốc $\\vec{b}$ của máy bay $B$ cùng hướng với vectơ vận tốc $\\vec{a}$ của máy bay $A$'
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]

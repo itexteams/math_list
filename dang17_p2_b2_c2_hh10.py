@@ -131,7 +131,7 @@ from mpl_toolkits.mplot3d import Axes3D  # Cần cho 3D
 def bt_dang17_p2_b2_c2_hh10(self):
     bo_dinh = random.choice([('A', 'B', 'C', 'I', 'J', 'P', 'Q', 'R', 'S'), ('M', 'N', 'P', 'A', 'B', 'C', 'D', 'E', 'F'), ('A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'K'), ('D', 'E', 'F', 'A', 'B', 'G', 'H', 'X', 'Y')])
     A, B, C, I, J, P, Q, R, S = bo_dinh
-    noidungcauhoi = 'Cho tam giác $%s%s%s$. Bên ngoài của tam giác vẽ các hình bình hành $%s%s%s%s, %s%s%s%s, %s%s%s%s$. Xét tính đúng sai của các khẳng định sau:' % (A, B, C, A, B, I, J, B, C, P, Q, C, A, R, S)
+    noidungcauhoi = 'Cho tam giác $%s%s%s$. Bên ngoài của tam giác vẽ các hình bình hành $%s%s%s%s, %s%s%s%s, %s%s%s%s$.' % (A, B, C, A, B, I, J, B, C, P, Q, C, A, R, S)
     chieu = random.choice([1, 2])
     if chieu == 1:
         v1, a1, b1, c1 = R + J, R + A, A + J, S + C

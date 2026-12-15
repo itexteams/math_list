@@ -141,7 +141,7 @@ def bt_dang14_p2_b2_c2_hh10(self):
     a2_val = '2a' if k == 1 else '%sa' % (2 * k)
     ten_hv, A, B, C, D = random.choice([('ABCD', 'A', 'B', 'C', 'D'), ('ABCD', 'B', 'C', 'D', 'A'), ('ABCD', 'C', 'D', 'A', 'B'), ('ABCD', 'D', 'A', 'B', 'C'), ('MNPQ', 'M', 'N', 'P', 'Q'), ('MNPQ', 'N', 'P', 'Q', 'M')])
     E = random.choice(['E', 'I', 'K'])
-    noidungcauhoi = 'Cho hình vuông $%s$ có cạnh bằng $%s$. Xét tính đúng sai của các khẳng định sau:' % (ten_hv, canh)
+    noidungcauhoi = 'Cho hình vuông $%s$ có cạnh bằng $%s$.' % (ten_hv, canh)
     nb_s_vec = random.choice([C + A, B + D, D + B])
     nb_da_1_d = '\\True $\\overrightarrow{%s%s} + \\overrightarrow{%s%s} = \\overrightarrow{%s%s}$' % (A, D, A, B, A, C)
     nb_da_1_s = '$\\overrightarrow{%s%s} + \\overrightarrow{%s%s} = \\overrightarrow{%s}$' % (A, D, A, B, nb_s_vec)

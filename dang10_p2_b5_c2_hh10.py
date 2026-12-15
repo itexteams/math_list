@@ -152,7 +152,7 @@ def bt_dang10_p2_b5_c2_hh10(self):
     k = random.choice([1, 2, 3, 4, 6])
     side_str = fmt_side(k)
     gdist_str = fmt_gdist(k)
-    noidungcauhoi = r'Cho tam giác $ABC$ đều có cạnh $%s$, có trọng tâm $G$. Xét tính đúng sai của các khẳng định sau:' % (side_str,)
+    noidungcauhoi = r'Cho tam giác $ABC$ đều có cạnh $%s$, có trọng tâm $G$.' % (side_str,)
     P1, Q1, R1 = random.sample(['A', 'B', 'C'], 3)
     same_origin_a = random.choice([True, False])
     if same_origin_a:

@@ -162,7 +162,7 @@ def bt_dang39_p2_b2_c4_ds12(self):
             p_v_dt_val = (p_dt_v_val * p_v_val) / p_dt_val
 
             # Nội dung câu hỏi
-            noidungcauhoi = ('''Một loại xét nghiệm nhanh cúm mùa cho kết quả dương tính với %s\\%% các ca thực sự nhiễm virus và kết quả âm tính với %s\\%% các ca thực sự không nhiễm virus. Giả sử tỉ lệ người nhiễm virus cúm mùa trong một cộng đồng là %s\\%%. Xét tính đúng sai của các khẳng định sau:''' 
+            noidungcauhoi = ('''Một loại xét nghiệm nhanh cúm mùa cho kết quả dương tính với %s\\%% các ca thực sự nhiễm virus và kết quả âm tính với %s\\%% các ca thực sự không nhiễm virus. Giả sử tỉ lệ người nhiễm virus cúm mùa trong một cộng đồng là %s\\%%.''' 
                              %(p_dt_v_pct, p_at_k_pct, p_v_pct))
 
             ########################################################################

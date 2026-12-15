@@ -148,8 +148,7 @@ def bt_dang26_p2_b1_c1_ds11(self):
             \\end{center}''' )
 
             # Nội dung câu hỏi sử dụng định dạng %s
-            noidungcauhoi = ('''Cho tam giác đều $%s%s%s$ (tham khảo hình vẽ). %s
-            Xét tính đúng sai của các khẳng định sau:''' %(d1, d2, d3, tikz_image))
+            noidungcauhoi = ('''Cho tam giác đều $%s%s%s$ (tham khảo hình vẽ). %s''' %(d1, d2, d3, tikz_image))
 
             ########################################################################
             # Nhận biết ############################################

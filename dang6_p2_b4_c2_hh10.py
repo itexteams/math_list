@@ -163,7 +163,7 @@ def bt_dang6_p2_b4_c2_hh10(self):
     yI_tex = latex(yI).replace('\\frac', '\\dfrac')
     xM_tex = latex(xM).replace('\\frac', '\\dfrac')
     yM_tex = latex(yM).replace('\\frac', '\\dfrac')
-    noidungcauhoi = f'Trong mặt phẳng tọa độ $Oxy$, cho hai điểm $A({xA};{yA})$, $B({xB};{yB})$. Xét tính đúng sai của các khẳng định sau:\n'
+    noidungcauhoi = f'Trong mặt phẳng tọa độ $Oxy$, cho hai điểm $A({xA};{yA})$, $B({xB};{yB})$.'
     wrong_I = random.choice([p for p in [(xI, -yI), (-xI, yI), (yI, xI), (xI + 1, yI), (xI, yI + 1)] if p != (xI, yI)])
     wI_str = fmt_coord(wrong_I[0], wrong_I[1])
     nb_da_1_d = f'\\True $I{I_str}$ là trung điểm của $AB$'

@@ -180,7 +180,7 @@ def bt_dang14_p2_b5_c2_hh10(self):
         '\\end{tikzpicture}\n'
         '\\end{center}'
     ) % (xe, ye)
-    de_bai_text = fix_signs('Cho tam giác $ABC$ có $AB=%s$, $AC=%s$, $\\widehat{BAC}=%s^\\circ$. Gọi $D$ là trung điểm của đoạn thẳng $BC$. Điểm $E$ thoả mãn $\\overrightarrow{AE}=k\\overrightarrow{AC}$ ($k \\in \\mathbb{R}$). Xét tính đúng sai của các khẳng định sau:' % (latex(c_len), latex(b_len), goc_A))
+    de_bai_text = fix_signs('Cho tam giác $ABC$ có $AB=%s$, $AC=%s$, $\\widehat{BAC}=%s^\\circ$. Gọi $D$ là trung điểm của đoạn thẳng $BC$. Điểm $E$ thoả mãn $\\overrightarrow{AE}=k\\overrightarrow{AC}$ ($k \\in \\mathbb{R}$).' % (latex(c_len), latex(b_len), goc_A))
     noidungcauhoi = de_bai_text + '\n' + hinh_ve + '\n'
     nb_da_1_d = fix_signs('\\True $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=%s$' % latex(P))
     p_wrong_list = [P - 4, P + 4, P - 2, P + 6, -P]

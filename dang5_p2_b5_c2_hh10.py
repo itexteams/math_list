@@ -134,7 +134,7 @@ def bt_dang5_p2_b5_c2_hh10(self):
     k = random.choice([2, 4, 6, 8])
     m = k // 2
     ob_str = r'\sqrt{3}' if m == 1 else r'%d\sqrt{3}' % m
-    noidungcauhoi = r'Cho hình thoi $ABCD$ tâm $O$ có cạnh bằng $%d$ và góc $B$ bằng $60^\circ$. Xét tính đúng sai của các khẳng định sau:' % (k,)
+    noidungcauhoi = r'Cho hình thoi $ABCD$ tâm $O$ có cạnh bằng $%d$ và góc $B$ bằng $60^\circ$.' % (k,)
     tikz_code = (
     r'\begin{center}' + '\n'
     r'\begin{tikzpicture}[line width=1pt]' + '\n'

@@ -180,7 +180,7 @@ def bt_dang8_p2_b5_c2_hh10(self):
         '\\end{tikzpicture}\n'
         '\\end{center}'
     )
-    de_bai_text = fix_signs('Cho hình vuông $ABCD$ tâm $O$, có cạnh $%s$. Biết $M$ là trung điểm của $AB$, $G$ là trọng tâm tam giác $ADM$. Xét tính đúng sai của các khẳng định sau:' % canh_str)
+    de_bai_text = fix_signs('Cho hình vuông $ABCD$ tâm $O$, có cạnh $%s$. Biết $M$ là trung điểm của $AB$, $G$ là trọng tâm tam giác $ADM$.' % canh_str)
     noidungcauhoi = de_bai_text + '\n' + hinh_ve + '\n'
     nb_da_1_d = fix_signs('\\True $\\overrightarrow{AB}\\cdot\\overrightarrow{CA}=%s$' % fmt_ka2(P_abca))
     nb_wrong_list = [Rational(k2), Rational(2 * k2), Rational(-2 * k2)]

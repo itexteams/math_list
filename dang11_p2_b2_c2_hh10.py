@@ -173,7 +173,7 @@ def bt_dang11_p2_b2_c2_hh10(self):
     '\\fill (D) circle (1.5pt) node[above right] {$D$};\n'
     '\\end{tikzpicture}\n'
     '\\end{center}' % (r1, bx, by, dx, dy, alpha, alpha, ang_lg, alpha))
-    noidungcauhoi = 'Hình vẽ dưới biểu diễn hai lực $\\overrightarrow{F}_1, \\overrightarrow{F}_2$ cùng tác động lên một vật, cho $\\left|\\overrightarrow{F}_1\\right| = %d\\text{ N}, \\left|\\overrightarrow{F}_2\\right| = %d\\text{ N}$. Xét tính đúng sai của các khẳng định sau:\n' % (f1, f2) + hinh_de
+    noidungcauhoi = 'Hình vẽ dưới biểu diễn hai lực $\\overrightarrow{F}_1, \\overrightarrow{F}_2$ cùng tác động lên một vật, cho $\\left|\\overrightarrow{F}_1\\right| = %d\\text{ N}, \\left|\\overrightarrow{F}_2\\right| = %d\\text{ N}$.' % (f1, f2) + hinh_de
     nb_s_txt = random.choice(['cùng hướng', 'ngược hướng', 'cùng phương'])
     nb_da_1_d = '\\True $\\overrightarrow{F}_1$ không cùng hướng với $\\overrightarrow{F}_2$'
     nb_da_1_s = '$\\overrightarrow{F}_1$ %s với $\\overrightarrow{F}_2$' % nb_s_txt

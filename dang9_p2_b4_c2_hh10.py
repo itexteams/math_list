@@ -177,7 +177,7 @@ def bt_dang9_p2_b4_c2_hh10(self):
     yH_tex = latex(yH).replace('\\frac', '\\dfrac')
     xI_tex = latex(xI).replace('\\frac', '\\dfrac')
     yI_tex = latex(yI).replace('\\frac', '\\dfrac')
-    noidungcauhoi = f'Cho tam giác $ABC$ có $A({xA};{yA})$, $B({xB};{yB})$, $C({xC};{yC})$. Xét tính đúng sai của các khẳng định sau:\n'
+    noidungcauhoi = f'Cho tam giác $ABC$ có $A({xA};{yA})$, $B({xB};{yB})$, $C({xC};{yC})$.'
     wrong_D = random.choice([p for p in [(xD, -yD), (-xD, yD), (xD + 1, yD), (xD - 1, yD), (xD, yD + 2)] if p != (xD, yD)])
     nb_da_1_d = f'\\True $ABCD$ là hình bình hành khi $D({xD};{yD})$'
     nb_da_1_s = f'$ABCD$ là hình bình hành khi $D({wrong_D[0]};{wrong_D[1]})$'

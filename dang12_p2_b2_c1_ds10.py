@@ -139,7 +139,7 @@ def bt_dang12_p2_b2_c1_ds10(self):
             tong_hs = chi_vua + chi_tuong + ca_hai # Tổng số học sinh của lớp
 
             # Nội dung câu hỏi
-            noidungcauhoi = ('''Một lớp có %s học sinh, biết rằng ai cũng đăng kí thi ít nhất một trong hai môn là cờ vua và cờ tướng. Có %s em đăng kí môn cờ vua, %s em đăng kí môn cờ tướng. Xét tính đúng sai của các khẳng định sau:'''
+            noidungcauhoi = ('''Một lớp có %s học sinh, biết rằng ai cũng đăng kí thi ít nhất một trong hai môn là cờ vua và cờ tướng. Có %s em đăng kí môn cờ vua, %s em đăng kí môn cờ tướng.'''
                              % (tong_hs, vua, tuong))
 
             ######################################################################## Nhận biết ############################################

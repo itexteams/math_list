@@ -192,7 +192,7 @@ def bt_dang10_p2_b4_c2_hh10(self):
     xI_tex = latex(xI).replace('\\frac', '\\dfrac')
     yI_tex = latex(yI).replace('\\frac', '\\dfrac')
     vec_eq = fmt_vec_eq(k2, k3)
-    noidungcauhoi = f'Cho ba điểm $A({xA};{yA})$, $B({xB};{yB})$, $C({xC};{yC})$. Xét tính đúng sai của các khẳng định sau:\n'
+    noidungcauhoi = f'Cho ba điểm $A({xA};{yA})$, $B({xB};{yB})$, $C({xC};{yC})$.'
     wrong_ab = random.choice([p for p in [(-ab1, ab2), (ab1, -ab2), (-ab1, -ab2), (ab2, ab1), (ab1 + 1, ab2)] if p != (ab1, ab2)])
     nb_da_1_d = f'\\True $\\overrightarrow{{AB}}=({ab1};{ab2})$'
     nb_da_1_s = f'$\\overrightarrow{{AB}}=({wrong_ab[0]};{wrong_ab[1]})$'

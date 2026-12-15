@@ -180,7 +180,7 @@ def bt_dang15_p2_b4_c2_hh10(self):
     num_BN = int((2 * xN - 2 * xB)**2 + (2 * yN - 2 * yB)**2)
     BN_val = sp.sqrt(Rational(num_BN, 4))
     BN_tex = latex(BN_val).replace('\\frac', '\\dfrac')
-    noidungcauhoi = f'Cho $A({xA};{yA})$, $B({xB};{yB})$, $C({xC};{yC})$. Xét tính đúng sai của các khẳng định sau:\n'
+    noidungcauhoi = f'Cho $A({xA};{yA})$, $B({xB};{yB})$, $C({xC};{yC})$.'
     wrong_v = random.choice(['B', 'C'])
     nb_da_1_d = '\\True $\\triangle ABC$ vuông tại $A$'
     nb_da_1_s = f'$\\triangle ABC$ vuông tại ${wrong_v}$'

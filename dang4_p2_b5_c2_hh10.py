@@ -148,7 +148,7 @@ def bt_dang4_p2_b5_c2_hh10(self):
     bc_str = fmt_side(n)
     ab_str = fmt_side(h)
     ij_str = fmt_side(p)
-    noidungcauhoi = r'Cho hình thang $ABCD$ vuông tại $A$ và $B$, biết $AD=%s$, $BC=%s$ và cạnh $AB=%s$. Xét tính đúng sai của các khẳng định sau:' % (ad_str, bc_str, ab_str)
+    noidungcauhoi = r'Cho hình thang $ABCD$ vuông tại $A$ và $B$, biết $AD=%s$, $BC=%s$ và cạnh $AB=%s$.' % (ad_str, bc_str, ab_str)
     s = 4.5 / max(n, h)
     xD = m * s
     xC = n * s

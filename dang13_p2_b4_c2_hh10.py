@@ -157,7 +157,7 @@ def bt_dang13_p2_b4_c2_hh10(self):
     pt_A = fmt_pt(xA_coef, yA)
     pt_B = fmt_pt(xB_coef, yB)
     pt_C = fmt_pt(xC_coef, yC)
-    noidungcauhoi = f'Trong mặt phẳng tọa độ $Oxy$, cho $\\triangle ABC$ với $A{pt_A}$, $B{pt_B}$, $C{pt_C}$. Xét tính đúng sai của các khẳng định sau:\n'
+    noidungcauhoi = f'Trong mặt phẳng tọa độ $Oxy$, cho $\\triangle ABC$ với $A{pt_A}$, $B{pt_B}$, $C{pt_C}$.'
     wrong_ac = random.choice([side + 2, side - 2, k, side + 4])
     nb_da_1_d = f'\\True $AC={side}$'
     nb_da_1_s = f'$AC={wrong_ac}$'

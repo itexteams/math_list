@@ -155,7 +155,7 @@ def bt_dang12_p2_b2_c2_hh10(self):
     A, B, C, D = random.choice([('A', 'B', 'C', 'D'), ('M', 'N', 'P', 'Q')])
     O = random.choice(['O', 'I'])
     E = random.choice(['E', 'K'])
-    noidungcauhoi = 'Cho hình chữ nhật $%s%s%s%s$ tâm $%s$ có cạnh $%s%s = %s, %s%s = %s$. Xét tính đúng sai của các khẳng định sau:' % (A, B, C, D, O, A, B, canh_m, B, C, canh_n)
+    noidungcauhoi = 'Cho hình chữ nhật $%s%s%s%s$ tâm $%s$ có cạnh $%s%s = %s, %s%s = %s$.' % (A, B, C, D, O, A, B, canh_m, B, C, canh_n)
     nb_v1, nb_v2, nb_kq_d, nb_kq_s = random.choice([(A + B, A + D, A + C, C + A), (B + A, B + C, B + D, D + B), (C + B, C + D, C + A, A + C), (D + A, D + C, D + B, B + D)])
     nb_da_1_d = '\\True $\\overrightarrow{%s} + \\overrightarrow{%s} = \\overrightarrow{%s}$' % (nb_v1, nb_v2, nb_kq_d)
     nb_da_1_s = '$\\overrightarrow{%s} + \\overrightarrow{%s} = \\overrightarrow{%s}$' % (nb_v1, nb_v2, nb_kq_s)

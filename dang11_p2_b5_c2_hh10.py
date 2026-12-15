@@ -134,7 +134,7 @@ def bt_dang11_p2_b5_c2_hh10(self):
     verts = ['A', 'B', 'C']
     P, Q, R = random.sample(verts, 3)
     base_seg = ''.join(sorted([Q, R]))
-    noidungcauhoi = r'Cho tam giác $ABC$ đều và đường cao $%sH$. Xét tính đúng sai của các khẳng định sau:' % (P,)
+    noidungcauhoi = r'Cho tam giác $ABC$ đều và đường cao $%sH$.' % (P,)
     X1, Y1, Z1 = random.sample(verts, 3)
     v1a = X1 + Y1
     v2a = X1 + Z1

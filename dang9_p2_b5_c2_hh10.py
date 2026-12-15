@@ -184,7 +184,7 @@ def bt_dang9_p2_b5_c2_hh10(self):
         '\\end{tikzpicture}\n'
         '\\end{center}'
     ) % (L, L, L, L, L, ye, xf, yf)
-    de_bai_text = fix_signs('Cho hình vuông $ABCD$ cạnh $%s$. Lấy $E$ là %s, điểm $F$ thoả mãn $\\overrightarrow{BF}=%s\\overrightarrow{BD}$. Xét tính đúng sai của các khẳng định sau:' % (canh_str, mo_ta_E, latex(q)))
+    de_bai_text = fix_signs('Cho hình vuông $ABCD$ cạnh $%s$. Lấy $E$ là %s, điểm $F$ thoả mãn $\\overrightarrow{BF}=%s\\overrightarrow{BD}$.' % (canh_str, mo_ta_E, latex(q)))
     noidungcauhoi = de_bai_text + '\n' + hinh_ve + '\n'
     nb_da_1_d = fix_signs('\\True $\\overrightarrow{AE}=\\overrightarrow{AB}+%s\\overrightarrow{AD}$' % latex(p))
     p_alt = Rational(1, 3) if p == Rational(1, 2) else (1 - p)

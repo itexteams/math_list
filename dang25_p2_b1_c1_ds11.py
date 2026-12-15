@@ -151,9 +151,8 @@ def bt_dang25_p2_b1_c1_ds11(self):
             \\end{tikzpicture} \\end{center}''' %(goc, goc, goc/2, goc))
 
             # Nội dung câu hỏi sử dụng định dạng %s theo yêu cầu
-            noidungcauhoi = ('''Cho góc hình học $uOv$ có số đo bằng $%s^\\circ$ (tham khảo hình vẽ).\\\\
-            %s
-            Xét tính đúng sai của các khẳng định sau:''' %(goc, tikz_image))
+            noidungcauhoi = ('''Cho góc hình học $uOv$ có số đo bằng $%s^\\circ$ (tham khảo hình vẽ).
+            %s''' %(goc, tikz_image))
 
             ########################################################################
             # Nhận biết ############################################

@@ -136,7 +136,7 @@ def bt_dang4_p2_b3_c2_hh10(self):
     hbh_name = p1 + p2 + p3 + p4
     ct = random.choice([c for c in ['O', 'I'] if c not in (p1, p2, p3, p4)])
     pt = random.choice([m for m in ['M', 'S', 'K', 'N'] if m not in (p1, p2, p3, p4, ct)])
-    noidungcauhoi = '''Cho hình bình hành $%s$ có tâm $%s$, $%s$ là một điểm bất kỳ. Xét tính đúng sai của các khẳng định sau:''' % (hbh_name, ct, pt)
+    noidungcauhoi = '''Cho hình bình hành $%s$ có tâm $%s$, $%s$ là một điểm bất kỳ.''' % (hbh_name, ct, pt)
     tikz_hinh = '''\\begin{tikzpicture}[line width=1pt, scale=0.8]
     \\coordinate (B) at (0,0);
     \\coordinate (C) at (4,0);

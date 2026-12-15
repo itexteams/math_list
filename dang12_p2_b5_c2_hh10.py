@@ -171,7 +171,7 @@ def bt_dang12_p2_b5_c2_hh10(self):
     P_babc = simplify(c_ab * c_bc * cos_B)
     P_bcca = simplify(-c_bc * c_ac * cos_C)
     S_all = simplify(-P_babc + P_bcca)
-    noidungcauhoi = fix_signs('Cho tam giác $ABC$ vuông tại $A$ có $AB=%s$, $BC=%s$. Xét tính đúng sai của các khẳng định sau:\n' % (fmt_len(c_ab), fmt_len(c_bc)))
+    noidungcauhoi = fix_signs('Cho tam giác $ABC$ vuông tại $A$ có $AB=%s$, $BC=%s$.' % (fmt_len(c_ab), fmt_len(c_bc)))
     nb_da_1_d = '\\True $\\widehat{ACB}=%s^\\circ$' % goc_C
     wrong_angles = [ang for ang in [30, 45, 60, 75] if ang != goc_C]
     nb_da_1_s = '$\\widehat{ACB}=%s^\\circ$' % random.choice(wrong_angles)

@@ -148,8 +148,7 @@ def bt_dang18_p2_b2_c1_ds10(self):
             noidungcauhoi = ('''Trong đợt quyên góp ủng hộ đồng bào bị lũ lụt, có %s học sinh lớp 12A đã tham gia ủng hộ, mỗi học sinh ủng hộ nhiều nhất 2 tờ tiền khác nhau trong ba loại tờ tiền mệnh giá 5.000 đồng, 10.000 đồng và 20.000 đồng. Biết rằng số học sinh đã tham gia ủng hộ thỏa đồng thời ba kết quả sau:\\\\
             - Số học sinh chỉ ủng hộ một tờ 5.000 đồng bằng tổng số học sinh chỉ ủng hộ một tờ 10.000 đồng và số học sinh chỉ ủng hộ một tờ 20.000 đồng.\\\\
             - Trong số học sinh không ủng hộ tờ 5.000 đồng thì số học sinh có ủng hộ tờ 10.000 đồng nhiều gấp hai lần số học sinh có ủng hộ tờ 20.000 đồng.\\\\
-            - Số học sinh chỉ ủng hộ một tờ 5.000 đồng nhiều hơn số học sinh ủng hộ tờ 5.000 đồng và một tờ khác là %s học sinh.\\\\
-            Xét tính đúng sai của các khẳng định sau:''' 
+            - Số học sinh chỉ ủng hộ một tờ 5.000 đồng nhiều hơn số học sinh ủng hộ tờ 5.000 đồng và một tờ khác là %s học sinh.''' 
                              % (S, m))
 
             ######################################################################## Nhận biết ############################################

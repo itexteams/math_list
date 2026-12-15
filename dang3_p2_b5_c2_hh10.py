@@ -175,7 +175,7 @@ def bt_dang3_p2_b5_c2_hh10(self):
         dy = Rational(a1 * r2 - r1 * b1, det)
         if dx != 0 and dy != 0:
             break
-    noidungcauhoi = r'Trong mặt phẳng tọa độ $Oxy$, cho các vectơ $\vec{a}=(%d;%d)$, $\vec{b}=(%d;%d)$. Xét tính đúng sai của các khẳng định sau:' % (a1, a2, b1, b2)
+    noidungcauhoi = r'Trong mặt phẳng tọa độ $Oxy$, cho các vectơ $\vec{a}=(%d;%d)$, $\vec{b}=(%d;%d)$.' % (a1, a2, b1, b2)
     u1a, u2a = a1 - b1, a2 - b2
     val_a = a1 * u1a + a2 * u2a
     wrong_a = random.choice([v for v in [val_a + 2, val_a - 2, val_a + 4, val_a - 6, -val_a, a1 * u1a - a2 * u2a] if v != val_a])

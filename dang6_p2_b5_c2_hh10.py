@@ -176,7 +176,7 @@ def bt_dang6_p2_b5_c2_hh10(self):
         '\\end{tikzpicture}\n'
         '\\end{center}'
     ) % (w, w, h, h, xm, h, xg, yg)
-    de_bai_text = fix_signs('Cho hình chữ nhật $ABCD$, $AB=%sa$, $AD=%sa$. Gọi $M$ là %s, $G$ là trọng tâm tam giác $ACM$. Xét tính đúng sai của các khẳng định sau:' % (latex(m), latex(n), mo_ta_M))
+    de_bai_text = fix_signs('Cho hình chữ nhật $ABCD$, $AB=%sa$, $AD=%sa$. Gọi $M$ là %s, $G$ là trọng tâm tam giác $ACM$.' % (latex(m), latex(n), mo_ta_M))
     noidungcauhoi = de_bai_text + '\n' + hinh_ve + '\n'
     nb_da_1_d = fix_signs('\\True $\\overrightarrow{CM}=%s\\overrightarrow{BA}-\\overrightarrow{BC}$' % latex(t))
     k_nb = random.choice([2, 3])

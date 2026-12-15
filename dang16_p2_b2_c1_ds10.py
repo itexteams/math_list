@@ -151,7 +151,7 @@ def bt_dang16_p2_b2_c1_ds10(self):
             n_one_only_total = n_1_only + n_2_only + n_3_only
 
             # Nội dung câu hỏi
-            noidungcauhoi = ('''Các em học sinh lớp 10A làm bài thi khảo sát học sinh giỏi môn Toán. Đề thi có 3 câu. Sau khi chấm bài giáo viên tổng kết được như sau: Có %s học sinh làm được câu 1, có %s học sinh làm được câu 2, có %s học sinh làm được câu 3. Có %s học sinh làm được câu 1 và câu 2, có %s học sinh làm được câu 1 và câu 3, có %s học sinh làm được câu 2 và câu 3 và chỉ có %s học sinh làm được cả 3 câu. Xét tính đúng sai của các khẳng định sau:'''               
+            noidungcauhoi = ('''Các em học sinh lớp 10A làm bài thi khảo sát học sinh giỏi môn Toán. Đề thi có 3 câu. Sau khi chấm bài giáo viên tổng kết được như sau: Có %s học sinh làm được câu 1, có %s học sinh làm được câu 2, có %s học sinh làm được câu 3. Có %s học sinh làm được câu 1 và câu 2, có %s học sinh làm được câu 1 và câu 3, có %s học sinh làm được câu 2 và câu 3 và chỉ có %s học sinh làm được cả 3 câu.'''               
                              %(n_1, n_2, n_3, n_12, n_13, n_23, n_all))
 
             ######################################################################## Nhận biết ############################################

@@ -161,7 +161,7 @@ def bt_dang7_p2_b5_c2_hh10(self):
     side_str = fmt_side(k)
     diag_str = fmt_diag(k)
     half_diag_str = fmt_half_diag(k)
-    noidungcauhoi = r'Cho hình vuông $ABCD$ tâm $O$ cạnh bằng $%s$. Xét tính đúng sai của các khẳng định sau:' % (side_str,)
+    noidungcauhoi = r'Cho hình vuông $ABCD$ tâm $O$ cạnh bằng $%s$.' % (side_str,)
     P1, Q1, R1, S1 = random.choice(symmetries)
     same_dir = random.choice([True, False])
     v1a = P1 + Q1

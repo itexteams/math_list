@@ -147,7 +147,7 @@ def bt_dang6_p2_b3_c2_hh10(self):
     s_NA, s_NB, s_NC = n_pt + p1, n_pt + p2, n_pt + p3
     s_NG, s_GN = n_pt + g_pt, g_pt + n_pt
     s_AB, s_AC = p1 + p2, p1 + p3
-    noidungcauhoi = '''Cho tam giác $%s$ với trung tuyến $%s$ và trọng tâm $%s$. Xét tính đúng sai của các khẳng định sau:''' % (tri_name, s_AM, g_pt)
+    noidungcauhoi = '''Cho tam giác $%s$ với trung tuyến $%s$ và trọng tâm $%s$.''' % (tri_name, s_AM, g_pt)
     tikz_hinh = '''\\begin{tikzpicture}[line width=1pt, scale=0.8]
     \\coordinate (B) at (0,0);
     \\coordinate (C) at (4.8,0);

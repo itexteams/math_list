@@ -148,7 +148,7 @@ def bt_dang22_p2_b2_c1_ds10(self):
                 s_sai_1 = x + random.randint(1, 2)
 
             # Nội dung câu hỏi
-            noidungcauhoi = ('''Lớp 10A có %s học sinh thi học sinh giỏi. Mỗi học sinh thi ít nhất một môn trong ba môn Toán, Lý và Hóa. Biết có %s học sinh chỉ thi môn Toán, có %s học sinh thi môn Lý, có %s học sinh thi môn Hóa và có %s thí sinh chỉ thi môn Lý và môn Hóa. Xét tính đúng sai của các khẳng định sau:'''              
+            noidungcauhoi = ('''Lớp 10A có %s học sinh thi học sinh giỏi. Mỗi học sinh thi ít nhất một môn trong ba môn Toán, Lý và Hóa. Biết có %s học sinh chỉ thi môn Toán, có %s học sinh thi môn Lý, có %s học sinh thi môn Hóa và có %s thí sinh chỉ thi môn Lý và môn Hóa.'''              
                              %(N, M_only, P_total, C_total, PC_only))
 
             ########################################################################

@@ -158,7 +158,7 @@ def bt_dang28_p2_b1_c1_ds11(self):
             \\end{tikzpicture} \\end{center}''' %(goc_m, goc_m, goc_m))
 
             # Nội dung câu hỏi sử dụng định dạng %s theo đúng mẫu yêu cầu
-            noidungcauhoi = ('''Trên đường tròn với điểm gốc là $A$. Điểm $M$ thuộc đường tròn sao cho $\\widehat{AOM} = %s^\\circ$ (tham khảo hình vẽ).%s Gọi $N$ là điểm đối xứng với điểm $M$ qua trục $Oy$. Xét tính đúng sai của các khẳng định sau:''' %(goc_m, tikz_image))
+            noidungcauhoi = ('''Trên đường tròn với điểm gốc là $A$. Điểm $M$ thuộc đường tròn sao cho $\\widehat{AOM} = %s^\\circ$ (tham khảo hình vẽ).%s Gọi $N$ là điểm đối xứng với điểm $M$ qua trục $Oy$.''' %(goc_m, tikz_image))
 
             ########################################################################
             # Nhận biết ############################################

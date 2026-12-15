@@ -161,7 +161,7 @@ def bt_dang5_p2_b4_c2_hh10(self):
             break
     xM, yM = Rational(xA - k * xB, 1 - k), Rational(yA - k * yB, 1 - k)
     M_str = fmt_coord(xM, yM)
-    noidungcauhoi = f'Cho hai điểm $A({xA};{yA})$, $B({xB};{yB})$. Xét tính đúng sai của các khẳng định sau:\n'
+    noidungcauhoi = f'Cho hai điểm $A({xA};{yA})$, $B({xB};{yB})$.'
     wrong_ab = random.choice([p for p in [(-ab1, ab2), (ab1, -ab2), (-ab1, -ab2), (ab2, ab1), (ab1 + 1, ab2)] if p != (ab1, ab2)])
     nb_da_1_d = f'\\True $\\overrightarrow{{AB}}=({ab1};{ab2})$'
     nb_da_1_s = f'$\\overrightarrow{{AB}}=({wrong_ab[0]};{wrong_ab[1]})$'

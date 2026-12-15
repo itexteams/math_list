@@ -147,7 +147,7 @@ def bt_dang3_p2_b4_c2_hh10(self):
     c1, c2 = ma1 + nb1, ma2 + nb2
     kb1, kb2 = -k * b1, -k * b2
     d1, d2 = a1 + kb1, a2 + kb2
-    noidungcauhoi = f'Cho $\\vec{{a}}={vec_a}$, $\\vec{{b}}={vec_b}$. Xét tính đúng sai của các khẳng định sau:\n'
+    noidungcauhoi = f'Cho $\\vec{{a}}={vec_a}$, $\\vec{{b}}={vec_b}$.'
     wrong_a = random.choice([p for p in [(a1, -a2), (-a1, a2), (a2, a1), (a1 + 1, a2), (a1 - 1, a2)] if p != (a1, a2)])
     nb_da_1_d = f'\\True $\\vec{{a}}=({a1};{a2})$'
     nb_da_1_s = f'$\\vec{{a}}=({wrong_a[0]};{wrong_a[1]})$'

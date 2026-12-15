@@ -195,7 +195,7 @@ def bt_dang11_p2_b4_c2_hh10(self):
     rel_A = '=' if exact_A else '\\approx'
     rel_B = '=' if exact_B else '\\approx'
     rel_C = '=' if (exact_A and exact_B) else '\\approx'
-    noidungcauhoi = f'Trong mặt phẳng toạ độ $Oxy$, cho $A({xA};{yA})$, $B({xB};{yB})$, $C({xC};{yC})$. Xét tính đúng sai của các khẳng định sau:\n'
+    noidungcauhoi = f'Trong mặt phẳng toạ độ $Oxy$, cho $A({xA};{yA})$, $B({xB};{yB})$, $C({xC};{yC})$.'
     nb_da_1_d = '\\True Ba điểm $A, B, C$ không thẳng hàng'
     nb_da_1_s = 'Ba điểm $A, B, C$ thẳng hàng'
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]

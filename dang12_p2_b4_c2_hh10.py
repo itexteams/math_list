@@ -160,7 +160,7 @@ def bt_dang12_p2_b4_c2_hh10(self):
     yM_tex = latex(yM).replace('\\frac', '\\dfrac')
     xG_tex = latex(xG).replace('\\frac', '\\dfrac')
     yG_tex = latex(yG).replace('\\frac', '\\dfrac')
-    noidungcauhoi = f'Trong mặt phẳng tọa độ $Oxy$, cho $A({xA};{yA})$, $B({xB};{yB})$, $C({xC};{yC})$. Xét tính đúng sai của các khẳng định sau:\n'
+    noidungcauhoi = f'Trong mặt phẳng tọa độ $Oxy$, cho $A({xA};{yA})$, $B({xB};{yB})$, $C({xC};{yC})$.'
     wrong_M = random.choice([p for p in [(-xM, yM), (xM, -yM), (yM, xM), (xM + 1, yM), (xM, yM + 1)] if p != (xM, yM)])
     wM_str = fmt_coord(wrong_M[0], wrong_M[1])
     nb_da_1_d = f'\\True Tọa độ trung điểm của đoạn thẳng $AC$ là $M{M_str}$'

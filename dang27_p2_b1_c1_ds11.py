@@ -157,7 +157,7 @@ def bt_dang27_p2_b1_c1_ds11(self):
             \\end{tikzpicture} \\end{center} ''' %(v1, v2, v3, v4))
 
             # Nội dung câu hỏi sử dụng định dạng %s
-            noidungcauhoi = ('''Cho hình vuông $%s%s%s%s$ tâm $O$ (tham khảo hình vẽ). %s Xét tính đúng sai của các khẳng định sau:''' %(v1, v2, v3, v4, tikz_image))
+            noidungcauhoi = ('''Cho hình vuông $%s%s%s%s$ tâm $O$ (tham khảo hình vẽ). %s''' %(v1, v2, v3, v4, tikz_image))
 
             ########################################################################
             # Nhận biết ############################################

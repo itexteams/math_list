@@ -161,7 +161,7 @@ def bt_dang16_p2_b5_c2_hh10(self):
         b1, b2 = random.choice([(a1 - a2, a1 + a2), (a1 + a2, -a1 + a2)])
         cos_ab_tex = r'\dfrac{\sqrt{2}}{2}'
     c1, c2 = 1, 1
-    noidungcauhoi = r'Trong mặt phẳng tọa độ $Oxy$, cho các vectơ $\vec{a}=(%d;%d)$, $\vec{b}=(%d;%d)$, $\vec{c}=(1;1)$. Xét tính đúng sai của các khẳng định sau:' % (a1, a2, b1, b2)
+    noidungcauhoi = r'Trong mặt phẳng tọa độ $Oxy$, cho các vectơ $\vec{a}=(%d;%d)$, $\vec{b}=(%d;%d)$, $\vec{c}=(1;1)$.' % (a1, a2, b1, b2)
     val_a = a1 * b1 + a2 * b2
     wrong_a = random.choice([v for v in [-val_a, val_a + 2, val_a - 2, a1 * b1 - a2 * b2, a1 * b2 + a2 * b1] if v != val_a])
     nb_da_1_d = fix_signs(r'\True $\vec{a}\cdot\vec{b}=%d$' % val_a)

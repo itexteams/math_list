@@ -178,7 +178,7 @@ def bt_dang16_p2_b4_c2_hh10(self):
     term_cf = fmt_signed_coef_vec(q, vec_cf)
     vec_rhs = f'\\overrightarrow{{BC}}{term_ac}{term_cf}'
     vec_eq = f'\\overrightarrow{{AF}}={vec_rhs}'
-    noidungcauhoi = f'Trong mặt phẳng tọa độ $Oxy$, cho các điểm $A({xA};{yA})$, $B({xB};{yB})$, $C({xC};{yC})$. Xét tính đúng sai của các khẳng định sau:\n'
+    noidungcauhoi = f'Trong mặt phẳng tọa độ $Oxy$, cho các điểm $A({xA};{yA})$, $B({xB};{yB})$, $C({xC};{yC})$.'
     wrong_D = random.choice([p_pt for p_pt in [(xD, -yD), (-xD, yD), (xD + 2, yD), (xD - 2, yD), (xD, yD + 2)] if p_pt != (xD, yD)])
     nb_da_1_d = f'\\True Tọa độ điểm $D$ sao cho $C$ là trọng tâm tam giác $ABD$ là $D({xD};{yD})$'
     nb_da_1_s = f'Tọa độ điểm $D$ sao cho $C$ là trọng tâm tam giác $ABD$ là $D({wrong_D[0]};{wrong_D[1]})$'

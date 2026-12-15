@@ -160,7 +160,7 @@ def bt_dang14_p2_b4_c2_hh10(self):
     P_val = leg1 + leg2 + hyp
     yN_tex = latex(yN).replace('\\frac', '\\dfrac')
     N_str = f'\\left(0;{yN_tex}\\right)' if yN.q != 1 else f'(0;{yN_tex})'
-    noidungcauhoi = f'Cho ba điểm $A({xA};{yA})$, $B({xB};{yB})$, $C({xC};{yC})$. Xét tính đúng sai của các khẳng định sau:\n'
+    noidungcauhoi = f'Cho ba điểm $A({xA};{yA})$, $B({xB};{yB})$, $C({xC};{yC})$.'
     nb_da_1_d = '\\True $A, B, C$ là ba đỉnh của một tam giác'
     nb_da_1_s = 'Ba điểm $A, B, C$ thẳng hàng'
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]

@@ -147,7 +147,7 @@ def bt_dang5_p2_b3_c2_hh10(self):
     s_BC, s_AD, s_AC, s_BD = p2 + p3, p1 + p4, p1 + p3, p2 + p4
     s_OA, s_OB, s_OC, s_OD = o_pt + p1, o_pt + p2, o_pt + p3, o_pt + p4
     s_OM, s_ON, s_OG = o_pt + m1, o_pt + m2, o_pt + g_pt
-    noidungcauhoi = '''Cho tứ giác $%s$. Gọi $%s, %s$ lần lượt là trung điểm của các cạnh $%s$ và $%s$. Gọi $%s$ là trung điểm $%s$. Gọi $%s$ là điểm bất kì. Xét tính đúng sai của các khẳng định sau:''' % (quad_name, m1, m2, s_AB, s_CD, g_pt, s_MN, o_pt)
+    noidungcauhoi = '''Cho tứ giác $%s$. Gọi $%s, %s$ lần lượt là trung điểm của các cạnh $%s$ và $%s$. Gọi $%s$ là trung điểm $%s$. Gọi $%s$ là điểm bất kì.''' % (quad_name, m1, m2, s_AB, s_CD, g_pt, s_MN, o_pt)
     tikz_hinh = '''\\begin{tikzpicture}[line width=1pt, scale=0.8]
     \\coordinate (B) at (0,0);
     \\coordinate (C) at (3,0);

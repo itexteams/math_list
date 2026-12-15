@@ -146,7 +146,7 @@ def bt_dang14_p4_b1_c5_ds10(self):
 
 
                 # Câu hỏi
-                noidungcauhoi = ('Nhãn mỗi chiếc ghế trong hội trường gồm hai phần: phần đầu là một chữ cái (trong bảng $%s$ chữ cái khác nhau), phần thứ hai là một số nguyên dương nhỏ hơn $%s$. Tính số nhiêu chiếc ghế được ghi nhãn khác nhau.'
+                noidungcauhoi = ('Nhãn mỗi chiếc ghế trong hội trường gồm hai phần: phần đầu là một chữ cái (trong bảng $%s$ chữ cái khác nhau), phần thứ hai là một số nguyên dương nhỏ hơn $%s$. Tính số chiếc ghế được ghi nhãn khác nhau.'
                                 %(latex(a),latex(b+1))
                                 )
 

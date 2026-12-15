@@ -166,7 +166,7 @@ def bt_dang8_p2_b4_c2_hh10(self):
     N_str = fmt_coord(0, yN)
     xM_tex = latex(xM).replace('\\frac', '\\dfrac')
     yN_tex = latex(yN).replace('\\frac', '\\dfrac')
-    noidungcauhoi = f'Trong mặt phẳng tọa độ $Oxy$, cho ba điểm $A({xA};{yA})$, $B({xB};{yB})$, $C({xC};{yC})$. Xét tính đúng sai của các khẳng định sau:\n'
+    noidungcauhoi = f'Trong mặt phẳng tọa độ $Oxy$, cho ba điểm $A({xA};{yA})$, $B({xB};{yB})$, $C({xC};{yC})$.'
     nb_da_1_d = '\\True $A, B, C$ là ba đỉnh một tam giác'
     nb_da_1_s = 'Ba điểm $A, B, C$ thẳng hàng'
     list_nb_da_1 = [nb_da_1_d, nb_da_1_s]

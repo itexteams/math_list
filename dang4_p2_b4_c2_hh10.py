@@ -161,7 +161,7 @@ def bt_dang4_p2_b4_c2_hh10(self):
     lc_true = fmt_lc(m, n)
     wrong_mn = random.choice([q for q in [(m, -n), (-m, n), (m + 1, n), (m - 1, n), (m, n + 1), (m, n - 1)] if q != (m, n) and q[0] != 0 and q[1] != 0])
     lc_false = fmt_lc(wrong_mn[0], wrong_mn[1])
-    noidungcauhoi = f'Trong mặt phẳng tọa độ $Oxy$, cho các vectơ $\\vec{{a}}=({a1};{a2})$, $\\vec{{b}}=({b1};{b2})$ và $\\vec{{c}}=({c1};{c2})$. Xét tính đúng sai của các khẳng định sau:\n'
+    noidungcauhoi = f'Trong mặt phẳng tọa độ $Oxy$, cho các vectơ $\\vec{{a}}=({a1};{a2})$, $\\vec{{b}}=({b1};{b2})$ và $\\vec{{c}}=({c1};{c2})$.'
     wrong_d = random.choice([(d1 + 1, d2), (d1 - 1, d2), (d1, d2 + 1), (d1, d2 - 1)])
     nb_da_1_d = f'\\True ${p}\\vec{{a}}-\\vec{{b}}-{r}\\vec{{c}}=({d1};{d2})$'
     nb_da_1_s = f'${p}\\vec{{a}}-\\vec{{b}}-{r}\\vec{{c}}=({wrong_d[0]};{wrong_d[1]})$'
