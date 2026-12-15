@@ -1,13 +1,11 @@
-
 import sys
-from PyQt5.QtWidgets import QApplication, QColorDialog, QMainWindow, QSplitter, QTreeWidget, QSpacerItem, QSizePolicy, QTreeWidgetItem, QCheckBox, QFileDialog, QVBoxLayout, QTextEdit, QPushButton, QWidget, QLabel, QLineEdit, QDialog, QAction, QMessageBox, QScrollBar, QHeaderView, QMenu, QGridLayout
+from PyQt5.QtWidgets import QApplication, QMainWindow, QTreeWidget, QTreeWidgetItem, QCheckBox, QFileDialog, QVBoxLayout, QTextEdit, QPushButton, QWidget, QLabel, QLineEdit, QDialog, QAction, QMessageBox
 from sympy import *
 from sympy.abc import x
 import sympy as sp
-from sympy import symbols,sqrt,evaluate,Subs,latex, Rational, expand, simplify, integrate
+from sympy import symbols, sqrt, evaluate, Subs, latex, Rational
 import random
 import math
-from sympy import Rational
 from fractions import Fraction as frac
 from random import randint
 from PyQt5.QtGui import QTextCursor
@@ -15,238 +13,312 @@ from PyQt5.QtGui import QFont
 import hashlib
 import uuid
 import os
-from sympy import symbols, Eq, solve
-import numpy as np
-from PyQt5.QtGui import QIcon
-from math import factorial
-from PyQt5.QtCore import Qt
-from PyQt5.QtGui import QTextDocument
-from subprocess import run, CalledProcessError
-import shutil
-from PyQt5.QtWidgets import QProgressBar
-from docx import Document
-from PyQt5 import QtGui
-import re
-import pandas as pd
-from PyQt5.QtGui import QPixmap
-import subprocess
-import platform
-import json
 from decimal import Decimal, ROUND_HALF_UP
-from PyQt5.QtWidgets import QComboBox, QPushButton, QVBoxLayout, QWidget
-from PyQt5.QtWidgets import QApplication, QWidget, QVBoxLayout, QSpinBox, QTreeWidget, QTreeWidgetItem, QCheckBox, QTextEdit, QPushButton, QHBoxLayout
-from random import randint, choice, shuffle
-from sympy import latex
-from fractions import Fraction
-from collections import Counter
-from random import sample
-import shutil
-import sys
-from PyQt5.QtWidgets import QApplication, QMainWindow, QTableWidget, QTableWidgetItem, QVBoxLayout, QWidget
-from PyQt5.QtCore import Qt
-import qrcode
-import json
-import glob
-import os
-import platform
-import subprocess
-import hashlib
-import base64
-from datetime import datetime, timedelta
-from PyQt5.QtWidgets import (QApplication, QDialog, QVBoxLayout, QLabel, QLineEdit, QPushButton, QMessageBox)
-from sympy import symbols, solve, Lt
-#from PyQt5.QtWebEngineWidgets import QWebEngineView
-#from PyQt5.QtCore import QUrl
-#from sympy import latex
-import re
-import pyperclip
-import warnings
-warnings.filterwarnings("ignore", category=FutureWarning)
-
-import google.generativeai as genai
-from sympy.abc import x, y, z, t
-import sys
-import os
-from PyQt5.QtWidgets import (
-    QApplication, QWidget, QVBoxLayout, QPushButton, QLabel, QFileDialog, QMessageBox
-)
-from pdf2image import convert_from_path
-from math import degrees
-import openpyxl
-from openpyxl import Workbook
-from openpyxl.styles import Alignment, Font
-from openpyxl.utils import get_column_letter
-from sympy import simplify, collect
-from itertools import combinations
-import itertools
-from PyQt5.QtCore import QSettings
-import sys
-import os
-import platform
-import subprocess
-import hashlib
-import time
-from datetime import datetime, timedelta
-# Bổ sung các widget và core cho Splash Screen
-from PyQt5.QtWidgets import (
-    QApplication, QMainWindow, QWidget, QDialog, QLabel, QLineEdit, 
-    QPushButton, QComboBox, QCheckBox, QTextEdit, QVBoxLayout, 
-    QHBoxLayout, QGridLayout, QMessageBox, QColorDialog,
-    QSplashScreen, QProgressBar  # <-- BỔ SUNG 2 CÁI NÀY
-)
-from PyQt5.QtCore import Qt, QSettings, QThread, pyqtSignal  # <-- BỔ SUNG QThread, pyqtSignal
-from PyQt5.QtGui import QIcon, QPixmap, QFont
-from PyQt5.QtGui import QFont, QBrush, QColor
-from PyQt5.QtWidgets import (
-    QApplication, QMainWindow, QWidget, QVBoxLayout, QHBoxLayout,
-    QSplitter, QTreeWidget, QTreeWidgetItem, QTextEdit, QLabel, 
-    QSpacerItem, QSizePolicy, QStackedWidget, QPushButton, QCheckBox, QSpinBox,
-    QScrollArea  # <-- Thêm mục này vào đây
-)
-from PyQt5.QtWidgets import QCheckBox
-from PyQt5.QtGui import QPainter, QColor, QPen
-from PyQt5.QtCore import Qt, QPropertyAnimation, pyqtProperty
-from functools import wraps
-import re
-import uuid
-import json, base64
-from datetime import datetime
-from nacl.signing import VerifyKey
-from nacl.encoding import HexEncoder
-from nacl.exceptions import BadSignatureError
-### CÔNG CỤ
-import sys
-import numpy as np
-from PyQt5.QtWidgets import (
-    QApplication, QMainWindow, QPushButton, QDialog, 
-    QVBoxLayout, QHBoxLayout, QTabWidget, QWidget, 
-    QLabel, QSlider, QDoubleSpinBox, QGroupBox
-)
-from PyQt5.QtCore import Qt
-from matplotlib.backends.backend_qt5agg import FigureCanvasQTAgg as FigureCanvas
-from matplotlib.figure import Figure
-from mpl_toolkits.mplot3d import Axes3D  # Cần cho 3D
 
 
 def bt_dang25_p4_b5_c2_hh10(self):
-    def fmt_term_dot(u,c,v,is_first):
-        inner='%d-%s'%(c,v)
-        if is_first:
-            return '%d(%s)'%(u,inner)
-        if u>0:
-            return '+%d(%s)'%(u,inner)
-        return '%d(%s)'%(u,inner)
-    def fmt_sq_lin(c,sg,v):
-        if c==0:
-            return '%s^2'%v
-        if sg==1:
-            return '(%d+%s)^2'%(c,v)
-        return '(%d-%s)^2'%(c,v)
-    def fmt_lin_xy(s,c0):
-        res='x+y' if s==1 else 'x-y'
-        if c0>0:
-            res+='-%d'%c0
-        elif c0<0:
-            res+='+%d'%(-c0)
-        return res
-    def fmt_x_of_y(s,d):
-        res='y' if s==1 else '-y'
-        if d>0:
-            res+='+%d'%d
-        elif d<0:
-            res+='%d'%d
-        return res
-    def fmt_rhs_y(c_rhs):
-        if c_rhs>0:
-            return '2y+%d'%c_rhs
-        if c_rhs<0:
-            return '2y%d'%c_rhs
-        return '2y'
-    def fmt_quad(b_q,c_q):
-        res='y^2'
-        if b_q==1:
-            res+='+y'
-        elif b_q==-1:
-            res+='-y'
-        elif b_q>0:
-            res+='+%dy'%b_q
-        elif b_q<0:
-            res+='%dy'%b_q
-        if c_q>0:
-            res+='+%d'%c_q
-        elif c_q<0:
-            res+='%d'%c_q
-        return res+'=0'
-    lisdang=['1','2','3']
-    dang=random.choice(lisdang)
-    target_ang=135 if dang=='2' else 45
-    while True:
-        xA=random.choice([-5,-4,-3,-2,-1,1,2,3,4,5])
-        yA=random.choice([-5,-4,-3,-2,-1,1,2,3,4,5])
-        xB=random.choice([-5,-4,-3,-2,-1,1,2,3,4,5])
-        yB=random.choice([-5,-4,-3,-2,-1,1,2,3,4,5])
-        s=random.choice([-1,1])
-        k=random.choice([-4,-3,-2,2,3,4])
-        ux=k
-        uy=s*k
-        xC=xB+ux
-        yC=yB+uy
-        d=xB-s*yB
-        p=xA-d
-        r1=s*p
-        r2=yA
-        if r1==r2 or r1==yB or r2==yB:
-            continue
-        if abs(r1)>8 or abs(s*r1+d)>8 or abs(s*r2+d)>8:
-            continue
-        pos_check=(yB-r1)*(yB-r2)
-        if dang in ['1','2'] and pos_check>0:
-            break
-        if dang=='3' and pos_check<0:
-            break
-    ys=sorted([r1,r2])
-    y1,y2=ys[0],ys[1]
-    x1,x2=s*y1+d,s*y2+d
-    k2=k**2
-    c0=xA+s*yA
-    c_rhs=-(yA+s*p)
-    b_q=-(y1+y2)
-    c_q=y1*y2
-    ma1x,ma1y=xA-x1,yA-y1
-    mb1x,mb1y=xB-x1,yB-y1
-    dot1=ma1x*mb1x+ma1y*mb1y
-    ang1=45 if dot1>0 else 135
-    cos1_s='\\frac{1}{\\sqrt{2}}' if dot1>0 else '-\\frac{1}{\\sqrt{2}}'
-    stt1='thỏa mãn' if ang1==target_ang else 'không thỏa mãn'
-    ma2x,ma2y=xA-x2,yA-y2
-    mb2x,mb2y=xB-x2,yB-y2
-    dot2=ma2x*mb2x+ma2y*mb2y
-    ang2=45 if dot2>0 else 135
-    cos2_s='\\frac{1}{\\sqrt{2}}' if dot2>0 else '-\\frac{1}{\\sqrt{2}}'
-    stt2='thỏa mãn' if ang2==target_ang else 'không thỏa mãn'
-    pts_ok=[]
-    if ang1==target_ang:
-        pts_ok.append((x1,y1))
-    if ang2==target_ang:
-        pts_ok.append((x2,y2))
-    if len(pts_ok)==1:
-        kl_str='Vậy $M(%d;%d)$ là điểm cần tìm.'%(pts_ok[0][0],pts_ok[0][1])
-    else:
-        kl_str='Vậy $M(%d;%d)$ hoặc $M(%d;%d)$ là các điểm cần tìm.'%(pts_ok[0][0],pts_ok[0][1],pts_ok[1][0],pts_ok[1][1])
-    cos_target_str='|\\cos 135^\\circ|' if target_ang==135 else '\\cos 45^\\circ'
-    noidungcauhoi=('Cho ba điểm $A(%d;%d)$, $B(%d;%d)$ và $C(%d;%d)$. Tìm điểm $M$ nằm trên đường thẳng $BC$ sao cho góc $\\widehat{AMB}=%d^\\circ$.\n'%(xA,yA,xB,yB,xC,yC,target_ang))
-    loigiai=('Giả sử $M(x;y)$ suy ra $\\overrightarrow{MA}(%d-x;%d-y)$, $\\overrightarrow{MB}(%d-x;%d-y)$, $\\overrightarrow{BC}(%d;%d)$.\\\\\n'
-             'Vì $\\widehat{AMB}=%d^\\circ$ suy ra $|\\cos AMB|=|\\cos(\\overrightarrow{MA};\\overrightarrow{BC})|$\\\\\n'
-             '$\\Leftrightarrow %s=\\frac{|\\overrightarrow{MA}\\cdot\\overrightarrow{BC}|}{|\\overrightarrow{MA}|\\cdot|\\overrightarrow{BC}|} \\Leftrightarrow \\frac{\\sqrt{2}}{2}=\\frac{|%s%s|}{\\sqrt{%s+%s}\\sqrt{%d+%d}}$\\\\\n'
-             '$\\Leftrightarrow \\sqrt{%s+%s}=|%s|$ $(*)$.\\\\\n'
-             'Mặt khác $M$ thuộc đường thẳng $BC$ nên hai vectơ $\\overrightarrow{MB},\\overrightarrow{BC}$ cùng phương.\\\\\n'
-             'Suy ra $\\frac{%d-x}{%d}=\\frac{%d-y}{%d} \\Leftrightarrow x=%s$ thế vào $(*)$ ta được\\\\\n'
-             '$\\sqrt{%s+%s}=|%s| \\Leftrightarrow %s \\Leftrightarrow y=%d$ hoặc $y=%d$.\\\\\n'
-             'Với $y=%d \\Rightarrow x=%d$ ta có $\\overrightarrow{MA}(%d;%d)$, $\\overrightarrow{MB}(%d;%d) \\Rightarrow \\cos AMB=\\cos(\\overrightarrow{MA};\\overrightarrow{MB})=%s$.\\\\\n'
-             'Khi đó $\\widehat{AMB}=%d^\\circ$ (%s).\\\\\n'
-             'Với $y=%d \\Rightarrow x=%d$ ta có $\\overrightarrow{MA}(%d;%d)$, $\\overrightarrow{MB}(%d;%d) \\Rightarrow \\cos AMB=\\cos(\\overrightarrow{MA};\\overrightarrow{MB})=%s$.\\\\\n'
-             'Khi đó $\\widehat{AMB}=%d^\\circ$ (%s). %s\n'%(xA,yA,xB,yB,ux,uy,target_ang,cos_target_str,fmt_term_dot(ux,xA,'x',True),fmt_term_dot(uy,yA,'y',False),fmt_sq_lin(xA,-1,'x'),fmt_sq_lin(yA,-1,'y'),k2,k2,fmt_sq_lin(xA,-1,'x'),fmt_sq_lin(yA,-1,'y'),fmt_lin_xy(s,c0),xB,ux,yB,uy,fmt_x_of_y(s,d),fmt_sq_lin(p,-s,'y'),fmt_sq_lin(yA,-1,'y'),fmt_rhs_y(c_rhs),fmt_quad(b_q,c_q),y1,y2,y1,x1,ma1x,ma1y,mb1x,mb1y,cos1_s,ang1,stt1,y2,x2,ma2x,ma2y,mb2x,mb2y,cos2_s,ang2,stt2,kl_str))
-    noidungcauhoi=noidungcauhoi.replace('- -','+').replace('+ -','-').replace('--','+').replace('+-','-')
-    loigiai=loigiai.replace('- -','+').replace('+ -','-').replace('--','+').replace('+-','-')
-    content = ('\\begin{minipage}{\\textwidth} \n' '\\begin{ex}\n'+ str(noidungcauhoi)+ '\\loigiai{ \n' +str(loigiai)+'}\n' '\\end{ex}\n \\end{minipage} \n\n').replace('\\frac', '\\dfrac')
+    # Khai báo biến
+    lisdang = ['1']
+    dang = random.choice(lisdang)
+    
+    if dang == '1':
+        # Random 4 tên điểm phân biệt cho trạm bơm, hai bồn hoa và cổng
+        chu_cai = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'K', 'M', 'N', 'P', 'Q', 'R', 'S', 'T', 'U', 'V']
+        ptA, ptB, ptC, ptM = random.sample(chu_cai, 4)
+    
+        # Random tọa độ trạm bơm A, hai bồn hoa B, C và đảm bảo tọa độ cổng M nguyên dương
+        # Đồng thời kiểm tra tỉ lệ vẽ TikZ để trạm bơm di chuyển ngẫu nhiên và bố cục luôn đẹp
+        while True:
+            xA = randint(1, 5)
+            yA = randint(1, 4)
+            u1 = randint(4, 7)
+            u2 = randint(2, 5)
+            xB = xA + u1
+            yB = yA + u2
+    
+            v1 = randint(1, 4)
+            v2 = randint(4, 7)
+            xC = xA + v1
+            yC = yA + v2
+    
+            dot_check = u1 * v1 + u2 * v2
+            norm_AB_check = u1**2 + u2**2
+    
+            # Điều kiện để góc nhọn, chân đường vuông góc H nằm gọn trong đoạn AB và phân biệt hướng rõ ràng
+            if u1 * v2 - u2 * v1 > 5 and 0.2 * norm_AB_check < dot_check < 0.85 * norm_AB_check:
+                # Kiểm tra tọa độ cổng M(xM; 0) sao cho CM vuông góc AB:
+                # u1*(xM - xC) + u2*(0 - yC) = 0  <=>  xM = xC + (u2 * yC) / u1
+                if (u2 * yC) % u1 == 0:
+                    xM = xC + (u2 * yC) // u1
+                    if xB - 2 <= xM <= xB + 2 and xM != xC:
+                        # Quy đổi tọa độ bài toán sang hệ tọa độ vẽ TikZ đồng tỉ lệ (giữ nguyên góc và vuông góc)
+                        max_x = max(xB, xC, xM)
+                        max_y = max(yB, yC)
+                        scale_plot = min(7.6 / max_x, 5.4 / max_y)
+                        Ax, Ay = xA * scale_plot, yA * scale_plot
+                        Bx, By = xB * scale_plot, yB * scale_plot
+                        Cx, Cy = xC * scale_plot, yC * scale_plot
+                        Mx = xM * scale_plot
+    
+                        # Đảm bảo máy bơm không đè trục Oy/Ox và hai bồn hoa, cổng tách biệt rõ ràng
+                        if Ax >= 0.92 and Ay >= 0.85 and By >= 2.0 and (Bx - Cx) >= 1.8 and (Cy - By) >= 0.4:
+                            break
+    
+        # Tính toán các vectơ và tích vô hướng
+        dot_prod = u1 * v1 + u2 * v2
+        norm_AB_sq = u1**2 + u2**2
+        norm_AC_sq = v1**2 + v2**2
+    
+        len_AB_latex = latex(sqrt(norm_AB_sq))
+        len_AC_latex = latex(sqrt(norm_AC_sq))
+        cos_val = Rational(dot_prod, 1) / (sqrt(norm_AB_sq) * sqrt(norm_AC_sq))
+        cos_latex = latex(sp.simplify(cos_val))
+    
+        # Tính góc BAC ra độ và phút (làm tròn đến phút)
+        angle_rad = math.acos(float(cos_val))
+        angle_deg_float = math.degrees(angle_rad)
+        total_minutes_dec = Decimal(str(angle_deg_float * 60)).quantize(Decimal('1'), rounding=ROUND_HALF_UP)
+        total_minutes = int(total_minutes_dec)
+        deg_val = total_minutes // 60
+        min_val = total_minutes % 60
+    
+        if min_val == 0:
+            goc_kq_str = "%d^\\circ" % deg_val
+        else:
+            goc_kq_str = "%d^\\circ %02d'" % (deg_val, min_val)
+    
+        # Tính góc phương vị của AB và AC để vẽ cung góc tại trạm bơm A chính xác theo vị trí random
+        ang_AB = math.degrees(math.atan2(u2, u1))
+        ang_AC = math.degrees(math.atan2(v2, v1))
+    
+        # Định dạng số nguyên dương/âm trong phép trừ tọa độ
+        def fmt_sub(val):
+            return "(%d)" % val if val < 0 else "%d" % val
+    
+        # Tạo các cụm cỏ và hoa dại trang trí trên sân vườn, tự động tránh đè lên máy bơm, bồn hoa, cổng và nhãn
+        avoid_zones = [
+            (Ax - 0.42, Ay + 0.15, 0.95, 0.72),   # Thân máy bơm A
+            (Ax + 0.95, Ay - 0.35, 1.25, 0.48),   # Nhãn Trạm bơm A
+            (Bx, By, 0.95, 0.55),                 # Bồn hoa B
+            (Bx, By + 0.55, 1.15, 0.45),          # Nhãn Bồn hoa B
+            (Cx, Cy, 0.95, 0.55),                 # Bồn hoa C
+            (Cx, Cy + 0.55, 1.15, 0.45),          # Nhãn Bồn hoa C
+            (Mx + 0.55, 0.35, 0.95, 0.55),        # Cổng M
+            (Mx + 0.58, 0.90, 1.00, 0.45),        # Nhãn Cổng M
+        ]
+    
+        def is_clear(px, py):
+            for zx, zy, rx, ry in avoid_zones:
+                if abs(px - zx) < rx and abs(py - zy) < ry:
+                    return False
+            return True
+    
+        tuft_candidates = [
+            (0.6, 5.8), (1.9, 5.4), (0.6, 4.5), (1.7, 4.1), (0.8, 3.4),
+            (5.5, 5.8), (7.6, 5.8), (8.6, 5.5), (6.6, 5.0), (5.0, 4.5),
+            (2.8, 3.3), (5.8, 4.1), (8.5, 3.1), (6.5, 2.6), (3.8, 2.2),
+            (6.4, 1.8), (4.8, 1.2), (8.5, 1.5), (0.8, 0.6), (2.2, 0.4),
+            (5.2, 0.4), (8.5, 0.5)
+        ]
+        grass_lines = []
+        for gx0, gy0 in tuft_candidates:
+            gx = gx0 + random.uniform(-0.15, 0.15)
+            gy = gy0 + random.uniform(-0.12, 0.12)
+            if 0.3 <= gx <= 8.9 and 0.25 <= gy <= 6.1 and is_clear(gx, gy):
+                grass_lines.append(
+                    "\\draw[green!48!black, line width=0.65pt] (%.2f,%.2f) -- ++(-0.12,0.15) "
+                    "(%.2f,%.2f) -- ++(-0.04,0.20) (%.2f,%.2f) -- ++(0.05,0.19) (%.2f,%.2f) -- ++(0.13,0.13);"
+                    % (gx, gy, gx, gy, gx, gy, gx, gy)
+                )
+        for gx in [0.45, 2.25, 4.55, 6.85, 8.65]:
+            grass_lines.append(
+                "\\draw[green!48!black, line width=0.65pt] (%.2f,-1.18) -- ++(-0.10,0.13) "
+                "(%.2f,-1.18) -- ++(-0.03,0.17) (%.2f,-1.18) -- ++(0.04,0.16) (%.2f,-1.18) -- ++(0.11,0.12);"
+                % (gx, gx, gx, gx)
+            )
+        grass_tikz = "\n".join(grass_lines)
+    
+        daisy_candidates = [
+            (1.3, 4.9), (8.3, 3.8), (7.6, 2.3), (3.9, 0.65), (8.8, 0.75)
+        ]
+        daisy_lines = []
+        for dx0, dy0 in daisy_candidates:
+            dx = dx0 + random.uniform(-0.15, 0.15)
+            dy = dy0 + random.uniform(-0.12, 0.12)
+            if 0.4 <= dx <= 8.9 and 0.35 <= dy <= 5.9 and is_clear(dx, dy):
+                daisy_lines.append(
+                    "\\begin{scope}[shift={(%.2f,%.2f)}]\n"
+                    "  \\fill[green!55!black] (-0.11,-0.02) ellipse (0.09 and 0.035) (0.11,-0.02) ellipse (0.09 and 0.035);\n"
+                    "  \\foreach \\ang in {0,72,144,216,288}{\\fill[white] ($(0,0.05)+(\\ang:0.06)$) circle (0.038);}\n"
+                    "  \\fill[yellow!90!orange] (0,0.05) circle (0.04);\n"
+                    "\\end{scope}"
+                    % (dx, dy)
+                )
+        daisy_tikz = "\n".join(daisy_lines)
+    
+        # Xây dựng hình vẽ TikZ mô phỏng khu vườn theo hình mẫu với vị trí máy bơm và các đối tượng được random
+        hinh_ve_template = r"""\begin{center} \scalebox{0.6}{
+    \begin{tikzpicture}[scale=0.88, font=\footnotesize\sffamily, line join=round, line cap=round, >=stealth]
+    \begin{scope}
+    \clip[rounded corners=6pt] (-1.65,-1.25) rectangle (10.25,7.35);
+    \shade[top color=cyan!18!white, bottom color=cyan!6!white] (-1.65,6.45) rectangle (10.25,7.35);
+    \shade[top color=lime!75!green!92, bottom color=green!60!lime!88] (-1.65,-1.25) rectangle (10.25,6.55);
+    \fill[orange!18!brown!30] (-0.82,-0.92) rectangle (0.0,6.58);
+    \fill[orange!18!brown!30] (-0.82,-0.92) rectangle (9.45,0.0);
+    \draw[brown!40!orange!55, line width=0.6pt] (-0.82,6.58) -- (-0.82,-0.92) -- (9.45,-0.92);
+    \shade[top color=lime!65!green!85, bottom color=lime!50!green!95] (0.0,0.0) rectangle (9.35,6.50);
+    \filldraw[fill=brown!65!orange!80, draw=brown!55!black, line width=0.5pt] (0.05,6.58) rectangle (9.05,6.68);
+    \filldraw[fill=brown!65!orange!80, draw=brown!55!black, line width=0.5pt] (0.05,6.84) rectangle (9.05,6.94);
+    \foreach \px in {0.20,0.62,1.04,1.46,1.88,2.30,2.72,3.14,3.56,3.98,4.40,4.82,5.24,5.66,6.08,6.50,6.92,7.34,7.76,8.18,8.60}{
+      \filldraw[left color=orange!45!brown!75, right color=brown!80!black!65, draw=brown!50!black, line width=0.5pt, rounded corners=2pt] (\px,6.44) rectangle (\px+0.26,7.06);
+      \fill[brown!40!black] (\px+0.13,6.63) circle (0.6pt) (\px+0.13,6.89) circle (0.6pt);
+    }
+    \foreach \fx in {-1.22, 9.65}{
+      \filldraw[fill=brown!70!orange!75, draw=brown!50!black, line width=0.5pt] (\fx-0.08,0.25) rectangle (\fx+0.08,5.85);
+      \foreach \fy in {0.45,1.05,1.65,2.25,2.85,3.45,4.05,4.65,5.25,5.80}{
+        \filldraw[fill=orange!50!brown!80, draw=brown!50!black, line width=0.5pt, rounded corners=1.5pt] (\fx-0.13,\fy-0.12) rectangle (\fx+0.13,\fy+0.12);
+        \fill[yellow!35!brown!55] (\fx-0.08,\fy-0.04) rectangle (\fx+0.08,\fy+0.06);
+      }
+    }
+    \foreach \tx in {-1.12, 9.58}{
+      \fill[green!35!black, opacity=0.3] (\tx,5.85) ellipse (0.55 and 0.16);
+      \filldraw[fill=brown!75!black, draw=brown!40!black, line width=0.6pt] (\tx-0.12,5.85) -- (\tx-0.09,6.45) -- (\tx+0.09,6.45) -- (\tx+0.12,5.85) -- cycle;
+      \fill[green!45!black] (\tx,6.62) circle (0.62) (\tx-0.42,6.48) circle (0.38) (\tx+0.42,6.48) circle (0.38) (\tx,7.02) circle (0.44);
+      \fill[green!65!black!85] (\tx,6.68) circle (0.55) (\tx-0.38,6.56) circle (0.34) (\tx+0.38,6.56) circle (0.34) (\tx,7.06) circle (0.38);
+      \fill[lime!70!green!90] (\tx-0.12,6.88) circle (0.30) (\tx+0.18,6.85) circle (0.26) (\tx,7.14) circle (0.24);
+    }
+    \foreach \bx in {-1.20, 9.65}{
+      \fill[green!42!black] (\bx,-0.65) circle (0.52) (\bx-0.30,-0.95) circle (0.36) (\bx+0.32,-0.92) circle (0.38) (\bx,0.18) circle (0.38) (\bx-0.25,0.02) circle (0.28) (\bx+0.25,0.05) circle (0.26);
+      \fill[green!65!black!85] (\bx,-0.60) circle (0.44) (\bx-0.24,-0.88) circle (0.30) (\bx+0.26,-0.86) circle (0.32) (\bx,0.22) circle (0.32) (\bx-0.18,0.08) circle (0.22);
+      \fill[lime!70!green!85] (\bx-0.08,-0.45) circle (0.22) (\bx+0.14,-0.65) circle (0.20) (\bx-0.04,0.30) circle (0.18);
+    }
+    %(grass_tikz)s
+    %(daisy_tikz)s
+    \draw[->, line width=1.6pt, black] (-0.48,0) -- (9.15,0);
+    \draw[->, line width=1.6pt, black] (0,-0.48) -- (0,7.08);
+    \node[below left, font=\normalsize\bfseries] at (-0.04,-0.02) {$O$};
+    \node[below, font=\normalsize\bfseries] at (8.95,-0.12) {$x$};
+    \node[right, font=\normalsize\bfseries] at (0.12,6.92) {$y$};
+    \node[fill=yellow!8!white, draw=brown!65!black, line width=0.8pt, rounded corners=6pt, inner xsep=10pt, inner ysep=3.5pt] at (4.45,-0.52) {\textbf{Hàng rào phía Nam (trục $Ox$)}};
+    \coordinate (O) at (0,0);
+    \coordinate (A) at (%(Ax).2f,%(Ay).2f);
+    \coordinate (B) at (%(Bx).2f,%(By).2f);
+    \coordinate (C) at (%(Cx).2f,%(Cy).2f);
+    \coordinate (M) at (%(Mx).2f,0);
+    \coordinate (H) at ($(A)!(C)!(B)$);
+    \foreach \bed in {B,C}{
+      \begin{scope}[shift={(\bed)}]
+        \fill[green!35!black, opacity=0.35] (0,-0.16) ellipse (0.68 and 0.25);
+        \filldraw[left color=brown!75!black, right color=brown!55!orange!85, draw=brown!40!black, line width=0.6pt] (-0.62,0) arc (180:360:0.62 and 0.24) -- (0.62,-0.16) arc (360:180:0.62 and 0.24) -- cycle;
+        \filldraw[fill=brown!65!orange!80, draw=brown!40!black, line width=0.6pt] (0,0) ellipse (0.62 and 0.24);
+        \fill[brown!38!black] (0,0) ellipse (0.52 and 0.18);
+        \foreach \fx/\fy/\fr in {-0.38/0.02/0.14,-0.22/0.12/0.15,0.0/0.15/0.15,0.24/0.12/0.15,0.38/0.02/0.14,-0.28/-0.08/0.13,0.0/-0.10/0.14,0.28/-0.08/0.13}{
+          \fill[green!62!black] (\fx,\fy) circle (\fr);
+          \fill[lime!65!green] (\fx,\fy+0.03) circle (0.09);
+        }
+        \foreach \fx/\fy/\fc in {-0.38/0.06/pink!85!red,-0.20/0.17/orange!80!yellow,0.04/0.20/pink!80!magenta,0.26/0.15/white,0.40/0.04/yellow!85!orange,-0.24/-0.06/white,0.02/-0.08/pink!85!red,0.26/-0.06/orange!85!red}{
+          \fill[\fc] (\fx,\fy) circle (0.075);
+          \fill[yellow!95!orange] (\fx,\fy) circle (0.032);
+        }
+      \end{scope}
+    }
+    \begin{scope}[shift={(A)}]
+      \filldraw[fill=cyan!25!blue!65, draw=blue!35!black, line width=0.7pt, rounded corners=1pt] (-0.82,-0.16) rectangle (-0.12,-0.08);
+      \filldraw[top color=cyan!35!blue!55, bottom color=blue!40!cyan!75, draw=blue!35!black, line width=0.7pt, rounded corners=2pt] (-0.78,-0.08) rectangle (-0.30,0.32);
+      \foreach \vy in {0.01,0.10,0.19}{
+        \fill[white] (-0.72,\vy) rectangle (-0.36,\vy+0.045);
+      }
+      \filldraw[fill=cyan!25!white, draw=blue!35!black, line width=0.7pt, rounded corners=1pt] (-0.30,-0.08) rectangle (-0.15,0.22);
+      \draw[blue!35!black, line width=1.4pt] (-0.22,0.22) -- (-0.22,0.54);
+      \filldraw[fill=cyan!65!blue!70, draw=blue!35!black, line width=0.6pt] (-0.22,0.52) -- (-0.01,0.52) -- (-0.01,0.39) -- (-0.22,0.39) -- cycle;
+    \end{scope}
+    \begin{scope}[shift={(M)}]
+      \filldraw[fill=brown!70!orange!80, draw=brown!45!black, line width=0.5pt] (0.14,0.14) rectangle (1.02,0.22);
+      \filldraw[fill=brown!70!orange!80, draw=brown!45!black, line width=0.5pt] (0.14,0.36) rectangle (1.02,0.44);
+      \foreach \gx/\gh in {0.16/0.48, 0.34/0.56, 0.52/0.60, 0.70/0.56, 0.88/0.48}{
+        \filldraw[left color=orange!45!brown!80, right color=brown!80!black!65, draw=brown!45!black, line width=0.5pt, rounded corners=1.5pt] (\gx,0.02) rectangle (\gx+0.13,\gh);
+      }
+    \end{scope}
+    \fill[green!50!black, opacity=0.18] (A) -- ($(A)+(%(ang_AB).2f:0.75cm)$) arc (%(ang_AB).2f:%(ang_AC).2f:0.75cm) -- cycle;
+    \draw[line width=1.1pt, black] ($(A)+(%(ang_AB).2f:0.75cm)$) arc (%(ang_AB).2f:%(ang_AC).2f:0.75cm);
+    \draw[line width=1.4pt, black] (B) -- (A) -- (C);
+    \draw[line width=1.4pt, dashed, black] (C) -- (M);
+    \draw[line width=1.1pt, black] ($(H)!0.28cm!(A)$) -- ($(H)!0.28cm!(A)+(H)!0.28cm!(M)-(H)$) -- ($(H)!0.28cm!(M)$);
+    \fill[black] (A) circle (2.6pt) (B) circle (2.6pt) (C) circle (2.6pt);
+    \filldraw[fill=white, draw=black, line width=1.4pt] (M) circle (2.8pt);
+    \node[anchor=north west, fill=white, draw=green!45!black, line width=0.7pt, rounded corners=4pt, inner xsep=5pt, inner ysep=2.5pt] at ($(A)+(0.02,-0.14)$) {\textbf{Trạm bơm $%(ptA)s$}};
+    \node[fill=white, draw=green!45!black, line width=0.7pt, rounded corners=4pt, inner xsep=5pt, inner ysep=2.5pt] at ($(B)+(0,0.52)$) {\textbf{Bồn hoa $%(ptB)s$}};
+    \node[fill=white, draw=green!45!black, line width=0.7pt, rounded corners=4pt, inner xsep=5pt, inner ysep=2.5pt] at ($(C)+(0,0.52)$) {\textbf{Bồn hoa $%(ptC)s$}};
+    \node[fill=white, draw=green!45!black, line width=0.7pt, rounded corners=4pt, inner xsep=5pt, inner ysep=2.5pt] at ($(M)+(0.58,0.88)$) {\textbf{Cổng $%(ptM)s$}};
+    \end{scope}
+    \end{tikzpicture} }
+    \end{center}
+    """
+    
+        hinh_ve = hinh_ve_template % {
+            'grass_tikz': grass_tikz,
+            'daisy_tikz': daisy_tikz,
+            'Ax': Ax, 'Ay': Ay,
+            'Bx': Bx, 'By': By,
+            'Cx': Cx, 'Cy': Cy,
+            'Mx': Mx,
+            'ang_AB': ang_AB,
+            'ang_AC': ang_AC,
+            'ptA': ptA, 'ptB': ptB, 'ptC': ptC, 'ptM': ptM,
+        }
+    
+        # Nội dung câu hỏi
+        noidungcauhoi = (
+            '''Một kiến trúc sư vẽ sơ đồ một khu vườn lên mặt phẳng tọa độ $Oxy$ (đơn vị trên mỗi trục là mét), trong đó hàng rào phía Nam của khu vườn nằm dọc theo trục $Ox$. Trong vườn, người ta bố trí một trạm bơm nước tại điểm $%s(%d; %d)$ và hai bồn hoa lớn tại các vị trí $%s(%d; %d)$ và $%s(%d; %d)$.%s
+    a) Tại trạm bơm $%s$, người ta lắp một vòi phun nước tự động có góc quay cố định. Để vòi phun có thể tưới phủ được cả hai bồn hoa $%s$ và $%s$, góc quay tối thiểu của vòi phun (tức là góc $\\widehat{%s%s%s}$) phải bằng bao nhiêu độ? (Làm tròn kết quả đến phút).\\\\
+    b) Chủ vườn muốn mở một chiếc cổng $%s$ nằm trên hàng rào phía Nam (trục $Ox$) và xây một lối đi thẳng từ bồn hoa $%s$ ra cổng $%s$ sao cho lối đi $%s%s$ vuông góc với lối đi nối từ trạm bơm $%s$ đến bồn hoa $%s$. Hãy xác định tọa độ vị trí đặt cổng $%s$ trên bản vẽ.'''
+            % (
+                ptA, xA, yA, ptB, xB, yB, ptC, xC, yC,
+                hinh_ve,
+                ptA, ptB, ptC, ptB, ptA, ptC,
+                ptM, ptC, ptM, ptC, ptM, ptA, ptB, ptM,
+                
+            )
+        )
+    
+        # Nội dung lời giải
+        loigiai = (
+            '''\\begin{enumEX}[a)]{1}
+    \\item Ta có tọa độ hai vectơ chỉ hướng từ trạm bơm $%s$ đến hai bồn hoa $%s$ và $%s$ là:\\\\
+    $\\overrightarrow{%s%s} = (%d - %s; %d - %s) = (%d; %d)$ và $\\overrightarrow{%s%s} = (%d - %s; %d - %s) = (%d; %d)$.\\\\
+    Tính tích vô hướng và độ dài của hai vectơ: \\\\
+    $\\overrightarrow{%s%s} \\cdot \\overrightarrow{%s%s} = %d \\cdot %d + %d \\cdot %d = %d + %d = %d$. \\\\
+    $\\left|\\overrightarrow{%s%s}\\right| = \\sqrt{%d^2 + %d^2} = \\sqrt{%d} = %s$; $\\left|\\overrightarrow{%s%s}\\right| = \\sqrt{%d^2 + %d^2} = \\sqrt{%d} = %s$. \\\\
+    Áp dụng công thức tính góc giữa hai vectơ: \\\\
+    $\\cos \\widehat{%s%s%s} = \\cos\\left(\\overrightarrow{%s%s}, \\overrightarrow{%s%s}\\right) = \\dfrac{\\overrightarrow{%s%s} \\cdot \\overrightarrow{%s%s}}{\\left|\\overrightarrow{%s%s}\\right| \\cdot \\left|\\overrightarrow{%s%s}\\right|} = \\dfrac{%d}{%s \\cdot %s} = %s$.\\\\
+    Suy ra: $\\widehat{%s%s%s} \\approx %s$. Vậy góc quay tối thiểu của vòi phun là $%s$. 
+    \\item Vì cổng $%s$ nằm trên trục $Ox$ nên tọa độ của $%s$ có dạng $%s(x; 0)$. Khi đó:\\\\
+    $\\overrightarrow{%s%s} = (x - %s; 0 - %s) = (x - %s; %d)$.\\\\
+    Để lối đi $%s%s$ vuông góc với lối đi $%s%s$ thì $\\overrightarrow{%s%s} \\cdot \\overrightarrow{%s%s} = 0$, tức là:\\\\
+    $%d(x - %s) + %d \\cdot (%d) = 0 \\Leftrightarrow %dx - %d - %d = 0 \\Leftrightarrow %dx = %d \\Leftrightarrow x = %d$.\\\\
+    Vậy trên bản vẽ, kiến trúc sư cần đặt cổng $%s$ tại vị trí có tọa độ $%s(%d; 0)$ (cách gốc tọa độ $O$ một khoảng $%d$ m dọc theo hàng rào phía Nam).
+    \\end{enumEX}'''
+            % (
+                ptA, ptB, ptC,
+                ptA, ptB, xB, fmt_sub(xA), yB, fmt_sub(yA), u1, u2,
+                ptA, ptC, xC, fmt_sub(xA), yC, fmt_sub(yA), v1, v2,
+                ptA, ptB, ptA, ptC, u1, v1, u2, v2, u1 * v1, u2 * v2, dot_prod,
+                ptA, ptB, u1, u2, norm_AB_sq, len_AB_latex,
+                ptA, ptC, v1, v2, norm_AC_sq, len_AC_latex,
+                ptB, ptA, ptC, ptA, ptB, ptA, ptC, ptA, ptB, ptA, ptC, ptA, ptB, ptA, ptC,
+                dot_prod, len_AB_latex, len_AC_latex, cos_latex,
+                ptB, ptA, ptC, goc_kq_str, goc_kq_str,
+                ptM, ptM, ptM,
+                ptC, ptM, fmt_sub(xC), fmt_sub(yC), fmt_sub(xC), -yC,
+                ptC, ptM, ptA, ptB, ptC, ptM, ptA, ptB,
+                u1, fmt_sub(xC), u2, -yC, u1, u1 * xC, u2 * yC, u1, u1 * xC + u2 * yC, xM,
+                ptM, ptM, xM, xM
+            )
+        )
+    
+    # Xuất câu hỏi với đáp án và lời giải đã được xáo trộn
+    content = (
+        '\\begin{minipage}{\\textwidth} \n'
+        '\\begin{ex}\n' + str(noidungcauhoi) + '\\loigiai{ \n' + str(loigiai) + '}\n'
+        '\\end{ex}\n \\end{minipage} \n\n')
     return content

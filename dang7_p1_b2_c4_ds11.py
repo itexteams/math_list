@@ -185,14 +185,28 @@ def bt_dang7_p1_b2_c4_ds11(self):
 
             # PHẦN XỬ LÝ XUẤT LATEX NÊN KHÔNG THAY ĐỔI TỪ ĐÂY TRỞ XUỐNG
             de_TN = random.choice(ds_abcd)
-            da_dung = f"\\True {de_TN[2]}" 
-            da_nhieu = de_TN[3:]
-            da_nhieu = [nhieu for nhieu in da_nhieu if nhieu != da_dung]
+            da_dung_raw = de_TN[2]
+            da_dung = f"\\True {da_dung_raw}"
+            da_nhieu = []
+            for nhieu in de_TN[3:]:
+                if nhieu != da_dung_raw and nhieu not in da_nhieu:
+                    da_nhieu.append(nhieu)
 
-            while len(set(da_nhieu)) < 3:
-                da_nhieu.append(random.choice(["$10$", "$20$", "$30$", "$40$", "$50$", "$60$"]))
+            bo_sung = [
+                f"${latex(-a*b)}$",
+                f"${latex(b - a)}$",
+                f"${latex(a + b + 1)}$",
+                f"${latex(a - b - 1)}$",
+                f"${latex(a*b + 1)}$",
+                f"${latex(a*b - 1)}$",
+                "$10$", "$20$", "$30$", "$40$", "$50$", "$60$"
+            ]
+            for extra in bo_sung:
+                if len(da_nhieu) >= 3:
+                    break
+                if extra != da_dung_raw and extra not in da_nhieu:
+                    da_nhieu.append(extra)
 
-            # print("Không đủ 3 đáp án nhiễu khác nhau. Cần viết thêm.")
             nhieu1, nhieu2, nhieu3 = random.sample(da_nhieu, 3)
             dap_an = [da_dung, nhieu1, nhieu2, nhieu3]
             random.shuffle(dap_an)

@@ -3271,6 +3271,7 @@ dang_p4_b5_c2_hh10 = [
     (3, "[0H25DV03] Góc: Tính số đo góc của tam giác"),
     (13, "[0H25DV13] Góc: Cho độ dài và tích vô hướng hai vectơ. Tìm cosin của góc giữa hai vetơ được biểu diễn qua hai vectơ đã cho"),            
     (2, "[0H25DV02] Ứng dụng: Tính công của lực tác dụng lên vật"),
+    (26, "[0H25DV26] Ứng dụng: Bài toán đặt trạm bơm nước trong khu vườn để tưới hoa"),
     (14, "[0H25DV14] Tổng hợp: Cho hai vec to biết độ dài, điều kiện độ dài, tính góc"),
     (15, "[0H25DV15] Tổng hợp: Cho hình chữ nhật, điểm thỏa mãn tỷ lệ, tính độ dài đoạn thẳng"),
     (16, "[0H25DV16] Tổng hợp: Cho hình thang, biết cạnh, trung điểm, tính tích vô hướng, góc"),
