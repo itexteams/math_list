@@ -128,115 +128,90 @@ from mpl_toolkits.mplot3d import Axes3D  # Cần cho 3D
 
 
 def bt_dang7_p1_b5_c1_hh11(self):
-    # Khai báo biến
-    lisdang = ['1']
-    dang = random.choice(lisdang)
+    lisdang=['1']
+    dang=random.choice(lisdang)
 
-    if dang == '1':
-        # Hình vẽ TikZ theo đúng phong cách yêu cầu: nét vẽ 1pt, điểm 1pt, màu đen, không random điểm
-        hinh_ve = (
-            "\\begin{center}\n"
-            "\\begin{tikzpicture}[scale=0.9, font=\\footnotesize, line join=round, line cap=round, >=stealth]\n"
-            "    \\coordinate (B1) at (0,0);\n"
-            "    \\coordinate (C1) at (3,0);\n"
-            "    \\coordinate (H1) at (1.5,0);\n"
-            "    \\coordinate (A1) at (0.7,2.3);\n"
-            "    \\draw[line width=1pt, black] (A1)--(B1)--(C1)--cycle;\n"
-            "    \\draw[line width=1pt, black] (A1)--(H1);\n"
-            "    \\fill[black] (A1) circle (1pt) node[above] {$A$};\n"
-            "    \\fill[black] (B1) circle (1pt) node[below left] {$B$};\n"
-            "    \\fill[black] (C1) circle (1pt) node[below right] {$C$};\n"
-            "    \\fill[black] (H1) circle (1pt) node[below] {$H$};\n"
-            "    \\node[below=0.6cm] at (H1) {Hình A};\n"
-            "    \\coordinate (B2) at (4.5,0);\n"
-            "    \\coordinate (C2) at (8.5,0);\n"
-            "    \\coordinate (A2) at (5.7,2.3);\n"
-            "    \\coordinate (D2) at (9.7,2.3);\n"
-            "    \\coordinate (O2) at (intersection of A2--C2 and B2--D2);\n"
-            "    \\draw[line width=1pt, black] (B2)--(C2)--(D2)--(A2)--cycle;\n"
-            "    \\draw[line width=1pt, black] (A2)--(C2) (B2)--(D2);\n"
-            "    \\fill[black] (A2) circle (1pt) node[above] {$A$};\n"
-            "    \\fill[black] (B2) circle (1pt) node[below left] {$B$};\n"
-            "    \\fill[black] (C2) circle (1pt) node[below right] {$C$};\n"
-            "    \\fill[black] (D2) circle (1pt) node[above right] {$D$};\n"
-            "    \\fill[black] (O2) circle (1pt) node[below] {$O$};\n"
-            "    \\node[below=0.6cm] at ($(B2)!0.5!(C2)$) {Hình B};\n"
-            "\\end{tikzpicture}\n"
-            "\\end{center}"
-        )
+    if dang=='1':
+        # Hình vẽ TikZ
+        hinh_ve = ('''\\begin{center}
+    \\begin{tikzpicture}[scale=0.9, font=\\footnotesize, line join=round, line cap=round, >=stealth]
+        \\coordinate (B1) at (0,0);
+        \\coordinate (C1) at (3,0);
+        \\coordinate (H1) at (1.5,0);
+        \\coordinate (A1) at (0.7,2.3);
+        \\draw[line width=1pt, black] (A1)--(B1)--(C1)--cycle;
+        \\draw[line width=1pt, black] (A1)--(H1);
+        \\fill[black] (A1) circle (1pt) node[above] {$A$};
+        \\fill[black] (B1) circle (1pt) node[below left] {$B$};
+        \\fill[black] (C1) circle (1pt) node[below right] {$C$};
+        \\fill[black] (H1) circle (1pt) node[below] {$H$};
+        \\node[below=0.6cm] at (H1) {Hình A};
+        \\coordinate (B2) at (4.5,0);
+        \\coordinate (C2) at (8.5,0);
+        \\coordinate (A2) at (5.7,2.3);
+        \\coordinate (D2) at (9.7,2.3);
+        \\coordinate (O2) at (intersection of A2--C2 and B2--D2);
+        \\draw[line width=1pt, black] (B2)--(C2)--(D2)--(A2)--cycle;
+        \\draw[line width=1pt, black] (A2)--(C2) (B2)--(D2);
+        \\fill[black] (A2) circle (1pt) node[above] {$A$};
+        \\fill[black] (B2) circle (1pt) node[below left] {$B$};
+        \\fill[black] (C2) circle (1pt) node[below right] {$C$};
+        \\fill[black] (D2) circle (1pt) node[above right] {$D$};
+        \\fill[black] (O2) circle (1pt) node[below] {$O$};
+        \\node[below=0.6cm] at ($(B2)!0.5!(C2)$) {Hình B};
+    \\end{tikzpicture}
+    \\end{center}''')
 
-        # Nội dung câu hỏi (chuyển đổi || thành // theo quy tắc LaTeX)
-        cauhoi_text = (
-            "Cho hai hình vẽ sau:\\\\"
-            "Trên Hình A có $\\begin{cases} AH \\perp BC \\\\ HB = HC \\end{cases}$ và trên Hình B có $\\begin{cases} AB // CD, AD // BC \\\\ AC \\perp BD \\end{cases}$\\\\"
-            + hinh_ve + "Khẳng định nào sau đây là đúng?"
-        )
-        noidungcauhoi = "%s" % (cauhoi_text)
+        menh_de_1 = '$\\triangle ABC$ là tam giác cân tại $A$'
+        menh_de_2 = 'Tứ giác $ABCD$ là hình thoi'
 
-        # Các mệnh đề đơn lẻ
-        menh_de_1 = "$\\triangle ABC$ là tam giác cân tại $A$"
-        menh_de_2 = "Tứ giác $ABCD$ là hình thoi"
-
-        # Đáp án đúng
-        du = [
-            "Cả hai khẳng định (\"%s\" và \"%s\") đều đúng" % (menh_de_1, menh_de_2)
-        ]
-        da = random.choice(du)
-
-        # Các đáp án sai
-        s = [
-            "Chỉ có khẳng định \"%s\" là đúng" % (menh_de_1),
-            "Chỉ có khẳng định \"%s\" là đúng" % (menh_de_2),
-            "$\\triangle ABC$ là tam giác đều",
-            "Tứ giác $ABCD$ là hình chữ nhật",
-            "Cả hai khẳng định (\"%s\" và \"%s\") đều sai" % (menh_de_1, menh_de_2)
-        ]
-
+        #Các đáp án trắc nghiệm
+        du = ['Cả hai khẳng định ("%s" và "%s") đều đúng'%(menh_de_1, menh_de_2),
+            ]
+        da= random.choice(du)
+        s = ['Chỉ có khẳng định "%s" là đúng'%(menh_de_1),
+            'Chỉ có khẳng định "%s" là đúng'%(menh_de_2),
+            '$\\triangle ABC$ là tam giác đều',
+            'Tứ giác $ABCD$ là hình chữ nhật',
+            'Cả hai khẳng định ("%s" và "%s") đều sai'%(menh_de_1, menh_de_2),
+            ]
+        
         das1 = random.choice(s)
         s.remove(das1)
         das2 = random.choice(s)
         s.remove(das2)
         das3 = random.choice(s)
-
-        # Các phương án
-        da_d = "\\True " + str(da)
+        # Câu hỏi
+        noidungcauhoi = ('''Cho hai hình vẽ sau:\\\\
+    Trên Hình A có $\\begin{cases} AH \\perp BC \\\\ HB = HC \\end{cases}$ và trên Hình B có $\\begin{cases} AB // CD, AD // BC \\\\ AC \\perp BD \\end{cases}$\\\\
+    %s
+    Khẳng định nào sau đây là đúng?'''
+                        %(hinh_ve
+                        ))
+        # Các đáp án
+        da_d = ('\\True ' +str(da))
         da_s1 = str(das1)
-        da_s2 = str(das2)
-        da_s3 = str(das3)
-
-        # Đưa các đáp án vào danh sách ngẫu nhiên
-        list_1 = [da_d, da_s1, da_s2, da_s3]
+        da_s2 = str(das2) 
+        da_s3 = str(das3) 
+        # Đưa các đáp án vào 1 danh sách chọn ngẫu nhiên
+        list_1 = [da_d,da_s1,da_s2,da_s3]
         random.shuffle(list_1)
-
-        # Lời giải chi tiết, khoa học, không viết tắt, xuống dòng bằng \\\\, dùng // thay cho ||
-        loigiai_text = (
-            "Xét từng hình vẽ:\\\\"
-            "+ Đối với Hình A:\\\\"
-            "Tam giác $ABC$ có đoạn thẳng $AH \\perp BC$ tại $H$ nên $AH$ là đường cao của tam giác $ABC$.\\\\"
-            "Mặt khác, $HB = HC$ nên $H$ là trung điểm của $BC$, suy ra $AH$ đồng thời là đường trung tuyến của tam giác $ABC$.\\\\"
-            "Tam giác có đường cao vừa là đường trung tuyến xuất phát từ cùng một đỉnh thì tam giác đó là tam giác cân.\\\\"
-            "Do đó, tam giác $ABC$ cân tại $A$.\\\\"
-            "+ Đối với Hình B:\\\\"
-            "Tứ giác $ABCD$ có các cặp cạnh đối song song: $AB // CD$ và $AD // BC$ nên $ABCD$ là hình bình hành.\\\\"
-            "Mặt khác, hai đường chéo của tứ giác vuông góc với nhau tại $O$ ($AC \\perp BD$).\\\\"
-            "Hình bình hành có hai đường chéo vuông góc với nhau là hình thoi.\\\\"
-            "Do đó, tứ giác $ABCD$ là hình thoi.\\\\"
-            "Vậy cả hai khẳng định trên đều đúng."
-        )
-        loigiai = "%s" % (loigiai_text)
+        # Nội dung lời giải
+        loigiai=('''Xét từng hình vẽ:\\\\
+    + Đối với Hình A:\\\\
+    Tam giác $ABC$ có đoạn thẳng $AH \\perp BC$ tại $H$ nên $AH$ là đường cao của tam giác $ABC$.\\\\
+    Mặt khác, $HB = HC$ nên $H$ là trung điểm của $BC$, suy ra $AH$ đồng thời là đường trung tuyến của tam giác $ABC$.\\\\
+    Tam giác có đường cao vừa là đường trung tuyến xuất phát từ cùng một đỉnh thì tam giác đó là tam giác cân.\\\\
+    Do đó, tam giác $ABC$ cân tại $A$.\\\\
+    + Đối với Hình B:\\\\
+    Tứ giác $ABCD$ có các cặp cạnh đối song song: $AB // CD$ và $AD // BC$ nên $ABCD$ là hình bình hành.\\\\
+    Mặt khác, hai đường chéo của tứ giác vuông góc với nhau tại $O$ ($AC \\perp BD$).\\\\
+    Hình bình hành có hai đường chéo vuông góc với nhau là hình thoi.\\\\
+    Do đó, tứ giác $ABCD$ là hình thoi.\\\\
+    Vậy cả hai khẳng định trên đều đúng.''')
 
     # Xuất câu trắc nghiệm
-    content = (
-        '\\begin{minipage}{\\textwidth}\n'
-        '\\begin{ex}\n' +
-        str(noidungcauhoi) + '\n'
-        '\\choice\n'
-        '{' + str(list_1[0]) + '}\n'
-        '{' + str(list_1[1]) + '}\n'
-        '{' + str(list_1[2]) + '}\n'
-        '{' + str(list_1[3]) + '}\n'
-        '\\loigiai{' + str(loigiai) + '}\n'
-        '\\end{ex}\n'
-        '\\end{minipage}\n\n')
+
+    content = ('\\begin{minipage}{\\textwidth} \n' '\\begin{ex}\n'+ str(noidungcauhoi)+ '\\choice \n' '{'+str(list_1[1])+'}\n' '{'+str(list_1[2])+'}\n' '{'+str(list_1[3])+'}\n' '{'+str(list_1[0])+'}\n' '\\loigiai{'+str(loigiai)+'}\n' '\\end{ex}\n \\end{minipage} \n\n')
     return content
 
