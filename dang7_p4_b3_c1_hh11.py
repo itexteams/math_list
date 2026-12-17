@@ -140,7 +140,7 @@ def bt_dang7_p4_b3_c1_hh11(self):
         D4 = list_diem[3]
         D_chung = list_diem[4]
         S = 'S'
-        noidungcauhoi = f"Cho hình chóp ${S}.{D1}{D2}{D3}{D4}$ có đáy ${D1}{D2}{D3}{D4}$ là hình bình hành. Chứng minh rằng ${D1}{D2} \\parallel ({S}{D3}{D4})$"
+        noidungcauhoi = f"Cho hình chóp ${S}.{D1}{D2}{D3}{D4}$ có đáy ${D1}{D2}{D3}{D4}$ là hình bình hành. Chứng minh rằng ${D1}{D2}$ song song $({S}{D3}{D4})$"
         loigiai = f'''\\begin{{center}}
     \\begin{{tikzpicture}}[scale=1, line join=round, line cap=round]
     \\def\\a{{2}} \\def\\b{{1.5}} \\def\\h{{3}}
