@@ -24,10 +24,14 @@ def bt_dang23_p2_b3_c3_ds10(self):
                 return str(val.p)
             else:
                 f = float(val)
-                s = str(round(f, 4)).rstrip('0').rstrip('.')
+                s = str(round(f, 4))
+                if '.' in s:
+                    s = s.rstrip('0').rstrip('.')
                 return s.replace('.', ',')
         elif isinstance(val, float):
-            s = str(round(val, 4)).rstrip('0').rstrip('.')
+            s = str(round(val, 4))
+            if '.' in s:
+                s = s.rstrip('0').rstrip('.')
             return s.replace('.', ',')
         return str(val)
     
@@ -57,20 +61,21 @@ def bt_dang23_p2_b3_c3_ds10(self):
     
     # Chọn một ngưỡng k_var nhỏ hơn var_min sao cho s^2 = k_var vô nghiệm
     if d_step == 1:
-        k_var = 1
+        k_var = Rational(1, 2)
     elif d_step == 2:
-        k_var = 4
+        k_var = random.choice([2, 3])
     else:
-        k_var = 9
+        k_var = random.choice([5, 6, 7, 8])
     
     # Biểu thức phương sai rút gọn theo m
-    var_expr = expand(Rational(1, 5) * sum((v - Rational(x1 + x2 + x3 + x4 + m, 5))**2 for v in [x1, x2, x3, x4, m]))
+    mean_m_expr = (x1 + x2 + x3 + x4 + m) * Rational(1, 5)
+    var_expr = expand(Rational(1, 5) * sum((v - mean_m_expr)**2 for v in [x1, x2, x3, x4, m]))
     # Dạng bình phương hoàn chỉnh: Rational(4, 25) * (m - mean_4)^2 + var_min
     a_quad = Rational(4, 25)
     
     # Giá trị sai cho các phương án
     R_wrong = R_val + random.choice([-1, 1, 2])
-    var_wrong = var_m0 + random.choice([-2, 2])
+    var_wrong = var_m0 + random.choice([-1, 1, 2])
     m0_wrong = m0 + random.choice([-2, -1, 1, 2])
     
     # Chuỗi hiển thị
@@ -184,8 +189,8 @@ def bt_dang23_p2_b3_c3_ds10(self):
     ######################################################################## Vận dụng cao ###########################################
     
     # Các đáp án
-    vdc_da_1_d = '\\True Không tồn tại giá trị nào của $m$ để phương sai của mẫu số liệu bằng $%s$' % (str(k_var))
-    vdc_da_1_s = 'Tồn tại duy nhất một giá trị của $m$ để phương sai của mẫu số liệu bằng $%s$' % (str(k_var))
+    vdc_da_1_d = '\\True Không tồn tại giá trị nào của $m$ để phương sai của mẫu số liệu bằng $%s$' % (fmt_num(k_var))
+    vdc_da_1_s = 'Tồn tại duy nhất một giá trị của $m$ để phương sai của mẫu số liệu bằng $%s$' % (fmt_num(k_var))
     list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
     vdc_da_1 = random.choice(list_vdc_da_1)
     
@@ -194,7 +199,11 @@ def bt_dang23_p2_b3_c3_ds10(self):
     
     # Nội dung lời giải
     loigiai_vdc_1 = ('''Ta có $\\overline{x} = \\dfrac{%s + m}{5}$. Phương sai của mẫu số liệu theo $m$ là:
-    $$s^2 = \\dfrac{1}{5}\\left[\\left(%s - \\dfrac{%s + m}{5}\\right)^2 + \\left(%s - \\dfrac{%s + m}{5}\\right)^2 + \\left(%s - \\dfrac{%s + m}{5}\\right)^2 + \\left(%s - \\dfrac{%s + m}{5}\\right)^2 + \\left(m - \\dfrac{%s + m}{5}\\right)^2\\right] = \\dfrac{4}{25}\\left(m - %s\\right)^2 + %s.$$
+    $$\\begin{aligned}
+    s^2 &= \\dfrac{1}{5}\\left[\\left(%s - \\dfrac{%s + m}{5}\\right)^2 + \\left(%s - \\dfrac{%s + m}{5}\\right)^2 + \\left(%s - \\dfrac{%s + m}{5}\\right)^2\\right. \\\\
+    &\\quad \\left. + \\left(%s - \\dfrac{%s + m}{5}\\right)^2 + \\left(m - \\dfrac{%s + m}{5}\\right)^2\\right] \\\\
+    &= \\dfrac{4}{25}\\left(m - %s\\right)^2 + %s.
+    \\end{aligned}$$
     Vì $\\dfrac{4}{25}\\left(m - %s\\right)^2 \\ge 0$ với mọi $m \\in \\mathbb{R}$ nên $s^2 \\ge %s > %s$ với mọi $m \\in \\mathbb{R}$. \\\\
     Vậy không tồn tại giá trị nào của $m$ để phương sai của mẫu số liệu bằng $%s$.''' % (
         str(sum_4),
@@ -204,8 +213,8 @@ def bt_dang23_p2_b3_c3_ds10(self):
         str(x4), str(sum_4),
         str(sum_4),
         fmt_num(mean_4), fmt_num(var_min),
-        fmt_num(mean_4), fmt_num(var_min), str(k_var),
-        str(k_var)
+        fmt_num(mean_4), fmt_num(var_min), fmt_num(k_var),
+        fmt_num(k_var)
     ))
     
     # Đưa các lời giải vào danh sách lời giải
