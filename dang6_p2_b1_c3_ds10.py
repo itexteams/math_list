@@ -236,21 +236,21 @@ def bt_dang6_p2_b1_c3_ds10(self):
     shuffled_answers_vdc = [vdc_da_1]
     shuffled_solutions_vdc = [loigiai_vdc_1]
     
-    # Xuất câu hỏi theo định dạng Đúng/Sai (choiceTF)
+    # Xuất câu hỏi với đáp án và lời giải
     content = ('\\begin{minipage}{\\textwidth} \n'
                '\\begin{ex}\n' + str(noidungcauhoi) + '\n'
-               '\\choiceTF \n'
+               '\\choiceTFn \n'
                '{' + str(shuffled_answers_nb[0]) + '}\n'
                '{' + str(shuffled_answers_th[0]) + '}\n'
                '{' + str(shuffled_answers_vd[0]) + '}\n'
                '{' + str(shuffled_answers_vdc[0]) + '}\n'
                '\\loigiai{ \n'
-               '\\begin{itemchoice} \n'
-               '\\itemch ' + str(shuffled_solutions_nb[0]) + '\n'
-               '\\itemch ' + str(shuffled_solutions_th[0]) + '\n'
-               '\\itemch ' + str(shuffled_solutions_vd[0]) + '\n'
-               '\\itemch ' + str(shuffled_solutions_vdc[0]) + '\n'
-               '\\end{itemchoice}} \n'
-               '\\end{ex}\n \\end{minipage}\n\n')
+               '\\begin{enumEX}[a)]{1} \n'
+               '\\item ' + str(shuffled_solutions_nb[0]) + '\n'
+               '\\item ' + str(shuffled_solutions_th[0]) + '\n'
+               '\\item ' + str(shuffled_solutions_vd[0]) + '\n'
+               '\\item ' + str(shuffled_solutions_vdc[0]) + '\n'
+               '\\end{enumEX}} \n'
+               '\\end{ex}\n \\end{minipage}\n\n').replace('\\frac', '\\dfrac')
     return content
     
