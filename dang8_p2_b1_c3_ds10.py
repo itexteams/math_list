@@ -125,139 +125,158 @@ from PyQt5.QtCore import Qt
 from matplotlib.backends.backend_qt5agg import FigureCanvasQTAgg as FigureCanvas
 from matplotlib.figure import Figure
 from mpl_toolkits.mplot3d import Axes3D  # Cần cho 3D
-
+from decimal import Decimal, ROUND_HALF_UP
 
 def bt_dang8_p2_b1_c3_ds10(self):
     # Khai báo biến
-    phan_nguyen = random.randint(10, 45)
-    # Chọn số đúng có 2 chữ số thập phân sao cho gần với số làm tròn 1 chữ số thập phân
-    hang_chuc = random.randint(1, 8)
-    # Sai số lệch từ 0.01 đến 0.04
-    delta_val = random.choice([1, 2, 3, 4])
-    dau_lech = random.choice([-1, 1])
+    # Chọn số gần đúng a (số nguyên) và sai số tuyệt đối delta_a
+    a = random.choice([20, 25, 40, 50, 80, 100, 125, 200, 250, 400, 500])
+    delta_a = random.choice([1, 2, 4, 5])
     
-    hang_tram = hang_chuc * 10 + 5 + dau_lech * (5 - delta_val)
-    dec_dung = Decimal(str(phan_nguyen)) + Decimal(str(hang_tram)) / Decimal('100')
+    # Chọn số đúng a_ngang = a + delta_a hoặc a - delta_a
+    dau = random.choice([-1, 1])
+    a_ngang = a + dau * delta_a
     
-    # Số gần đúng làm tròn 1 chữ số thập phân
-    dec_a = dec_dung.quantize(Decimal('0.1'), rounding=ROUND_HALF_UP)
+    # Tính sai số tương đối delta_r = (delta_a / |a|) * 100%
+    dec_tuong_doi = (Decimal(str(delta_a)) / Decimal(str(abs(a)))) * Decimal('100')
+    # Làm tròn 2 chữ số thập phân (hoặc giữ nguyên nếu đẹp)
+    dec_tuong_doi_round = dec_tuong_doi.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
+    str_td = f"{dec_tuong_doi_round:f}".rstrip('0').rstrip('.').replace('.', ',')
     
-    # Sai số tuyệt đối thực tế
-    dec_delta = abs(dec_dung - dec_a)
-    
-    # Khoảng độ chính xác d = 0,1
-    dec_d = Decimal('0.1')
-    dec_trai = dec_a - dec_d
-    dec_phai = dec_a + dec_d
-    
-    # Định dạng hiển thị dấu phẩy theo chuẩn Việt Nam
-    str_dung = f"{dec_dung:.2f}".replace('.', ',')
-    str_a = f"{dec_a:.1f}".replace('.', ',')
-    str_delta = f"{dec_delta:.2f}".replace('.', ',')
-    str_d = f"{dec_d:.1f}".replace('.', ',')
-    str_trai = f"{dec_trai:.1f}".replace('.', ',')
-    str_phai = f"{dec_phai:.1f}".replace('.', ',')
-    
+    # Giá trị sai cho sai số tương đối
+    dec_td_sai = (Decimal(str(delta_a)) / Decimal(str(abs(a_ngang)))) * Decimal('100')
+    dec_td_sai_round = dec_td_sai.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
+    str_td_sai = f"{dec_td_sai_round:f}".rstrip('0').rstrip('.').replace('.', ',')
+    if str_td_sai == str_td:
+        str_td_sai = f"{dec_tuong_doi_round + Decimal('1'):f}".rstrip('0').rstrip('.').replace('.', ',')
+
+    # Giá trị sai cho sai số tuyệt đối
+    delta_a_sai = -delta_a if dau == -1 else delta_a + 1
+
     # Nội dung câu hỏi
-    noidungcauhoi = ('''Biết số đúng là $\\overline{a} = %s$ và số gần đúng là $a = %s$.'''
-                     % (str_dung, str_a)
-                     )
-    
-    ######################################## Ý a ########################################
-    # Ý a: Sai số tuyệt đối bằng delta (Đúng)
-    a_da_d = '\\True Sai số tuyệt đối bằng $%s$' % str_delta
-    a_da_s = 'Sai số tuyệt đối bằng $%s$' % f"{dec_delta + Decimal('0.02'):.2f}".replace('.', ',')
-    list_nb_da_1 = [a_da_d, a_da_s]
-    
-    loigiai_a_d = ('''Sai số tuyệt đối là $\\Delta_a = |\\overline{a} - a| = |%s - %s| = %s$.''' % (str_dung, str_a, str_delta))
-    loigiai_a_s = ('''Sai số tuyệt đối là $\\Delta_a = |\\overline{a} - a| = |%s - %s| = %s$, không phải là giá trị khác.''' % (str_dung, str_a, str_delta))
-    list_a_lg = [loigiai_a_d, loigiai_a_s]
-    
-    ######################################## Ý b ########################################
-    # Ý b: a_bar thuộc đoạn [a - d; a + d] (Đúng)
-    b_da_d = '\\True $%s$ thuộc đoạn $[%s; %s]$' % (str_dung, str_trai, str_phai)
-    b_da_s = '$%s$ không thuộc đoạn $[%s; %s]$' % (str_dung, str_trai, str_phai)
-    list_th_da_1 = [b_da_d, b_da_s]
-    
-    loigiai_b_d = ('''Đoạn $[%s; %s]$ chứa giá trị $%s$ vì $%s \\le %s \\le %s$.''' % (str_trai, str_phai, str_dung, str_trai, str_dung, str_phai))
-    loigiai_b_s = ('''Do $%s \\le %s \\le %s$ nên $%s$ thuộc đoạn $[%s; %s]$.''' % (str_trai, str_dung, str_phai, str_dung, str_trai, str_phai))
-    list_b_lg = [loigiai_b_d, loigiai_b_s]
-    
-    ######################################## Ý c ########################################
-    # Ý c: Nếu chỉ biết a = ... +- d thì số đúng bắt buộc bằng ... (Sai)
-    c_da_d = '\\True Nếu chỉ biết $a = %s \\pm %s$ thì số đúng không bắt buộc phải bằng $%s$' % (str_a, str_d, str_dung)
-    c_da_s = 'Nếu chỉ biết $a = %s \\pm %s$ thì số đúng bắt buộc bằng $%s$' % (str_a, str_d, str_dung)
-    list_vd_da_1 = [c_da_s, c_da_d]
-    
-    loigiai_c_s = ('''Khi chỉ biết $a = %s \\pm %s$, ta chỉ biết số đúng nằm trong đoạn $[%s; %s]$, số đúng có thể nhận vô số giá trị trong đoạn này chứ không bắt buộc bằng $%s$.''' % (str_a, str_d, str_trai, str_phai, str_dung))
-    loigiai_c_d = ('''Kí hiệu $a = %s \\pm %s$ chỉ khẳng định số đúng thuộc đoạn $[%s; %s]$, không bắt buộc duy nhất giá trị $%s$.''' % (str_a, str_d, str_trai, str_phai, str_dung))
-    list_c_lg = [loigiai_c_s, loigiai_c_d]
-    
-    ######################################## Ý d ########################################
-    # Ý d: Có thể nói a là số gần đúng của a_bar (Đúng)
-    d_da_d = '\\True Có thể nói $%s$ là số gần đúng của $%s$' % (str_a, str_dung)
-    d_da_s = 'Không thể nói $%s$ là số gần đúng của $%s$' % (str_a, str_dung)
-    list_vdc_da_1 = [d_da_d, d_da_s]
-    
-    loigiai_d_d = ('''Vì $%s$ được dùng để xấp xỉ cho giá trị đúng $%s$ nên $%s$ là một số gần đúng của $%s$.''' % (str_a, str_dung, str_a, str_dung))
-    loigiai_d_s = ('''Số $%s$ xấp xỉ cho $%s$ nên $%s$ chính là số gần đúng của $%s$.''' % (str_a, str_dung, str_a, str_dung))
-    list_d_lg = [loigiai_d_d, loigiai_d_s]
-    
+    noidungcauhoi = (
+        '''Biết số đúng là $\\overline{a} = %s$ và số gần đúng là $a = %s$.'''
+        % (a_ngang, a)
+    )
+
+    ######################################################################## Nhận biết ############################################
+    # Các đáp án
+    nb_da_1_d = '\\True Sai số tuyệt đối của số gần đúng $a$ là $\\Delta_a = %s$' % delta_a
+    nb_da_1_s = 'Sai số tuyệt đối của số gần đúng $a$ là $\\Delta_a = %s$' % delta_a_sai
+    list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
+
+    # Nội dung lời giải
+    loigiai_nb_1 = (
+        '''Sai số tuyệt đối của số gần đúng $a$ là $\\Delta_a = |\\overline{a} - a| = |%s - %s| = %s$.'''
+        % (a_ngang, a, delta_a)
+    )
+
+    # Đưa các lời giải vào danh sách lời giải
+    list_nb_2 = [loigiai_nb_1]
+
+    ######################################################################## Thông hiểu ############################################
+    # Các đáp án
+    th_da_1_d = '\\True Sai số tương đối của số gần đúng $a$ là $\\delta_a = %s\\%%$' % str_td
+    th_da_1_s = 'Sai số tương đối của số gần đúng $a$ là $\\delta_a = %s\\%%$' % str_td_sai
+    list_th_da_1 = [th_da_1_d, th_da_1_s]
+
+    # Nội dung lời giải
+    loigiai_th_1 = (
+        '''Sai số tương đối của số gần đúng $a$ là $\\delta_a = \\dfrac{\\Delta_a}{|a|} = \\dfrac{%s}{%s} = %s\\%%$.'''
+        % (delta_a, a, str_td)
+    )
+
+    # Đưa các lời giải vào danh sách lời giải
+    list_th_2 = [loigiai_th_1]
+
+    ######################################################################## Vận dụng ############################################
+    # Các đáp án
+    d_lon = delta_a + 1
+    d_nho = max(0, delta_a - 1)
+    vd_da_1_d = '\\True Có thể lấy độ chính xác là $d = %s$' % d_lon
+    vd_da_1_s = 'Có thể lấy độ chính xác là $d = %s$' % d_nho
+    list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
+
+    # Nội dung lời giải
+    loigiai_vd_1 = (
+        '''Vì $\\Delta_a = %s \\le %s$ nên có thể lấy độ chính xác là $d = %s$ (không thể lấy $d = %s$ vì $%s > %s$).'''
+        % (delta_a, d_lon, d_lon, d_nho, delta_a, d_nho)
+    )
+
+    # Đưa các lời giải vào danh sách lời giải
+    list_vd_2 = [loigiai_vd_1]
+
+    ######################################################################## Vận dụng cao ############################################
+    # Các đáp án
+    trai = a - d_lon
+    phai = a + d_lon
+    vdc_da_1_d = '\\True Với độ chính xác $d = %s$ thì $\\overline{a} \\in [%s; %s]$' % (d_lon, trai, phai)
+    vdc_da_1_s = 'Với độ chính xác $d = %s$ thì $\\overline{a} \\in [%s; %s]$' % (d_lon, a, phai)
+    list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
+
+    # Nội dung lời giải
+    loigiai_vdc_1 = (
+        '''Với độ chính xác $d = %s$, ta có $\\overline{a} \\in [a - d; a + d] = [%s - %s; %s + %s] = [%s; %s]$.'''
+        % (d_lon, a, d_lon, a, d_lon, trai, phai)
+    )
+
+    # Đưa các lời giải vào danh sách lời giải
+    list_vdc_2 = [loigiai_vdc_1]
+
+    ######################################################################## Chọn và kiểm tra đáp án ############################################
     def count_true_answers(answers):
         return sum('\\True' in ans for ans in answers)
-    
-    # Lặp chọn để đảm bảo có từ 1 đến 3 khẳng định đúng
+
+    # Lặp đến khi đáp án có từ 1 đến 3 đúng
     while True:
-        idx_a = random.choice([0, 1])
-        idx_b = random.choice([0, 1])
-        idx_c = random.choice([0, 1])
-        idx_d = random.choice([0, 1])
-    
-        nb_da_1 = list_nb_da_1[idx_a]
-        loigiai_nb_1 = list_a_lg[idx_a]
-    
-        th_da_1 = list_th_da_1[idx_b]
-        loigiai_th_1 = list_b_lg[idx_b]
-    
-        vd_da_1 = list_vd_da_1[idx_c]
-        loigiai_vd_1 = list_c_lg[idx_c]
-    
-        vdc_da_1 = list_vdc_da_1[idx_d]
-        loigiai_vdc_1 = list_d_lg[idx_d]
-    
+        nb_da_1 = random.choice(list_nb_da_1)
+        th_da_1 = random.choice(list_th_da_1)
+        vd_da_1 = random.choice(list_vd_da_1)
+        vdc_da_1 = random.choice(list_vdc_da_1)
+
         answers = [nb_da_1, th_da_1, vd_da_1, vdc_da_1]
         true_count = count_true_answers(answers)
+
         if 1 <= true_count <= 3:
             break
-    
-    # Gán vào danh sách
-    shuffled_answers_nb = [nb_da_1]
-    shuffled_solutions_nb = [loigiai_nb_1]
-    
-    shuffled_answers_th = [th_da_1]
-    shuffled_solutions_th = [loigiai_th_1]
-    
-    shuffled_answers_vd = [vd_da_1]
-    shuffled_solutions_vd = [loigiai_vd_1]
-    
-    shuffled_answers_vdc = [vdc_da_1]
-    shuffled_solutions_vdc = [loigiai_vdc_1]
-    
-    # Xuất câu hỏi với đáp án và lời giải
-    content = ('\\begin{minipage}{\\textwidth} \n'
-               '\\begin{ex}\n' + str(noidungcauhoi) + '\n'
-               '\\choiceTFn \n'
-               '{' + str(shuffled_answers_nb[0]) + '}\n'
-               '{' + str(shuffled_answers_th[0]) + '}\n'
-               '{' + str(shuffled_answers_vd[0]) + '}\n'
-               '{' + str(shuffled_answers_vdc[0]) + '}\n'
-               '\\loigiai{ \n'
-               '\\begin{enumEX}[a)]{1} \n'
-               '\\item ' + str(shuffled_solutions_nb[0]) + '\n'
-               '\\item ' + str(shuffled_solutions_th[0]) + '\n'
-               '\\item ' + str(shuffled_solutions_vd[0]) + '\n'
-               '\\item ' + str(shuffled_solutions_vdc[0]) + '\n'
-               '\\end{enumEX}} \n'
-               '\\end{ex}\n \\end{minipage}\n\n').replace('\\frac', '\\dfrac')
+
+    # Gán lại vào list
+    list_nb_1 = [nb_da_1]
+    list_th_1 = [th_da_1]
+    list_vd_1 = [vd_da_1]
+    list_vdc_1 = [vdc_da_1]
+
+    combined_nb = list(zip(list_nb_1, list_nb_2))
+    combined_th = list(zip(list_th_1, list_th_2))
+    combined_vd = list(zip(list_vd_1, list_vd_2))
+    combined_vdc = list(zip(list_vdc_1, list_vdc_2))
+
+    random.shuffle(combined_nb)
+    random.shuffle(combined_th)
+    random.shuffle(combined_vd)
+    random.shuffle(combined_vdc)
+
+    shuffled_answers_nb, shuffled_solutions_nb = zip(*combined_nb)
+    shuffled_answers_th, shuffled_solutions_th = zip(*combined_th)
+    shuffled_answers_vd, shuffled_solutions_vd = zip(*combined_vd)
+    shuffled_answers_vdc, shuffled_solutions_vdc = zip(*combined_vdc)
+
+    # Xuất câu hỏi với đáp án và lời giải đã được xáo trộn
+    content = (
+        '\\begin{minipage}{\\textwidth} \n'
+        '\\begin{ex}\n' + str(noidungcauhoi) + '\n'
+        '\\choiceTFn \n'
+        '{' + str(shuffled_answers_nb[0]) + '}\n'
+        '{' + str(shuffled_answers_th[0]) + '}\n'
+        '{' + str(shuffled_answers_vd[0]) + '}\n'
+        '{' + str(shuffled_answers_vdc[0]) + '}\n'
+        '\\loigiai{ \n'
+        '\\begin{enumEX}[a)]{1} \n'
+        '\\item ' + str(shuffled_solutions_nb[0]) + '\n'
+        '\\item ' + str(shuffled_solutions_th[0]) + '\n'
+        '\\item ' + str(shuffled_solutions_vd[0]) + '\n'
+        '\\item ' + str(shuffled_solutions_vdc[0]) + '\n'
+        '\\end{enumEX}} \n'
+        '\\end{ex}\n \\end{minipage}\n\n')
     return content
     

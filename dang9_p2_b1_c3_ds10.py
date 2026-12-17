@@ -125,7 +125,7 @@ from PyQt5.QtCore import Qt
 from matplotlib.backends.backend_qt5agg import FigureCanvasQTAgg as FigureCanvas
 from matplotlib.figure import Figure
 from mpl_toolkits.mplot3d import Axes3D  # Cần cho 3D
-
+from decimal import Decimal
 
 def bt_dang9_p2_b1_c3_ds10(self):
     # Khai báo biến
@@ -140,125 +140,134 @@ def bt_dang9_p2_b1_c3_ds10(self):
         (250, 2)
     ]
     a, d = random.choice(ds_bo_so)
-    
+
     dec_a = Decimal(str(a))
     dec_d = Decimal(str(d))
     val_tp = dec_d / dec_a
     val_pct = val_tp * Decimal('100')
-    
+
     # Định dạng số thập phân dùng dấu phẩy
     str_tp = f"{val_tp}".replace('.', ',')
     str_pct = f"{val_pct}".replace('.', ',')
     str_pct_nham = f"{val_pct * Decimal('10')}".replace('.', ',')
-    
+
     # Nội dung câu hỏi
-    noidungcauhoi = ('''Cho số gần đúng $a = %s, \\Delta_a \\le %s$.'''
-                     % (latex(a), latex(d))
-                     )
-    
-    ######################################## Ý a ########################################
-    # Ý a: Sai số tương đối không vượt quá ...
-    a_da_d = '\\True Sai số tương đối không vượt quá $%s\\%%$' % str_pct
-    a_da_s = 'Sai số tương đối có thể vượt quá $%s\\%%$' % str_pct
-    list_nb_da_1 = [a_da_d, a_da_s]
-    
-    loigiai_a_d = ('''Ta có $\\delta_a = \\frac{\\Delta_a}{|a|} \\le \\frac{%s}{%s} = %s = %s\\%%$. Vậy sai số tương đối không vượt quá $%s\\%%$.'''
-                   % (latex(d), latex(a), str_tp, str_pct, str_pct))
-    loigiai_a_s = ('''Vì $\\delta_a \\le \\frac{%s}{%s} = %s\\%%$ nên sai số tương đối không thể vượt quá $%s\\%%$.'''
-                   % (latex(d), latex(a), str_pct, str_pct))
-    list_a_lg = [loigiai_a_d, loigiai_a_s]
-    
-    ######################################## Ý b ########################################
-    # Ý b: Nếu sai số tuyệt đối thực tế bằng d thì sai số tương đối bằng ...
-    b_da_d = '\\True Nếu sai số tuyệt đối thực tế bằng $%s$ thì sai số tương đối bằng $%s\\%%$' % (latex(d), str_pct)
-    b_da_s = 'Nếu sai số tuyệt đối thực tế bằng $%s$ thì sai số tương đối bằng $%s\\%%$' % (latex(d), str_pct_nham)
-    list_th_da_1 = [b_da_d, b_da_s]
-    
-    loigiai_b_d = ('''Khi $\\Delta_a = %s$, sai số tương đối là $\\delta_a = \\frac{%s}{%s} = %s\\%%$.'''
-                   % (latex(d), latex(d), latex(a), str_pct))
-    loigiai_b_s = ('''Khi $\\Delta_a = %s$, sai số tương đối là $\\delta_a = \\frac{%s}{%s} = %s\\%%$, không phải $%s\\%%$.'''
-                   % (latex(d), latex(d), latex(a), str_pct, str_pct_nham))
-    list_b_lg = [loigiai_b_d, loigiai_b_s]
-    
-    ######################################## Ý c ########################################
-    # Ý c: Sai số tương đối luôn bằng ... (Sai) / không nhất thiết luôn bằng ... (Đúng)
-    c_da_d = '\\True Sai số tương đối thực tế có thể nhỏ hơn $%s\\%%$' % str_pct
-    c_da_s = 'Sai số tương đối chắc chắn luôn bằng $%s\\%%$' % str_pct
-    list_vd_da_1 = [c_da_s, c_da_d]
-    
-    loigiai_c_s = ('''Do $\\Delta_a \\le %s$ nên sai số tuyệt đối thực tế có thể nhận giá trị nhỏ hơn $%s$, dẫn đến sai số tương đối không nhất thiết luôn bằng $%s\\%%$.'''
-                   % (latex(d), latex(d), str_pct))
-    loigiai_c_d = ('''Do $\\Delta_a \\le %s$ nên sai số tương đối thỏa mãn $\\delta_a \\le %s\\%%$, nghĩa là nó hoàn toàn có thể nhận giá trị nhỏ hơn $%s\\%%$.'''
-                   % (latex(d), str_pct, str_pct))
-    list_c_lg = [loigiai_c_s, loigiai_c_d]
-    
-    ######################################## Ý d ########################################
-    # Ý d: Với cùng sai số tuyệt đối d, nếu số gần đúng lớn hơn a thì cận trên sai số tương đối sẽ nhỏ hơn
-    d_da_d = '\\True Với cùng sai số tuyệt đối $%s$, nếu số gần đúng lớn hơn $%s$ thì cận trên của sai số tương đối sẽ nhỏ hơn' % (latex(d), latex(a))
-    d_da_s = 'Với cùng sai số tuyệt đối $%s$, nếu số gần đúng lớn hơn $%s$ thì cận trên của sai số tương đối sẽ lớn hơn' % (latex(d), latex(a))
-    list_vdc_da_1 = [d_da_d, d_da_s]
-    
-    loigiai_d_d = ('''Cận trên của sai số tương đối là $\\frac{%s}{|a|}$. Khi $|a|$ lớn hơn và tử số $%s$ giữ nguyên thì phân số có giá trị nhỏ hơn.'''
-                   % (latex(d), latex(d)))
-    loigiai_d_s = ('''Vì cận trên của sai số tương đối có dạng $\\frac{%s}{|a|}$, khi mẫu số $|a| > %s$ tăng lên thì phân số phải giảm đi, tức là nhỏ hơn chứ không thể lớn hơn.'''
-                   % (latex(d), latex(a)))
-    list_d_lg = [loigiai_d_d, loigiai_d_s]
-    
+    noidungcauhoi = '''Cho số gần đúng $a = %s, \\Delta_a \\le %s$.''' % (latex(a), latex(d))
+
+    ######################################################################## Nhận biết ############################################
+    # Các đáp án
+    nb_da_1_d = '\\True Sai số tương đối không vượt quá $%s\\%%$' % str_pct
+    nb_da_1_s = 'Sai số tương đối có thể vượt quá $%s\\%%$' % str_pct
+    list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
+
+    # Nội dung lời giải
+    loigiai_nb_1 = (
+        '''Ta có $\\delta_a = \\dfrac{\\Delta_a}{|a|} \\le \\dfrac{%s}{%s} = %s = %s\\%%$. Vậy sai số tương đối không vượt quá $%s\\%%$.'''
+        % (latex(d), latex(a), str_tp, str_pct, str_pct)
+    )
+
+    # Đưa các lời giải vào danh sách lời giải
+    list_nb_2 = [loigiai_nb_1]
+
+    ######################################################################## Thông hiểu ############################################
+    # Các đáp án
+    th_da_1_d = '\\True Nếu sai số tuyệt đối thực tế bằng $%s$ thì sai số tương đối bằng $%s\\%%$' % (latex(d), str_pct)
+    th_da_1_s = 'Nếu sai số tuyệt đối thực tế bằng $%s$ thì sai số tương đối bằng $%s\\%%$' % (latex(d), str_pct_nham)
+    list_th_da_1 = [th_da_1_d, th_da_1_s]
+
+    # Nội dung lời giải
+    loigiai_th_1 = (
+        '''Khi $\\Delta_a = %s$, sai số tương đối là $\\delta_a = \\dfrac{%s}{%s} = %s\\%%$.'''
+        % (latex(d), latex(d), latex(a), str_pct)
+    )
+
+    # Đưa các lời giải vào danh sách lời giải
+    list_th_2 = [loigiai_th_1]
+
+    ######################################################################## Vận dụng ############################################
+    # Các đáp án
+    vd_da_1_d = '\\True Sai số tương đối thực tế có thể nhỏ hơn $%s\\%%$' % str_pct
+    vd_da_1_s = 'Sai số tương đối chắc chắn luôn bằng $%s\\%%$' % str_pct
+    list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
+
+    # Nội dung lời giải
+    loigiai_vd_1 = (
+        '''Do $\\Delta_a \\le %s$ nên sai số tuyệt đối thực tế có thể nhận giá trị nhỏ hơn $%s$, dẫn đến sai số tương đối thỏa mãn $\\delta_a \\le %s\\%%$ và có thể nhỏ hơn $%s\\%%$.'''
+        % (latex(d), latex(d), str_pct, str_pct)
+    )
+
+    # Đưa các lời giải vào danh sách lời giải
+    list_vd_2 = [loigiai_vd_1]
+
+    ######################################################################## Vận dụng cao ############################################
+    # Các đáp án
+    vdc_da_1_d = '\\True Với cùng sai số tuyệt đối $%s$, nếu số gần đúng lớn hơn $%s$ thì cận trên của sai số tương đối sẽ nhỏ hơn' % (latex(d), latex(a))
+    vdc_da_1_s = 'Với cùng sai số tuyệt đối $%s$, nếu số gần đúng lớn hơn $%s$ thì cận trên của sai số tương đối sẽ lớn hơn' % (latex(d), latex(a))
+    list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
+
+    # Nội dung lời giải
+    loigiai_vdc_1 = (
+        '''Cận trên của sai số tương đối là $\\dfrac{%s}{|a|}$. Khi mẫu số $|a|$ lớn hơn và tử số $%s$ giữ nguyên thì phân số có giá trị nhỏ hơn.'''
+        % (latex(d), latex(d))
+    )
+
+    # Đưa các lời giải vào danh sách lời giải
+    list_vdc_2 = [loigiai_vdc_1]
+
+    ######################################################################## Chọn và kiểm tra đáp án ############################################
     def count_true_answers(answers):
         return sum('\\True' in ans for ans in answers)
-    
-    # Lặp chọn để đảm bảo có từ 1 đến 3 khẳng định đúng
+
+    # Lặp đến khi đáp án có từ 1 đến 3 đúng
     while True:
-        idx_a = random.choice([0, 1])
-        idx_b = random.choice([0, 1])
-        idx_c = random.choice([0, 1])
-        idx_d = random.choice([0, 1])
-    
-        nb_da_1 = list_nb_da_1[idx_a]
-        loigiai_nb_1 = list_a_lg[idx_a]
-    
-        th_da_1 = list_th_da_1[idx_b]
-        loigiai_th_1 = list_b_lg[idx_b]
-    
-        vd_da_1 = list_vd_da_1[idx_c]
-        loigiai_vd_1 = list_c_lg[idx_c]
-    
-        vdc_da_1 = list_vdc_da_1[idx_d]
-        loigiai_vdc_1 = list_d_lg[idx_d]
-    
+        nb_da_1 = random.choice(list_nb_da_1)
+        th_da_1 = random.choice(list_th_da_1)
+        vd_da_1 = random.choice(list_vd_da_1)
+        vdc_da_1 = random.choice(list_vdc_da_1)
+
         answers = [nb_da_1, th_da_1, vd_da_1, vdc_da_1]
         true_count = count_true_answers(answers)
+
         if 1 <= true_count <= 3:
             break
-    
-    # Gán vào danh sách
-    shuffled_answers_nb = [nb_da_1]
-    shuffled_solutions_nb = [loigiai_nb_1]
-    
-    shuffled_answers_th = [th_da_1]
-    shuffled_solutions_th = [loigiai_th_1]
-    
-    shuffled_answers_vd = [vd_da_1]
-    shuffled_solutions_vd = [loigiai_vd_1]
-    
-    shuffled_answers_vdc = [vdc_da_1]
-    shuffled_solutions_vdc = [loigiai_vdc_1]
-    
-    # Xuất câu hỏi với đáp án và lời giải
-    content = ('\\begin{minipage}{\\textwidth} \n'
-               '\\begin{ex}\n' + str(noidungcauhoi) + '\n'
-               '\\choiceTFn \n'
-               '{' + str(shuffled_answers_nb[0]) + '}\n'
-               '{' + str(shuffled_answers_th[0]) + '}\n'
-               '{' + str(shuffled_answers_vd[0]) + '}\n'
-               '{' + str(shuffled_answers_vdc[0]) + '}\n'
-               '\\loigiai{ \n'
-               '\\begin{enumEX}[a)]{1} \n'
-               '\\item ' + str(shuffled_solutions_nb[0]) + '\n'
-               '\\item ' + str(shuffled_solutions_th[0]) + '\n'
-               '\\item ' + str(shuffled_solutions_vd[0]) + '\n'
-               '\\item ' + str(shuffled_solutions_vdc[0]) + '\n'
-               '\\end{enumEX}} \n'
-               '\\end{ex}\n \\end{minipage}\n\n').replace('\\frac', '\\dfrac')
+
+    # Gán lại vào list
+    list_nb_1 = [nb_da_1]
+    list_th_1 = [th_da_1]
+    list_vd_1 = [vd_da_1]
+    list_vdc_1 = [vdc_da_1]
+
+    combined_nb = list(zip(list_nb_1, list_nb_2))
+    combined_th = list(zip(list_th_1, list_th_2))
+    combined_vd = list(zip(list_vd_1, list_vd_2))
+    combined_vdc = list(zip(list_vdc_1, list_vdc_2))
+
+    random.shuffle(combined_nb)
+    random.shuffle(combined_th)
+    random.shuffle(combined_vd)
+    random.shuffle(combined_vdc)
+
+    shuffled_answers_nb, shuffled_solutions_nb = zip(*combined_nb)
+    shuffled_answers_th, shuffled_solutions_th = zip(*combined_th)
+    shuffled_answers_vd, shuffled_solutions_vd = zip(*combined_vd)
+    shuffled_answers_vdc, shuffled_solutions_vdc = zip(*combined_vdc)
+
+    # Xuất câu hỏi với đáp án và lời giải đã được xáo trộn
+    content = (
+        '\\begin{minipage}{\\textwidth} \n'
+        '\\begin{ex}\n' + str(noidungcauhoi) + '\n'
+        '\\choiceTFn \n'
+        '{' + str(shuffled_answers_nb[0]) + '}\n'
+        '{' + str(shuffled_answers_th[0]) + '}\n'
+        '{' + str(shuffled_answers_vd[0]) + '}\n'
+        '{' + str(shuffled_answers_vdc[0]) + '}\n'
+        '\\loigiai{ \n'
+        '\\begin{enumEX}[a)]{1} \n'
+        '\\item ' + str(shuffled_solutions_nb[0]) + '\n'
+        '\\item ' + str(shuffled_solutions_th[0]) + '\n'
+        '\\item ' + str(shuffled_solutions_vd[0]) + '\n'
+        '\\item ' + str(shuffled_solutions_vdc[0]) + '\n'
+        '\\end{enumEX}} \n'
+        '\\end{ex}\n \\end{minipage}\n\n')
     return content
     

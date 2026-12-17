@@ -125,132 +125,136 @@ from PyQt5.QtCore import Qt
 from matplotlib.backends.backend_qt5agg import FigureCanvasQTAgg as FigureCanvas
 from matplotlib.figure import Figure
 from mpl_toolkits.mplot3d import Axes3D  # Cần cho 3D
+from decimal import Decimal, ROUND_HALF_UP
 
 
 def bt_dang6_p2_b1_c3_ds10(self):
     # Khai báo biến
     ds_so = [2, 3, 5, 6, 7, 8, 10, 11]
     n = random.choice(ds_so)
-    
+
     val_sqrt = math.sqrt(n)
     dec_full = Decimal(str(val_sqrt))
-    
+
     # Lấy biểu diễn xấp xỉ 5 chữ số thập phân trên máy tính
     str_5cs = f"{val_sqrt:.5f}"
     val_5cs_vn = str_5cs.replace('.', ',')
-    
+
     # Làm tròn đến hàng phần trăm (2 chữ số thập phân)
     dec_phantram = dec_full.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
     val_phantram_d = f"{dec_phantram:.2f}".replace('.', ',')
-    # Giá trị sai cho hàng phần trăm
     val_phantram_s = f"{dec_phantram + Decimal('0.01'):.2f}".replace('.', ',')
-    
+
     # Làm tròn đến hàng phần nghìn (3 chữ số thập phân)
     dec_phannghin = dec_full.quantize(Decimal('0.001'), rounding=ROUND_HALF_UP)
     val_phannghin_d = f"{dec_phannghin:.3f}".replace('.', ',')
-    # Giá trị sai cho hàng phần nghìn
     val_phannghin_s = f"{dec_phannghin + Decimal('0.001'):.3f}".replace('.', ',')
-    
+
     # Nội dung câu hỏi
-    noidungcauhoi = ('''Dùng máy tính với $\\sqrt{%s} \\approx %s$.'''
-                     % (latex(n), val_5cs_vn)
-                     )
-    
-    ######################################## Ý a ########################################
-    # Làm tròn đến hàng phần trăm
-    a_da_d = '\\True Làm tròn đến hàng phần trăm được $%s$' % val_phantram_d
-    a_da_s = 'Làm tròn đến hàng phần trăm được $%s$' % val_phantram_s
-    list_nb_da_1 = [a_da_d, a_da_s]
-    
-    loigiai_a_d = ('''Làm tròn $\\sqrt{%s} \\approx %s$ đến hàng phần trăm ta được $%s$.''' % (latex(n), val_5cs_vn, val_phantram_d))
-    loigiai_a_s = ('''Làm tròn $\\sqrt{%s} \\approx %s$ đến hàng phần trăm phải được $%s$, không phải $%s$.''' % (latex(n), val_5cs_vn, val_phantram_d, val_phantram_s))
-    list_a_lg = [loigiai_a_d, loigiai_a_s]
-    
-    ######################################## Ý b ########################################
-    # Làm tròn đến hàng phần nghìn
-    b_da_d = '\\True Làm tròn đến hàng phần nghìn được $%s$' % val_phannghin_d
-    b_da_s = 'Làm tròn đến hàng phần nghìn được $%s$' % val_phannghin_s
-    list_th_da_1 = [b_da_d, b_da_s]
-    
-    loigiai_b_d = ('''Làm tròn $\\sqrt{%s} \\approx %s$ đến hàng phần nghìn ta được $%s$.''' % (latex(n), val_5cs_vn, val_phannghin_d))
-    loigiai_b_s = ('''Làm tròn $\\sqrt{%s} \\approx %s$ đến hàng phần nghìn phải được $%s$, không phải $%s$.''' % (latex(n), val_5cs_vn, val_phannghin_d, val_phannghin_s))
-    list_b_lg = [loigiai_b_d, loigiai_b_s]
-    
-    ######################################## Ý c ########################################
-    # Số hiển thị chỉ là giá trị gần đúng, không phải giá trị đúng (Mặc định câu gốc là Sai)
-    c_da_d = '\\True Số $%s$ chỉ là một giá trị gần đúng của $\\sqrt{%s}$' % (val_5cs_vn, latex(n))
-    c_da_s = 'Số $%s$ chắc chắn là giá trị đúng của $\\sqrt{%s}$' % (val_5cs_vn, latex(n))
-    list_vd_da_1 = [c_da_s, c_da_d]
-    
-    loigiai_c_s = ('''Số $\\sqrt{%s}$ là số vô tỉ nên số thập phân $%s$ trên máy tính chỉ là một giá trị gần đúng, không phải là giá trị đúng.''' % (latex(n), val_5cs_vn))
-    loigiai_c_d = ('''Số $\\sqrt{%s}$ là số vô tỉ, do đó kết quả $%s$ hiển thị trên máy tính chỉ là giá trị gần đúng.''' % (latex(n), val_5cs_vn))
-    list_c_lg = [loigiai_c_s, loigiai_c_d]
-    
-    ######################################## Ý d ########################################
-    # Số đã làm tròn là một số gần đúng của căn (Mặc định câu gốc là Đúng)
-    d_da_d = '\\True Số $%s$ là một số gần đúng của $\\sqrt{%s}$' % (val_phantram_d, latex(n))
-    d_da_s = 'Số $%s$ là giá trị đúng của $\\sqrt{%s}$' % (val_phantram_d, latex(n))
-    list_vdc_da_1 = [d_da_d, d_da_s]
-    
-    loigiai_d_d = ('''Số $%s$ nhận được do làm tròn nên nó là một số gần đúng của $\\sqrt{%s}$.''' % (val_phantram_d, latex(n)))
-    loigiai_d_s = ('''Số $%s$ chỉ là số gần đúng của $\\sqrt{%s}$, không phải là giá trị đúng.''' % (val_phantram_d, latex(n)))
-    list_d_lg = [loigiai_d_d, loigiai_d_s]
-    
+    noidungcauhoi = '''Dùng máy tính với $\\sqrt{%s} \\approx %s$.''' % (latex(n), val_5cs_vn)
+
+    ######################################################################## Nhận biết ############################################
+    # Các đáp án
+    nb_da_1_d = '\\True Làm tròn đến hàng phần trăm được $%s$' % val_phantram_d
+    nb_da_1_s = 'Làm tròn đến hàng phần trăm được $%s$' % val_phantram_s
+    list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
+
+    # Nội dung lời giải
+    loigiai_nb_1 = '''Làm tròn $\\sqrt{%s} \\approx %s$ đến hàng phần trăm ta được $%s$.''' % (latex(n), val_5cs_vn, val_phantram_d)
+
+    # Đưa các lời giải vào danh sách lời giải
+    list_nb_2 = [loigiai_nb_1]
+
+    ######################################################################## Thông hiểu ############################################
+    # Các đáp án
+    th_da_1_d = '\\True Làm tròn đến hàng phần nghìn được $%s$' % val_phannghin_d
+    th_da_1_s = 'Làm tròn đến hàng phần nghìn được $%s$' % val_phannghin_s
+    list_th_da_1 = [th_da_1_d, th_da_1_s]
+
+    # Nội dung lời giải
+    loigiai_th_1 = '''Làm tròn $\\sqrt{%s} \\approx %s$ đến hàng phần nghìn ta được $%s$.''' % (latex(n), val_5cs_vn, val_phannghin_d)
+
+    # Đưa các lời giải vào danh sách lời giải
+    list_th_2 = [loigiai_th_1]
+
+    ######################################################################## Vận dụng ############################################
+    # Các đáp án
+    vd_da_1_d = '\\True Số $%s$ chỉ là một giá trị gần đúng của $\\sqrt{%s}$' % (val_5cs_vn, latex(n))
+    vd_da_1_s = 'Số $%s$ chắc chắn là giá trị đúng của $\\sqrt{%s}$' % (val_5cs_vn, latex(n))
+    list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
+
+    # Nội dung lời giải
+    loigiai_vd_1 = '''Số $\\sqrt{%s}$ là số vô tỉ nên số thập phân $%s$ hiển thị trên máy tính chỉ là một giá trị gần đúng, không phải giá trị đúng.''' % (latex(n), val_5cs_vn)
+
+    # Đưa các lời giải vào danh sách lời giải
+    list_vd_2 = [loigiai_vd_1]
+
+    ######################################################################## Vận dụng cao ############################################
+    # Các đáp án
+    vdc_da_1_d = '\\True Số $%s$ là một số gần đúng của $\\sqrt{%s}$' % (val_phantram_d, latex(n))
+    vdc_da_1_s = 'Số $%s$ là giá trị đúng của $\\sqrt{%s}$' % (val_phantram_d, latex(n))
+    list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
+
+    # Nội dung lời giải
+    loigiai_vdc_1 = '''Số $%s$ nhận được do làm tròn nên nó là một số gần đúng của $\\sqrt{%s}$, không phải giá trị đúng.''' % (val_phantram_d, latex(n))
+
+    # Đưa các lời giải vào danh sách lời giải
+    list_vdc_2 = [loigiai_vdc_1]
+
+    ######################################################################## Chọn và kiểm tra đáp án ############################################
     def count_true_answers(answers):
         return sum('\\True' in ans for ans in answers)
-    
-    # Lặp chọn để đảm bảo có từ 1 đến 3 khẳng định đúng
+
+    # Lặp đến khi đáp án có từ 1 đến 3 đúng
     while True:
-        idx_a = random.choice([0, 1])
-        idx_b = random.choice([0, 1])
-        idx_c = random.choice([0, 1])
-        idx_d = random.choice([0, 1])
-    
-        nb_da_1 = list_nb_da_1[idx_a]
-        loigiai_nb_1 = list_a_lg[idx_a]
-    
-        th_da_1 = list_th_da_1[idx_b]
-        loigiai_th_1 = list_b_lg[idx_b]
-    
-        vd_da_1 = list_vd_da_1[idx_c]
-        loigiai_vd_1 = list_c_lg[idx_c]
-    
-        vdc_da_1 = list_vdc_da_1[idx_d]
-        loigiai_vdc_1 = list_d_lg[idx_d]
-    
+        nb_da_1 = random.choice(list_nb_da_1)
+        th_da_1 = random.choice(list_th_da_1)
+        vd_da_1 = random.choice(list_vd_da_1)
+        vdc_da_1 = random.choice(list_vdc_da_1)
+
         answers = [nb_da_1, th_da_1, vd_da_1, vdc_da_1]
         true_count = count_true_answers(answers)
+
         if 1 <= true_count <= 3:
             break
-    
-    # Gán vào danh sách
-    shuffled_answers_nb = [nb_da_1]
-    shuffled_solutions_nb = [loigiai_nb_1]
-    
-    shuffled_answers_th = [th_da_1]
-    shuffled_solutions_th = [loigiai_th_1]
-    
-    shuffled_answers_vd = [vd_da_1]
-    shuffled_solutions_vd = [loigiai_vd_1]
-    
-    shuffled_answers_vdc = [vdc_da_1]
-    shuffled_solutions_vdc = [loigiai_vdc_1]
-    
-    # Xuất câu hỏi với đáp án và lời giải
-    content = ('\\begin{minipage}{\\textwidth} \n'
-               '\\begin{ex}\n' + str(noidungcauhoi) + '\n'
-               '\\choiceTFn \n'
-               '{' + str(shuffled_answers_nb[0]) + '}\n'
-               '{' + str(shuffled_answers_th[0]) + '}\n'
-               '{' + str(shuffled_answers_vd[0]) + '}\n'
-               '{' + str(shuffled_answers_vdc[0]) + '}\n'
-               '\\loigiai{ \n'
-               '\\begin{enumEX}[a)]{1} \n'
-               '\\item ' + str(shuffled_solutions_nb[0]) + '\n'
-               '\\item ' + str(shuffled_solutions_th[0]) + '\n'
-               '\\item ' + str(shuffled_solutions_vd[0]) + '\n'
-               '\\item ' + str(shuffled_solutions_vdc[0]) + '\n'
-               '\\end{enumEX}} \n'
-               '\\end{ex}\n \\end{minipage}\n\n').replace('\\frac', '\\dfrac')
+
+    # Gán lại vào list
+    list_nb_1 = [nb_da_1]
+    list_th_1 = [th_da_1]
+    list_vd_1 = [vd_da_1]
+    list_vdc_1 = [vdc_da_1]
+
+    combined_nb = list(zip(list_nb_1, list_nb_2))
+    combined_th = list(zip(list_th_1, list_th_2))
+    combined_vd = list(zip(list_vd_1, list_vd_2))
+    combined_vdc = list(zip(list_vdc_1, list_vdc_2))
+
+    random.shuffle(combined_nb)
+    random.shuffle(combined_th)
+    random.shuffle(combined_vd)
+    random.shuffle(combined_vdc)
+
+    shuffled_answers_nb, shuffled_solutions_nb = zip(*combined_nb)
+    shuffled_answers_th, shuffled_solutions_th = zip(*combined_th)
+    shuffled_answers_vd, shuffled_solutions_vd = zip(*combined_vd)
+    shuffled_answers_vdc, shuffled_solutions_vdc = zip(*combined_vdc)
+
+    # Xuất câu hỏi với đáp án và lời giải đã được xáo trộn
+    content = (
+        '\\begin{minipage}{\\textwidth} \n'
+        '\\begin{ex}\n' + str(noidungcauhoi) + '\n'
+        '\\choiceTFn \n'
+        '{' + str(shuffled_answers_nb[0]) + '}\n'
+        '{' + str(shuffled_answers_th[0]) + '}\n'
+        '{' + str(shuffled_answers_vd[0]) + '}\n'
+        '{' + str(shuffled_answers_vdc[0]) + '}\n'
+        '\\loigiai{ \n'
+        '\\begin{enumEX}[a)]{1} \n'
+        '\\item ' + str(shuffled_solutions_nb[0]) + '\n'
+        '\\item ' + str(shuffled_solutions_th[0]) + '\n'
+        '\\item ' + str(shuffled_solutions_vd[0]) + '\n'
+        '\\item ' + str(shuffled_solutions_vdc[0]) + '\n'
+        '\\end{enumEX}} \n'
+        '\\end{ex}\n \\end{minipage}\n\n')
     return content
     

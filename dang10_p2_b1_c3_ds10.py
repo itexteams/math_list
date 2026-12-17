@@ -125,6 +125,7 @@ from PyQt5.QtCore import Qt
 from matplotlib.backends.backend_qt5agg import FigureCanvasQTAgg as FigureCanvas
 from matplotlib.figure import Figure
 from mpl_toolkits.mplot3d import Axes3D  # Cần cho 3D
+from decimal import Decimal
 
 
 def bt_dang10_p2_b1_c3_ds10(self):
@@ -139,153 +140,158 @@ def bt_dang10_p2_b1_c3_ds10(self):
         (40, Decimal('0.2'), 200, Decimal('1'))
     ]
     a1, d1, a2, d2 = random.choice(ds_bo_so)
-    
+
     dec_a1 = Decimal(str(a1))
     dec_a2 = Decimal(str(a2))
-    
+
     # Tính sai số tương đối và phần trăm
     delta1 = d1 / dec_a1
     delta2 = d2 / dec_a2
     pct1 = delta1 * Decimal('100')
     pct2 = delta2 * Decimal('100')
-    
+
     # Định dạng hiển thị dấu phẩy theo chuẩn Việt Nam
-    str_a1 = str(a1)
     str_d1 = f"{d1}".replace('.', ',')
     str_pct1 = f"{pct1}".replace('.', ',')
-    
-    str_a2 = str(a2)
+
     str_d2 = f"{d2}".replace('.', ',')
     str_pct2 = f"{pct2}".replace('.', ',')
-    
+
     # Giá trị sai số tương đối gây nhiễu
     str_pct1_sai = f"{pct1 * Decimal('2')}".replace('.', ',')
     str_pct2_sai = f"{pct2 * Decimal('2')}".replace('.', ',')
-    
+
     # Nội dung câu hỏi
-    noidungcauhoi = ('''Hai phép đo cho kết quả $a_1 = %s \\pm %s, a_2 = %s \\pm %s$.'''
-                     % (latex(a1), str_d1, latex(a2), str_d2)
-                     )
-    
-    ######################################## Ý a ########################################
-    # Ý a: Cận trên sai số tương đối của phép đo thứ nhất
-    a_da_d = '\\True Cận trên sai số tương đối của phép đo thứ nhất là $%s\\%%$' % str_pct1
-    a_da_s = 'Cận trên sai số tương đối của phép đo thứ nhất là $%s\\%%$' % str_pct1_sai
-    list_nb_da_1 = [a_da_d, a_da_s]
-    
-    loigiai_a_d = ('''Cận trên sai số tương đối của phép đo thứ nhất là $\\delta_1 \\le \\frac{%s}{%s} = %s\\%%$.'''
-                   % (str_d1, latex(a1), str_pct1))
-    loigiai_a_s = ('''Cận trên sai số tương đối của phép đo thứ nhất là $\\delta_1 \\le \\frac{%s}{%s} = %s\\%%$, không phải $%s\\%%$.'''
-                   % (str_d1, latex(a1), str_pct1, str_pct1_sai))
-    list_a_lg = [loigiai_a_d, loigiai_a_s]
-    
-    ######################################## Ý b ########################################
-    # Ý b: Cận trên sai số tương đối của phép đo thứ hai
-    b_da_d = '\\True Cận trên sai số tương đối của phép đo thứ hai là $%s\\%%$' % str_pct2
-    b_da_s = 'Cận trên sai số tương đối của phép đo thứ hai là $%s\\%%$' % str_pct2_sai
-    list_th_da_1 = [b_da_d, b_da_s]
-    
-    loigiai_b_d = ('''Cận trên sai số tương đối của phép đo thứ hai là $\\delta_2 \\le \\frac{%s}{%s} = %s\\%%$.'''
-                   % (str_d2, latex(a2), str_pct2))
-    loigiai_b_s = ('''Cận trên sai số tương đối của phép đo thứ hai là $\\delta_2 \\le \\frac{%s}{%s} = %s\\%%$, không phải $%s\\%%$.'''
-                   % (str_d2, latex(a2), str_pct2, str_pct2_sai))
-    list_b_lg = [loigiai_b_d, loigiai_b_s]
-    
-    ######################################## Ý c ########################################
-    # Ý c: So sánh độ chính xác theo sai số tương đối (câu gốc: phép đo thứ nhất chính xác hơn là Sai)
+    noidungcauhoi = '''Hai phép đo cho kết quả $a_1 = %s \\pm %s, a_2 = %s \\pm %s$.''' % (latex(a1), str_d1, latex(a2), str_d2)
+
+    ######################################################################## Nhận biết ############################################
+    # Các đáp án
+    nb_da_1_d = '\\True Cận trên sai số tương đối của phép đo thứ nhất là $%s\\%%$' % str_pct1
+    nb_da_1_s = 'Cận trên sai số tương đối của phép đo thứ nhất là $%s\\%%$' % str_pct1_sai
+    list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
+
+    # Nội dung lời giải
+    loigiai_nb_1 = (
+        '''Cận trên sai số tương đối của phép đo thứ nhất là $\\delta_1 \\le \\dfrac{%s}{%s} = %s\\%%$.'''
+        % (str_d1, latex(a1), str_pct1)
+    )
+
+    # Đưa các lời giải vào danh sách lời giải
+    list_nb_2 = [loigiai_nb_1]
+
+    ######################################################################## Thông hiểu ############################################
+    # Các đáp án
+    th_da_1_d = '\\True Cận trên sai số tương đối của phép đo thứ hai là $%s\\%%$' % str_pct2
+    th_da_1_s = 'Cận trên sai số tương đối của phép đo thứ hai là $%s\\%%$' % str_pct2_sai
+    list_th_da_1 = [th_da_1_d, th_da_1_s]
+
+    # Nội dung lời giải
+    loigiai_th_1 = (
+        '''Cận trên sai số tương đối của phép đo thứ hai là $\\delta_2 \\le \\dfrac{%s}{%s} = %s\\%%$.'''
+        % (str_d2, latex(a2), str_pct2)
+    )
+
+    # Đưa các lời giải vào danh sách lời giải
+    list_th_2 = [loigiai_th_1]
+
+    ######################################################################## Vận dụng ############################################
+    # Các đáp án
     if delta1 > delta2:
-        c_da_d = '\\True Phép đo thứ hai chính xác hơn xét theo sai số tương đối'
-        c_da_s = 'Phép đo thứ nhất chính xác hơn xét theo sai số tương đối'
-        loigiai_c_s = ('''Vì $\\delta_1 \\le %s\\%%$ và $\\delta_2 \\le %s\\%%$, do $%s\\%% < %s\\%%$ nên phép đo thứ hai chính xác hơn xét theo sai số tương đối.'''
-                       % (str_pct1, str_pct2, str_pct2, str_pct1))
-        loigiai_c_d = ('''Vì $%s\\%% < %s\\%%$ nên phép đo thứ hai có sai số tương đối nhỏ hơn, tức là cho kết quả chính xác hơn.'''
-                       % (str_pct2, str_pct1))
+        vd_da_1_d = '\\True Phép đo thứ hai chính xác hơn xét theo sai số tương đối'
+        vd_da_1_s = 'Phép đo thứ nhất chính xác hơn xét theo sai số tương đối'
+        loigiai_vd_1 = (
+            '''Vì $\\delta_1 \\le %s\\%%$ và $\\delta_2 \\le %s\\%%$, do $%s\\%% < %s\\%%$ nên phép đo thứ hai có sai số tương đối nhỏ hơn, tức là chính xác hơn.'''
+            % (str_pct1, str_pct2, str_pct2, str_pct1)
+        )
     else:
-        c_da_d = '\\True Phép đo thứ nhất chính xác hơn xét theo sai số tương đối'
-        c_da_s = 'Phép đo thứ hai chính xác hơn xét theo sai số tương đối'
-        loigiai_c_s = ('''Vì $\\delta_1 \\le %s\\%%$ và $\\delta_2 \\le %s\\%%$, do $%s\\%% < %s\\%%$ nên phép đo thứ nhất chính xác hơn xét theo sai số tương đối.'''
-                       % (str_pct1, str_pct2, str_pct1, str_pct2))
-        loigiai_c_d = ('''Vì $%s\\%% < %s\\%%$ nên phép đo thứ nhất có sai số tương đối nhỏ hơn, tức là cho kết quả chính xác hơn.'''
-                       % (str_pct1, str_pct2))
-    
-    list_vd_da_1 = [c_da_s, c_da_d]
-    list_c_lg = [loigiai_c_s, loigiai_c_d]
-    
-    ######################################## Ý d ########################################
-    # Ý d: Sai số tuyệt đối của phép đo thứ hai lớn hơn phép đo thứ nhất (d2 > d1: Đúng)
+        vd_da_1_d = '\\True Phép đo thứ nhất chính xác hơn xét theo sai số tương đối'
+        vd_da_1_s = 'Phép đo thứ hai chính xác hơn xét theo sai số tương đối'
+        loigiai_vd_1 = (
+            '''Vì $\\delta_1 \\le %s\\%%$ và $\\delta_2 \\le %s\\%%$, do $%s\\%% < %s\\%%$ nên phép đo thứ nhất có sai số tương đối nhỏ hơn, tức là chính xác hơn.'''
+            % (str_pct1, str_pct2, str_pct1, str_pct2)
+        )
+
+    list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
+
+    # Đưa các lời giải vào danh sách lời giải
+    list_vd_2 = [loigiai_vd_1]
+
+    ######################################################################## Vận dụng cao ############################################
+    # Các đáp án
     if d2 > d1:
-        d_da_d = '\\True Độ chính xác (sai số tuyệt đối cận trên) của phép đo thứ hai lớn hơn phép đo thứ nhất'
-        d_da_s = 'Độ chính xác (sai số tuyệt đối cận trên) của phép đo thứ hai nhỏ hơn phép đo thứ nhất'
-        loigiai_d_d = ('''Sai số tuyệt đối của phép đo thứ hai có cận trên là $d_2 = %s$, còn phép đo thứ nhất có cận trên là $d_1 = %s$. Vì $%s > %s$ nên sai số tuyệt đối của phép đo thứ hai lớn hơn.'''
-                       % (str_d2, str_d1, str_d2, str_d1))
-        loigiai_d_s = ('''Vì $d_2 = %s > %s = d_1$ nên sai số tuyệt đối của phép đo thứ hai lớn hơn chứ không nhỏ hơn.'''
-                       % (str_d2, str_d1))
+        vdc_da_1_d = '\\True Độ chính xác (sai số tuyệt đối cận trên) của phép đo thứ hai lớn hơn phép đo thứ nhất'
+        vdc_da_1_s = 'Độ chính xác (sai số tuyệt đối cận trên) của phép đo thứ hai nhỏ hơn phép đo thứ nhất'
+        loigiai_vdc_1 = (
+            '''Sai số tuyệt đối của phép đo thứ hai có cận trên là $d_2 = %s$, còn phép đo thứ nhất có cận trên là $d_1 = %s$. Vì $%s > %s$ nên độ chính xác (cận trên sai số tuyệt đối) của phép đo thứ hai lớn hơn.'''
+            % (str_d2, str_d1, str_d2, str_d1)
+        )
     else:
-        d_da_d = '\\True Độ chính xác (sai số tuyệt đối cận trên) của phép đo thứ hai nhỏ hơn phép đo thứ nhất'
-        d_da_s = 'Độ chính xác (sai số tuyệt đối cận trên) của phép đo thứ hai lớn hơn phép đo thứ nhất'
-        loigiai_d_d = ('''Sai số tuyệt đối của phép đo thứ hai có cận trên là $d_2 = %s$, còn phép đo thứ nhất có cận trên là $d_1 = %s$. Vì $%s < %s$ nên sai số tuyệt đối của phép đo thứ hai nhỏ hơn.'''
-                       % (str_d2, str_d1, str_d2, str_d1))
-        loigiai_d_s = ('''Vì $d_2 = %s < %s = d_1$ nên sai số tuyệt đối của phép đo thứ hai nhỏ hơn chứ không lớn hơn.'''
-                       % (str_d2, str_d1))
-    
-    list_vdc_da_1 = [d_da_d, d_da_s]
-    list_d_lg = [loigiai_d_d, loigiai_d_s]
-    
+        vdc_da_1_d = '\\True Độ chính xác (sai số tuyệt đối cận trên) của phép đo thứ hai nhỏ hơn phép đo thứ nhất'
+        vdc_da_1_s = 'Độ chính xác (sai số tuyệt đối cận trên) của phép đo thứ hai lớn hơn phép đo thứ nhất'
+        loigiai_vdc_1 = (
+            '''Sai số tuyệt đối của phép đo thứ hai có cận trên là $d_2 = %s$, còn phép đo thứ nhất có cận trên là $d_1 = %s$. Vì $%s < %s$ nên độ chính xác (cận trên sai số tuyệt đối) của phép đo thứ hai nhỏ hơn.'''
+            % (str_d2, str_d1, str_d2, str_d1)
+        )
+
+    list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
+
+    # Đưa các lời giải vào danh sách lời giải
+    list_vdc_2 = [loigiai_vdc_1]
+
+    ######################################################################## Chọn và kiểm tra đáp án ############################################
     def count_true_answers(answers):
         return sum('\\True' in ans for ans in answers)
-    
-    # Lặp chọn để đảm bảo có từ 1 đến 3 khẳng định đúng
+
+    # Lặp đến khi đáp án có từ 1 đến 3 đúng
     while True:
-        idx_a = random.choice([0, 1])
-        idx_b = random.choice([0, 1])
-        idx_c = random.choice([0, 1])
-        idx_d = random.choice([0, 1])
-    
-        nb_da_1 = list_nb_da_1[idx_a]
-        loigiai_nb_1 = list_a_lg[idx_a]
-    
-        th_da_1 = list_th_da_1[idx_b]
-        loigiai_th_1 = list_b_lg[idx_b]
-    
-        vd_da_1 = list_vd_da_1[idx_c]
-        loigiai_vd_1 = list_c_lg[idx_c]
-    
-        vdc_da_1 = list_vdc_da_1[idx_d]
-        loigiai_vdc_1 = list_d_lg[idx_d]
-    
+        nb_da_1 = random.choice(list_nb_da_1)
+        th_da_1 = random.choice(list_th_da_1)
+        vd_da_1 = random.choice(list_vd_da_1)
+        vdc_da_1 = random.choice(list_vdc_da_1)
+
         answers = [nb_da_1, th_da_1, vd_da_1, vdc_da_1]
         true_count = count_true_answers(answers)
+
         if 1 <= true_count <= 3:
             break
-    
-    # Gán vào danh sách
-    shuffled_answers_nb = [nb_da_1]
-    shuffled_solutions_nb = [loigiai_nb_1]
-    
-    shuffled_answers_th = [th_da_1]
-    shuffled_solutions_th = [loigiai_th_1]
-    
-    shuffled_answers_vd = [vd_da_1]
-    shuffled_solutions_vd = [loigiai_vd_1]
-    
-    shuffled_answers_vdc = [vdc_da_1]
-    shuffled_solutions_vdc = [loigiai_vdc_1]
-    
-    # Xuất câu hỏi với đáp án và lời giải
-    content = ('\\begin{minipage}{\\textwidth} \n'
-               '\\begin{ex}\n' + str(noidungcauhoi) + '\n'
-               '\\choiceTFn \n'
-               '{' + str(shuffled_answers_nb[0]) + '}\n'
-               '{' + str(shuffled_answers_th[0]) + '}\n'
-               '{' + str(shuffled_answers_vd[0]) + '}\n'
-               '{' + str(shuffled_answers_vdc[0]) + '}\n'
-               '\\loigiai{ \n'
-               '\\begin{enumEX}[a)]{1} \n'
-               '\\item ' + str(shuffled_solutions_nb[0]) + '\n'
-               '\\item ' + str(shuffled_solutions_th[0]) + '\n'
-               '\\item ' + str(shuffled_solutions_vd[0]) + '\n'
-               '\\item ' + str(shuffled_solutions_vdc[0]) + '\n'
-               '\\end{enumEX}} \n'
-               '\\end{ex}\n \\end{minipage}\n\n').replace('\\frac', '\\dfrac')
+
+    # Gán lại vào list
+    list_nb_1 = [nb_da_1]
+    list_th_1 = [th_da_1]
+    list_vd_1 = [vd_da_1]
+    list_vdc_1 = [vdc_da_1]
+
+    combined_nb = list(zip(list_nb_1, list_nb_2))
+    combined_th = list(zip(list_th_1, list_th_2))
+    combined_vd = list(zip(list_vd_1, list_vd_2))
+    combined_vdc = list(zip(list_vdc_1, list_vdc_2))
+
+    random.shuffle(combined_nb)
+    random.shuffle(combined_th)
+    random.shuffle(combined_vd)
+    random.shuffle(combined_vdc)
+
+    shuffled_answers_nb, shuffled_solutions_nb = zip(*combined_nb)
+    shuffled_answers_th, shuffled_solutions_th = zip(*combined_th)
+    shuffled_answers_vd, shuffled_solutions_vd = zip(*combined_vd)
+    shuffled_answers_vdc, shuffled_solutions_vdc = zip(*combined_vdc)
+
+    # Xuất câu hỏi với đáp án và lời giải đã được xáo trộn
+    content = (
+        '\\begin{minipage}{\\textwidth} \n'
+        '\\begin{ex}\n' + str(noidungcauhoi) + '\n'
+        '\\choiceTFn \n'
+        '{' + str(shuffled_answers_nb[0]) + '}\n'
+        '{' + str(shuffled_answers_th[0]) + '}\n'
+        '{' + str(shuffled_answers_vd[0]) + '}\n'
+        '{' + str(shuffled_answers_vdc[0]) + '}\n'
+        '\\loigiai{ \n'
+        '\\begin{enumEX}[a)]{1} \n'
+        '\\item ' + str(shuffled_solutions_nb[0]) + '\n'
+        '\\item ' + str(shuffled_solutions_th[0]) + '\n'
+        '\\item ' + str(shuffled_solutions_vd[0]) + '\n'
+        '\\item ' + str(shuffled_solutions_vdc[0]) + '\n'
+        '\\end{enumEX}} \n'
+        '\\end{ex}\n \\end{minipage}\n\n')
     return content
     

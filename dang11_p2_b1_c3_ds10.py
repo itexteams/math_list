@@ -125,135 +125,144 @@ from PyQt5.QtCore import Qt
 from matplotlib.backends.backend_qt5agg import FigureCanvasQTAgg as FigureCanvas
 from matplotlib.figure import Figure
 from mpl_toolkits.mplot3d import Axes3D  # Cần cho 3D
-
+from decimal import Decimal, ROUND_HALF_UP
 
 def bt_dang11_p2_b1_c3_ds10(self):
     # Khai báo biến
     # Tạo số gần đúng có 5 chữ số với hàng chục d thuộc khoảng (10; 100] => làm tròn đến hàng trăm
-    hang_nghin = random.randint(30, 85) # Ví dụ 58xxx
-    hang_tram = random.randint(1, 9)    # Ví dụ 2
-    hang_chuc = random.randint(1, 8)    # Ví dụ 4
-    hang_don_vi = random.randint(1, 9)  # Ví dụ 1
-    
+    hang_nghin = random.randint(30, 85)
+    hang_tram = random.randint(1, 9)
+    hang_chuc = random.randint(1, 8)
+    hang_don_vi = random.randint(1, 9)
+
     a = hang_nghin * 1000 + hang_tram * 100 + hang_chuc * 10 + hang_don_vi
     d = random.choice([30, 40, 50, 60, 70])
-    
+
     # Làm tròn đến hàng trăm (quy tròn thích hợp vì 10 < d <= 100)
     dec_a = Decimal(str(a))
     so_quy_tron_tram = int(dec_a.quantize(Decimal('1E2'), rounding=ROUND_HALF_UP))
     so_quy_tron_chuc = int(dec_a.quantize(Decimal('1E1'), rounding=ROUND_HALF_UP))
-    
+
     # Giá trị sai cho câu b
     so_quy_tron_tram_sai = so_quy_tron_tram + 100 if hang_chuc < 5 else so_quy_tron_tram - 100
-    
+
     # Nội dung câu hỏi
-    noidungcauhoi = ('''Cho số gần đúng $a = %s, d = %s$.'''
-                     % (latex(a), latex(d))
-                     )
-    
-    ######################################## Ý a ########################################
-    # Ý a: Theo quy tắc của bài học, nên làm tròn a đến hàng trăm
-    a_da_d = '\\True Theo quy tắc của bài học, nên làm tròn $a$ đến hàng trăm'
-    a_da_s = 'Theo quy tắc của bài học, nên làm tròn $a$ đến hàng chục'
-    list_nb_da_1 = [a_da_d, a_da_s]
-    
-    loigiai_a_d = ('''Vì độ chính xác $d = %s$ ở hàng chục ($10 < %s \\le 100$) nên theo quy tắc của bài học, ta làm tròn số gần đúng $a$ đến hàng trăm.'''
-                   % (latex(d), latex(d)))
-    loigiai_a_s = ('''Vì độ chính xác $d = %s$ ở hàng chục nên theo quy tắc ta phải làm tròn đến hàng trăm, không phải hàng chục.'''
-                   % (latex(d)))
-    list_a_lg = [loigiai_a_d, loigiai_a_s]
-    
-    ######################################## Ý b ########################################
-    # Ý b: Số quy tròn thích hợp là ...
-    b_da_d = '\\True Số quy tròn thích hợp là $%s$' % latex(so_quy_tron_tram)
-    b_da_s = 'Số quy tròn thích hợp là $%s$' % latex(so_quy_tron_tram_sai)
-    list_th_da_1 = [b_da_d, b_da_s]
-    
-    loigiai_b_d = ('''Làm tròn số $%s$ đến hàng trăm ta xét chữ số hàng chục là $%s$, do đó số quy tròn là $%s$.'''
-                   % (latex(a), latex(hang_chuc), latex(so_quy_tron_tram)))
-    loigiai_b_s = ('''Làm tròn $%s$ đến hàng trăm ta được số quy tròn là $%s$, không phải $%s$.'''
-                   % (latex(a), latex(so_quy_tron_tram), latex(so_quy_tron_tram_sai)))
-    list_b_lg = [loigiai_b_d, loigiai_b_s]
-    
-    ######################################## Ý c ########################################
-    # Ý c: Làm tròn đến hàng chục được ...
-    c_da_d = '\\True Làm tròn đến hàng chục được $%s$' % latex(so_quy_tron_chuc)
-    c_da_s = 'Làm tròn đến hàng chục được $%s$' % latex(so_quy_tron_chuc + 10)
-    list_vd_da_1 = [c_da_d, c_da_s]
-    
-    loigiai_c_d = ('''Chữ số ở hàng đơn vị là $%s$, nên khi làm tròn số $%s$ đến hàng chục ta được $%s$.'''
-                   % (latex(hang_don_vi), latex(a), latex(so_quy_tron_chuc)))
-    loigiai_c_s = ('''Khi làm tròn số $%s$ đến hàng chục ta được $%s$.'''
-                   % (latex(a), latex(so_quy_tron_chuc)))
-    list_c_lg = [loigiai_c_d, loigiai_c_s]
-    
-    ######################################## Ý d ########################################
-    # Ý d: Theo độ chính xác đã cho, bắt buộc phải giữ nguyên tất cả chữ số của ... (Sai)
-    d_da_d = '\\True Theo độ chính xác đã cho, không bắt buộc phải giữ nguyên tất cả chữ số của $%s$' % latex(a)
-    d_da_s = 'Theo độ chính xác đã cho, bắt buộc phải giữ nguyên tất cả chữ số của $%s$' % latex(a)
-    list_vdc_da_1 = [d_da_s, d_da_d]
-    
-    loigiai_d_s = ('''Vì độ chính xác là $d = %s$ nên các chữ số ở hàng đơn vị và hàng chục không còn đáng tin cậy hoàn toàn, ta nên làm tròn số đến hàng trăm chứ không bắt buộc phải giữ lại tất cả các chữ số.'''
-                   % (latex(d)))
-    loigiai_d_d = ('''Độ chính xác $d = %s$ cho phép quy tròn số đến hàng trăm để số liệu gọn gàng và phù hợp với độ tin cậy của phép đo.'''
-                   % (latex(d)))
-    list_d_lg = [loigiai_d_s, loigiai_d_d]
-    
+    noidungcauhoi = '''Cho số gần đúng $a = %s, d = %s$.''' % (latex(a), latex(d))
+
+    ######################################################################## Nhận biết ############################################
+    # Các đáp án
+    nb_da_1_d = '\\True Theo quy tắc của bài học, nên làm tròn $a$ đến hàng trăm'
+    nb_da_1_s = 'Theo quy tắc của bài học, nên làm tròn $a$ đến hàng chục'
+    list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
+
+    # Nội dung lời giải
+    loigiai_nb_1 = (
+        '''Vì độ chính xác $d = %s$ ở hàng chục ($10 < %s \\le 100$) nên theo quy tắc của bài học, ta làm tròn số gần đúng $a$ đến hàng trăm.'''
+        % (latex(d), latex(d))
+    )
+
+    # Đưa các lời giải vào danh sách lời giải
+    list_nb_2 = [loigiai_nb_1]
+
+    ######################################################################## Thông hiểu ############################################
+    # Các đáp án
+    th_da_1_d = '\\True Số quy tròn thích hợp là $%s$' % latex(so_quy_tron_tram)
+    th_da_1_s = 'Số quy tròn thích hợp là $%s$' % latex(so_quy_tron_tram_sai)
+    list_th_da_1 = [th_da_1_d, th_da_1_s]
+
+    # Nội dung lời giải
+    loigiai_th_1 = (
+        '''Làm tròn số $%s$ đến hàng trăm ta xét chữ số hàng chục là $%s$, do đó số quy tròn là $%s$.'''
+        % (latex(a), latex(hang_chuc), latex(so_quy_tron_tram))
+    )
+
+    # Đưa các lời giải vào danh sách lời giải
+    list_th_2 = [loigiai_th_1]
+
+    ######################################################################## Vận dụng ############################################
+    # Các đáp án
+    vd_da_1_d = '\\True Làm tròn đến hàng chục được $%s$' % latex(so_quy_tron_chuc)
+    vd_da_1_s = 'Làm tròn đến hàng chục được $%s$' % latex(so_quy_tron_chuc + 10)
+    list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
+
+    # Nội dung lời giải
+    loigiai_vd_1 = (
+        '''Chữ số ở hàng đơn vị là $%s$, nên khi làm tròn số $%s$ đến hàng chục ta được $%s$.'''
+        % (latex(hang_don_vi), latex(a), latex(so_quy_tron_chuc))
+    )
+
+    # Đưa các lời giải vào danh sách lời giải
+    list_vd_2 = [loigiai_vd_1]
+
+    ######################################################################## Vận dụng cao ############################################
+    # Các đáp án
+    vdc_da_1_d = '\\True Theo độ chính xác đã cho, không bắt buộc phải giữ nguyên tất cả chữ số của $%s$' % latex(a)
+    vdc_da_1_s = 'Theo độ chính xác đã cho, bắt buộc phải giữ nguyên tất cả chữ số của $%s$' % latex(a)
+    list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
+
+    # Nội dung lời giải
+    loigiai_vdc_1 = (
+        '''Vì độ chính xác là $d = %s$ nên các chữ số ở hàng đơn vị và hàng chục không còn đáng tin cậy hoàn toàn, ta nên làm tròn số đến hàng trăm chứ không bắt buộc phải giữ nguyên tất cả các chữ số.'''
+        % (latex(d))
+    )
+
+    # Đưa các lời giải vào danh sách lời giải
+    list_vdc_2 = [loigiai_vdc_1]
+
+    ######################################################################## Chọn và kiểm tra đáp án ############################################
     def count_true_answers(answers):
         return sum('\\True' in ans for ans in answers)
-    
-    # Lặp chọn để đảm bảo có từ 1 đến 3 khẳng định đúng
+
+    # Lặp đến khi đáp án có từ 1 đến 3 đúng
     while True:
-        idx_a = random.choice([0, 1])
-        idx_b = random.choice([0, 1])
-        idx_c = random.choice([0, 1])
-        idx_d = random.choice([0, 1])
-    
-        nb_da_1 = list_nb_da_1[idx_a]
-        loigiai_nb_1 = list_a_lg[idx_a]
-    
-        th_da_1 = list_th_da_1[idx_b]
-        loigiai_th_1 = list_b_lg[idx_b]
-    
-        vd_da_1 = list_vd_da_1[idx_c]
-        loigiai_vd_1 = list_c_lg[idx_c]
-    
-        vdc_da_1 = list_vdc_da_1[idx_d]
-        loigiai_vdc_1 = list_d_lg[idx_d]
-    
+        nb_da_1 = random.choice(list_nb_da_1)
+        th_da_1 = random.choice(list_th_da_1)
+        vd_da_1 = random.choice(list_vd_da_1)
+        vdc_da_1 = random.choice(list_vdc_da_1)
+
         answers = [nb_da_1, th_da_1, vd_da_1, vdc_da_1]
         true_count = count_true_answers(answers)
+
         if 1 <= true_count <= 3:
             break
-    
-    # Gán vào danh sách
-    shuffled_answers_nb = [nb_da_1]
-    shuffled_solutions_nb = [loigiai_nb_1]
-    
-    shuffled_answers_th = [th_da_1]
-    shuffled_solutions_th = [loigiai_th_1]
-    
-    shuffled_answers_vd = [vd_da_1]
-    shuffled_solutions_vd = [loigiai_vd_1]
-    
-    shuffled_answers_vdc = [vdc_da_1]
-    shuffled_solutions_vdc = [loigiai_vdc_1]
-    
-    # Xuất câu hỏi với đáp án và lời giải
-    content = ('\\begin{minipage}{\\textwidth} \n'
-               '\\begin{ex}\n' + str(noidungcauhoi) + '\n'
-               '\\choiceTFn \n'
-               '{' + str(shuffled_answers_nb[0]) + '}\n'
-               '{' + str(shuffled_answers_th[0]) + '}\n'
-               '{' + str(shuffled_answers_vd[0]) + '}\n'
-               '{' + str(shuffled_answers_vdc[0]) + '}\n'
-               '\\loigiai{ \n'
-               '\\begin{enumEX}[a)]{1} \n'
-               '\\item ' + str(shuffled_solutions_nb[0]) + '\n'
-               '\\item ' + str(shuffled_solutions_th[0]) + '\n'
-               '\\item ' + str(shuffled_solutions_vd[0]) + '\n'
-               '\\item ' + str(shuffled_solutions_vdc[0]) + '\n'
-               '\\end{enumEX}} \n'
-               '\\end{ex}\n \\end{minipage}\n\n').replace('\\frac', '\\dfrac')
+
+    # Gán lại vào list
+    list_nb_1 = [nb_da_1]
+    list_th_1 = [th_da_1]
+    list_vd_1 = [vd_da_1]
+    list_vdc_1 = [vdc_da_1]
+
+    combined_nb = list(zip(list_nb_1, list_nb_2))
+    combined_th = list(zip(list_th_1, list_th_2))
+    combined_vd = list(zip(list_vd_1, list_vd_2))
+    combined_vdc = list(zip(list_vdc_1, list_vdc_2))
+
+    random.shuffle(combined_nb)
+    random.shuffle(combined_th)
+    random.shuffle(combined_vd)
+    random.shuffle(combined_vdc)
+
+    shuffled_answers_nb, shuffled_solutions_nb = zip(*combined_nb)
+    shuffled_answers_th, shuffled_solutions_th = zip(*combined_th)
+    shuffled_answers_vd, shuffled_solutions_vd = zip(*combined_vd)
+    shuffled_answers_vdc, shuffled_solutions_vdc = zip(*combined_vdc)
+
+    # Xuất câu hỏi với đáp án và lời giải đã được xáo trộn
+    content = (
+        '\\begin{minipage}{\\textwidth} \n'
+        '\\begin{ex}\n' + str(noidungcauhoi) + '\n'
+        '\\choiceTFn \n'
+        '{' + str(shuffled_answers_nb[0]) + '}\n'
+        '{' + str(shuffled_answers_th[0]) + '}\n'
+        '{' + str(shuffled_answers_vd[0]) + '}\n'
+        '{' + str(shuffled_answers_vdc[0]) + '}\n'
+        '\\loigiai{ \n'
+        '\\begin{enumEX}[a)]{1} \n'
+        '\\item ' + str(shuffled_solutions_nb[0]) + '\n'
+        '\\item ' + str(shuffled_solutions_th[0]) + '\n'
+        '\\item ' + str(shuffled_solutions_vd[0]) + '\n'
+        '\\item ' + str(shuffled_solutions_vdc[0]) + '\n'
+        '\\end{enumEX}} \n'
+        '\\end{ex}\n \\end{minipage}\n\n' )
     return content
     

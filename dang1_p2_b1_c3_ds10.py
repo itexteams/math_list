@@ -128,142 +128,126 @@ from mpl_toolkits.mplot3d import Axes3D  # Cần cho 3D
 
 
 def bt_dang1_p2_b1_c3_ds10(self):
-            # Khai báo biến
-            lis1=[300,350,400,450,500,550,600,650,700,750,800]
-            a=random.choice(lis1)
-            lis2=[20,30,40,50,60,70,80,90,100]
-            d=random.choice(lis2)
+    # Khai báo biến
+    lis1 = [300, 350, 400, 450, 500, 550, 600, 650, 700, 750, 800]
+    a = random.choice(lis1)
+    lis2 = [20, 30, 40, 50, 60, 70, 80, 90, 100]
+    d = random.choice(lis2)
 
-            # Nội dung câu hỏi
-            noidungcauhoi = ('Một công ty sử dụng dây chuyền để đóng gọi kẹo vào túi với khối lượng mong muốn là $%s$ gam, trên túi ghi thông tin khối lượng là $%s \\pm %s$ gam. Gọi $\\bar{a}$ là khối lượng thực của một túi kẹo do dây chuyền đóng gói.'
-                            %(latex(a),latex(a),latex(d)
-                                ))
+    # Nội dung câu hỏi
+    noidungcauhoi = (
+        '''Một công ty sử dụng dây chuyền để đóng gói kẹo vào túi với khối lượng mong muốn là $%s$ gam, trên túi ghi thông tin khối lượng là $%s \\pm %s$ gam. Gọi $\\bar{a}$ là khối lượng thực của một túi kẹo do dây chuyền đóng gói.'''
+        % (latex(a), latex(a), latex(d))
+    )
 
-            ######################################################################## Nhận biết ############################################
-            # Các đáp án
-            nb_da_1_d = '\\True Số đúng là $\\bar{a}$'
-            nb_da_1_s = 'Số đúng là $a$'
-            list_nb_da_1=[nb_da_1_d,nb_da_1_s]
-            nb_da_1=random.choice(list_nb_da_1)
+    ######################################################################## Nhận biết ############################################
+    # Các đáp án
+    nb_da_1_d = '\\True Số đúng là $\\bar{a}$'
+    nb_da_1_s = 'Số đúng là $a$'
+    list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
 
+    # Nội dung lời giải
+    loigiai_nb_1 = '''Số đúng là $\\bar{a}$.'''
 
-            # Đưa các đáp án vào 1 danh sách chọn ngẫu nhiên
-            list_nb_1 = [nb_da_1]
+    # Đưa các lời giải vào danh sách lời giải
+    list_nb_2 = [loigiai_nb_1]
 
-            # Nội dung lời giải
-            loigiai_nb_1 = ('Số đúng là $\\bar{a}$.'
-                        )
+    ######################################################################## Thông hiểu ############################################
+    # Các đáp án
+    th_da_1_d = '\\True Số gần đúng của $\\bar{a}$ là $%s$' % (latex(a))
+    th_da_1_s = 'Số gần đúng của $\\bar{a}$ là $%s$' % (latex(a + d))
+    list_th_da_1 = [th_da_1_d, th_da_1_s]
 
-            # Đưa các lời giải vào danh sách lời giải
-            list_nb_2 = [loigiai_nb_1]
+    # Nội dung lời giải
+    loigiai_th_1 = '''Số gần đúng của $\\bar{a}$ là $%s$.''' % (latex(a))
 
-            # Kết hợp các đáp án và lời giải vào cùng một danh sách
-            combined_nb = list(zip(list_nb_1, list_nb_2))
+    # Đưa các lời giải vào danh sách lời giải
+    list_th_2 = [loigiai_th_1]
 
-            # Xáo trộn danh sách kết hợp
-            random.shuffle(combined_nb)
+    ######################################################################## Vận dụng ############################################
+    # Các đáp án
+    vd_da_1_d = '\\True Độ chính xác là $d=%s$' % (latex(d))
+    vd_da_1_s = 'Độ chính xác là $d=%s$' % (latex(-d))
+    list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
 
-            # Tách lại danh sách đã xáo trộn thành các danh sách đáp án và lời giải
-            shuffled_answers_nb, shuffled_solutions_nb = zip(*combined_nb)
+    # Nội dung lời giải
+    loigiai_vd_1 = '''Độ chính xác là $d=%s$.''' % (latex(d))
 
-            ######################################################################## Thông hiểu ############################################
-            # Các đáp án
-            th_da_1_d = '\\True Số gần đúng của $\\bar{a}$ là $%s$' %(latex(a))
-            th_da_1_s = 'Số gần đúng của $\\bar{a}$ là $%s$' %(latex(a+d))
-            list_th_da_1=[th_da_1_d,th_da_1_s]
-            th_da_1=random.choice(list_th_da_1)
+    # Đưa các lời giải vào danh sách lời giải
+    list_vd_2 = [loigiai_vd_1]
 
-            # Đưa các đáp án vào 1 danh sách chọn ngẫu nhiên
-            list_th_1 = [th_da_1]
+    ######################################################################## Vận dụng cao ############################################
+    # Các đáp án
+    vdc_da_1_d = '\\True Giá trị của $\\bar{a}$ nằm trong đoạn $[%s; %s]$' % (latex(a - d), latex(a + d))
+    vdc_da_1_s = 'Giá trị của $\\bar{a}$ nằm trong đoạn $[%s; %s]$' % (latex(a - d), latex(a + 2 * d))
+    list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
 
-            # Nội dung lời giải
-            loigiai_th_1 = ('Số gần đúng của $\\bar{a}$ là $%s$.' %(latex(a))
-                        )
+    # Nội dung lời giải
+    loigiai_vdc_1 = (
+        '''Giá trị của $\\bar{a}$ nằm trong đoạn $[%s-%s; %s+%s]$ hay $[%s; %s]$.'''
+        % (latex(a), latex(d), latex(a), latex(d), latex(a - d), latex(a + d))
+    )
 
-            # Đưa các lời giải vào danh sách lời giải
-            list_th_2 = [loigiai_th_1]
+    # Đưa các lời giải vào danh sách lời giải
+    list_vdc_2 = [loigiai_vdc_1]
 
-            # Kết hợp các đáp án và lời giải vào cùng một danh sách
-            combined_th = list(zip(list_th_1, list_th_2))
+    ######################################################################## Chọn và kiểm tra đáp án ############################################
+    def count_true_answers(answers):
+        return sum('\\True' in ans for ans in answers)
 
-            # Xáo trộn danh sách kết hợp
-            random.shuffle(combined_th)
+    # Lặp đến khi đáp án có từ 1 đến 3 đúng
+    while True:
+        nb_da_1 = random.choice(list_nb_da_1)
+        th_da_1 = random.choice(list_th_da_1)
+        vd_da_1 = random.choice(list_vd_da_1)
+        vdc_da_1 = random.choice(list_vdc_da_1)
 
-            # Tách lại danh sách đã xáo trộn thành các danh sách đáp án và lời giải
-            shuffled_answers_th, shuffled_solutions_th = zip(*combined_th)
+        answers = [nb_da_1, th_da_1, vd_da_1, vdc_da_1]
+        true_count = count_true_answers(answers)
 
-            ######################################################################## Vận dụng ############################################
-            # Các đáp án
-            vd_da_1_d = '\\True Độ chính xác là $d=%s$' %(latex(d))
-            vd_da_1_s = 'Độ chính xác là $d=%s$' %(latex(-d))
-            list_vd_da_1=[vd_da_1_d,vd_da_1_s]
-            vd_da_1=random.choice(list_vd_da_1)
+        if 1 <= true_count <= 3:
+            break
 
+    # Gán lại vào list
+    list_nb_1 = [nb_da_1]
+    list_th_1 = [th_da_1]
+    list_vd_1 = [vd_da_1]
+    list_vdc_1 = [vdc_da_1]
 
-            # Đưa các đáp án vào 1 danh sách chọn ngẫu nhiên
-            list_vd_1 = [vd_da_1]
+    # Kết hợp các đáp án và lời giải vào cùng một danh sách
+    combined_nb = list(zip(list_nb_1, list_nb_2))
+    combined_th = list(zip(list_th_1, list_th_2))
+    combined_vd = list(zip(list_vd_1, list_vd_2))
+    combined_vdc = list(zip(list_vdc_1, list_vdc_2))
 
-            # Nội dung lời giải
-            loigiai_vd_1 = ('Độ chính xác là $d=%s$.' %(latex(d))
-                        )
+    # Xáo trộn danh sách kết hợp
+    random.shuffle(combined_nb)
+    random.shuffle(combined_th)
+    random.shuffle(combined_vd)
+    random.shuffle(combined_vdc)
 
+    # Tách lại danh sách đã xáo trộn thành các danh sách đáp án và lời giải
+    shuffled_answers_nb, shuffled_solutions_nb = zip(*combined_nb)
+    shuffled_answers_th, shuffled_solutions_th = zip(*combined_th)
+    shuffled_answers_vd, shuffled_solutions_vd = zip(*combined_vd)
+    shuffled_answers_vdc, shuffled_solutions_vdc = zip(*combined_vdc)
 
-            # Đưa các lời giải vào danh sách lời giải
-            list_vd_2 = [loigiai_vd_1]
-
-            # Kết hợp các đáp án và lời giải vào cùng một danh sách
-            combined_vd = list(zip(list_vd_1, list_vd_2))
-
-            # Xáo trộn danh sách kết hợp
-            random.shuffle(combined_vd)
-
-            # Tách lại danh sách đã xáo trộn thành các danh sách đáp án và lời giải
-            shuffled_answers_vd, shuffled_solutions_vd = zip(*combined_vd)
-
-            ######################################################################## Vận dụng cao ############################################
-            # Các đáp án
-            vdc_da_1_d = '\\True Giá trị của $\\bar{a}$ nằm trong đoạn $[%s; %s]$' %(latex(a-d),latex(a+d))
-            vdc_da_1_s = 'Giá trị của $\\bar{a}$ nằm trong đoạn $[%s; %s]$' %(latex(a-d),latex(a+2*d))
-            list_vdc_da_1=[vdc_da_1_d,vdc_da_1_s]
-            vdc_da_1=random.choice(list_vdc_da_1)
-
-            # Đưa các đáp án vào 1 danh sách chọn ngẫu nhiên
-            list_vdc_1 = [vdc_da_1]
-
-            # Nội dung lời giải
-            loigiai_vdc_1 = ('Giá trị của $\\bar{a}$ nằm trong đoạn $[%s-%s; %s+%s]$ hay $[%s; %s]$.'
-                            %(latex(a),latex(d),latex(a),latex(d),latex(a-d),latex(a+d)
-                        ))
-
-            # Đưa các lời giải vào danh sách lời giải
-            list_vdc_2 = [loigiai_vdc_1]
-
-            # Kết hợp các đáp án và lời giải vào cùng một danh sách
-            combined_vdc = list(zip(list_vdc_1, list_vdc_2))
-
-            # Xáo trộn danh sách kết hợp
-            random.shuffle(combined_vdc)
-
-            # Tách lại danh sách đã xáo trộn thành các danh sách đáp án và lời giải
-            shuffled_answers_vdc, shuffled_solutions_vdc = zip(*combined_vdc)
-
-
-
-            # Xuất câu hỏi với đáp án và lời giải đã được xáo trộn
-            content = ('\\begin{minipage}{\\textwidth} \n'
-                '\\begin{ex}\n'+ str(noidungcauhoi)+ 
-                '\\choiceTFn \n'
-                '{'+str(shuffled_answers_nb[0])+'}\n'
-                '{'+str(shuffled_answers_th[0])+'}\n'
-                '{'+str(shuffled_answers_vd[0])+'}\n'
-                '{'+str(shuffled_answers_vdc[0])+'}\n'
-                '\\loigiai{ \n'
-                '\\begin{enumEX}[a)]{1} \n'
-                '\\item '+str(shuffled_solutions_nb[0])+'\n'
-                '\\item '+str(shuffled_solutions_th[0])+'\n'
-                '\\item '+str(shuffled_solutions_vd[0])+'\n'
-                '\\item '+str(shuffled_solutions_vdc[0])+'\n'
-                '\\end{enumEX}} \n'
-                '\\end{ex}\n \\end{minipage} \n\n')
-            return content
+    # Xuất câu hỏi với đáp án và lời giải đã được xáo trộn
+    content = (
+        '\\begin{minipage}{\\textwidth} \n'
+        '\\begin{ex}\n' + str(noidungcauhoi) + '\n'
+        '\\choiceTFn \n'
+        '{' + str(shuffled_answers_nb[0]) + '}\n'
+        '{' + str(shuffled_answers_th[0]) + '}\n'
+        '{' + str(shuffled_answers_vd[0]) + '}\n'
+        '{' + str(shuffled_answers_vdc[0]) + '}\n'
+        '\\loigiai{ \n'
+        '\\begin{enumEX}[a)]{1} \n'
+        '\\item ' + str(shuffled_solutions_nb[0]) + '\n'
+        '\\item ' + str(shuffled_solutions_th[0]) + '\n'
+        '\\item ' + str(shuffled_solutions_vd[0]) + '\n'
+        '\\item ' + str(shuffled_solutions_vdc[0]) + '\n'
+        '\\end{enumEX}} \n'
+        '\\end{ex}\n \\end{minipage}\n\n'    )
+    return content
 

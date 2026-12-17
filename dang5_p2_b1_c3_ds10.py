@@ -131,122 +131,112 @@ def bt_dang5_p2_b1_c3_ds10(self):
     # Khai báo biến
     vat_do = random.choice(['một chiếc bàn', 'một cây thước', 'một sợi dây', 'một phòng học'])
     don_vi_dem = random.choice(['một lớp', 'một hội trường', 'một xe buýt'])
-    
+
     # Nội dung câu hỏi
-    noidungcauhoi = ('''Xét các phát biểu về số đúng và số gần đúng.'''
-                     )
-    
-    ######################################## Ý a ########################################
-    # Ý a: Kết quả đo đạc thường là số gần đúng (Đúng) / số đúng (Sai)
-    a_dung_text = 'Kết quả đo chiều dài %s thường là một số gần đúng' % vat_do
-    a_sai_text = 'Kết quả đo chiều dài %s luôn luôn là một số đúng' % vat_do
-    
-    a_da_d = '\\True ' + a_dung_text
-    a_da_s = a_sai_text
-    list_nb_da_1 = [a_da_d, a_da_s]
-    
-    loigiai_a_d = ('''Kết quả đo chiều dài %s phụ thuộc vào dụng cụ đo và sai số thực tế nên thường là một số gần đúng.''' % vat_do)
-    loigiai_a_s = ('''Kết quả đo đạc phụ thuộc vào độ chính xác của dụng cụ và thao tác đo nên thường chỉ là số gần đúng, không thể luôn là số đúng.''' )
-    
-    list_a_lg = [loigiai_a_d, loigiai_a_s]
-    
-    ######################################## Ý b ########################################
-    # Ý b: Đếm số lượng cụ thể tại một thời điểm có thể là số đúng (Đúng) / luôn là số gần đúng (Sai)
-    b_dung_text = 'Số học sinh có mặt trong %s tại một thời điểm, nếu đếm đầy đủ, có thể là số đúng' % don_vi_dem
-    b_sai_text = 'Số học sinh có mặt trong %s tại một thời điểm, dù đếm trực tiếp, luôn là số gần đúng' % don_vi_dem
-    
-    b_da_d = '\\True ' + b_dung_text
-    b_da_s = b_sai_text
-    list_th_da_1 = [b_da_d, b_da_s]
-    
-    loigiai_b_d = ('''Số lượng phần tử rời rạc xác định qua phép đếm cẩn thận, đầy đủ có thể xác định chính xác số đúng.''' )
-    loigiai_b_s = ('''Số học sinh có mặt tại một thời điểm hoàn toàn có thể xác định chính xác bằng phép đếm, nên không bắt buộc luôn là số gần đúng.''' )
-    
-    list_b_lg = [loigiai_b_d, loigiai_b_s]
-    
-    ######################################## Ý c ########################################
-    # Ý c: Mọi số nguyên đều là số đúng trong mọi tình huống (Sai) / Số nguyên cũng có thể là số gần đúng trong một số tình huống (Đúng)
-    c_dung_text = 'Một số nguyên vẫn có thể là số gần đúng trong các bài toán đo đạc hoặc ước lượng'
-    c_sai_text = 'Mọi số nguyên đều là số đúng trong mọi tình huống'
-    
-    c_da_d = '\\True ' + c_dung_text
-    c_da_s = c_sai_text
-    list_vd_da_1 = [c_da_s, c_da_d]  # c_sai_text tương ứng khẳng định c gốc là Sai
-    
-    loigiai_c_s = ('''Trong nhiều trường hợp đo đạc hoặc ước lượng, người ta làm tròn đến hàng đơn vị, chục, trăm nên số nguyên nhận được vẫn là số gần đúng.''' )
-    loigiai_c_d = ('''Số nguyên thu được từ việc làm tròn số đo hoặc ước lượng là số gần đúng.''' )
-    
-    list_c_lg = [loigiai_c_s, loigiai_c_d]
-    
-    ######################################## Ý d ########################################
-    # Ý d: Khái niệm sử dụng số gần đúng thay cho số đúng khi số đúng khó biết
-    d_dung_text = 'Một số gần đúng có thể được dùng thay cho số đúng khi số đúng khó xác định chính xác'
-    d_sai_text = 'Không bao giờ được dùng số gần đúng thay cho số đúng'
-    
-    d_da_d = '\\True ' + d_dung_text
-    d_da_s = d_sai_text
-    list_vdc_da_1 = [d_da_d, d_da_s]
-    
-    loigiai_d_d = ('''Khi số đúng khó hoặc chưa thể biết chính xác, ta sử dụng số gần đúng để tính toán và mô tả đại lượng.''' )
-    loigiai_d_s = ('''Trong thực tế, khi không thể biết số đúng thì số gần đúng là giá trị được dùng để thay thế.''' )
-    
-    list_d_lg = [loigiai_d_d, loigiai_d_s]
-    
+    noidungcauhoi = '''Xét các phát biểu về số đúng và số gần đúng.'''
+
+    ######################################################################## Nhận biết ############################################
+    # Các đáp án
+    nb_da_1_d = '\\True Kết quả đo chiều dài %s thường là một số gần đúng' % vat_do
+    nb_da_1_s = 'Kết quả đo chiều dài %s luôn luôn là một số đúng' % vat_do
+    list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
+
+    # Nội dung lời giải
+    loigiai_nb_1 = '''Kết quả đo chiều dài %s phụ thuộc vào dụng cụ đo và thao tác đo thực tế nên thường là một số gần đúng, không thể luôn là số đúng.''' % vat_do
+
+    # Đưa các lời giải vào danh sách lời giải
+    list_nb_2 = [loigiai_nb_1]
+
+    ######################################################################## Thông hiểu ############################################
+    # Các đáp án
+    th_da_1_d = '\\True Số học sinh có mặt trong %s tại một thời điểm, nếu đếm đầy đủ, có thể là số đúng' % don_vi_dem
+    th_da_1_s = 'Số học sinh có mặt trong %s tại một thời điểm, dù đếm trực tiếp, luôn là số gần đúng' % don_vi_dem
+    list_th_da_1 = [th_da_1_d, th_da_1_s]
+
+    # Nội dung lời giải
+    loigiai_th_1 = '''Số lượng phần tử rời rạc (như số học sinh có mặt tại một thời điểm) xác định qua phép đếm cẩn thận, đầy đủ có thể xác định chính xác số đúng, không bắt buộc luôn là số gần đúng.'''
+
+    # Đưa các lời giải vào danh sách lời giải
+    list_th_2 = [loigiai_th_1]
+
+    ######################################################################## Vận dụng ############################################
+    # Các đáp án
+    vd_da_1_d = '\\True Một số nguyên vẫn có thể là số gần đúng trong các bài toán đo đạc hoặc ước lượng'
+    vd_da_1_s = 'Mọi số nguyên đều là số đúng trong mọi tình huống'
+    list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
+
+    # Nội dung lời giải
+    loigiai_vd_1 = '''Trong nhiều trường hợp đo đạc hoặc ước lượng, người ta làm tròn đến hàng đơn vị, chục, trăm nên số nguyên thu được vẫn là số gần đúng.'''
+
+    # Đưa các lời giải vào danh sách lời giải
+    list_vd_2 = [loigiai_vd_1]
+
+    ######################################################################## Vận dụng cao ############################################
+    # Các đáp án
+    vdc_da_1_d = '\\True Một số gần đúng có thể được dùng thay cho số đúng khi số đúng khó xác định chính xác'
+    vdc_da_1_s = 'Không bao giờ được dùng số gần đúng thay cho số đúng'
+    list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
+
+    # Nội dung lời giải
+    loigiai_vdc_1 = '''Trong thực tế, khi số đúng khó hoặc chưa thể biết chính xác, ta sử dụng số gần đúng để thay thế trong tính toán và mô tả đại lượng.'''
+
+    # Đưa các lời giải vào danh sách lời giải
+    list_vdc_2 = [loigiai_vdc_1]
+
+    ######################################################################## Chọn và kiểm tra đáp án ############################################
     def count_true_answers(answers):
         return sum('\\True' in ans for ans in answers)
-    
-    # Lặp chọn để đảm bảo có từ 1 đến 3 khẳng định đúng
+
+    # Lặp đến khi đáp án có từ 1 đến 3 đúng
     while True:
-        idx_a = random.choice([0, 1])
-        idx_b = random.choice([0, 1])
-        idx_c = random.choice([0, 1])
-        idx_d = random.choice([0, 1])
-        
-        nb_da_1 = list_nb_da_1[idx_a]
-        loigiai_nb_1 = list_a_lg[idx_a]
-        
-        th_da_1 = list_th_da_1[idx_b]
-        loigiai_th_1 = list_b_lg[idx_b]
-        
-        vd_da_1 = list_vd_da_1[idx_c]
-        loigiai_vd_1 = list_c_lg[idx_c]
-        
-        vdc_da_1 = list_vdc_da_1[idx_d]
-        loigiai_vdc_1 = list_d_lg[idx_d]
-        
+        nb_da_1 = random.choice(list_nb_da_1)
+        th_da_1 = random.choice(list_th_da_1)
+        vd_da_1 = random.choice(list_vd_da_1)
+        vdc_da_1 = random.choice(list_vdc_da_1)
+
         answers = [nb_da_1, th_da_1, vd_da_1, vdc_da_1]
         true_count = count_true_answers(answers)
+
         if 1 <= true_count <= 3:
             break
-    
-    # Gán vào danh sách
-    shuffled_answers_nb = [nb_da_1]
-    shuffled_solutions_nb = [loigiai_nb_1]
-    
-    shuffled_answers_th = [th_da_1]
-    shuffled_solutions_th = [loigiai_th_1]
-    
-    shuffled_answers_vd = [vd_da_1]
-    shuffled_solutions_vd = [loigiai_vd_1]
-    
-    shuffled_answers_vdc = [vdc_da_1]
-    shuffled_solutions_vdc = [loigiai_vdc_1]
-    
-    # Xuất câu hỏi với đáp án và lời giải
-    content = ('\\begin{minipage}{\\textwidth} \n'
-               '\\begin{ex}\n' + str(noidungcauhoi) + '\n'
-               '\\choiceTFn \n'
-               '{' + str(shuffled_answers_nb[0]) + '}\n'
-               '{' + str(shuffled_answers_th[0]) + '}\n'
-               '{' + str(shuffled_answers_vd[0]) + '}\n'
-               '{' + str(shuffled_answers_vdc[0]) + '}\n'
-               '\\loigiai{ \n'
-               '\\begin{enumEX}[a)]{1} \n'
-               '\\item ' + str(shuffled_solutions_nb[0]) + '\n'
-               '\\item ' + str(shuffled_solutions_th[0]) + '\n'
-               '\\item ' + str(shuffled_solutions_vd[0]) + '\n'
-               '\\item ' + str(shuffled_solutions_vdc[0]) + '\n'
-               '\\end{enumEX}} \n'
-               '\\end{ex}\n \\end{minipage}\n\n').replace('\\frac', '\\dfrac')
+
+    # Gán lại vào list
+    list_nb_1 = [nb_da_1]
+    list_th_1 = [th_da_1]
+    list_vd_1 = [vd_da_1]
+    list_vdc_1 = [vdc_da_1]
+
+    combined_nb = list(zip(list_nb_1, list_nb_2))
+    combined_th = list(zip(list_th_1, list_th_2))
+    combined_vd = list(zip(list_vd_1, list_vd_2))
+    combined_vdc = list(zip(list_vdc_1, list_vdc_2))
+
+    random.shuffle(combined_nb)
+    random.shuffle(combined_th)
+    random.shuffle(combined_vd)
+    random.shuffle(combined_vdc)
+
+    shuffled_answers_nb, shuffled_solutions_nb = zip(*combined_nb)
+    shuffled_answers_th, shuffled_solutions_th = zip(*combined_th)
+    shuffled_answers_vd, shuffled_solutions_vd = zip(*combined_vd)
+    shuffled_answers_vdc, shuffled_solutions_vdc = zip(*combined_vdc)
+
+    # Xuất câu hỏi với đáp án và lời giải đã được xáo trộn
+    content = (
+        '\\begin{minipage}{\\textwidth} \n'
+        '\\begin{ex}\n' + str(noidungcauhoi) + '\n'
+        '\\choiceTFn \n'
+        '{' + str(shuffled_answers_nb[0]) + '}\n'
+        '{' + str(shuffled_answers_th[0]) + '}\n'
+        '{' + str(shuffled_answers_vd[0]) + '}\n'
+        '{' + str(shuffled_answers_vdc[0]) + '}\n'
+        '\\loigiai{ \n'
+        '\\begin{enumEX}[a)]{1} \n'
+        '\\item ' + str(shuffled_solutions_nb[0]) + '\n'
+        '\\item ' + str(shuffled_solutions_th[0]) + '\n'
+        '\\item ' + str(shuffled_solutions_vd[0]) + '\n'
+        '\\item ' + str(shuffled_solutions_vdc[0]) + '\n'
+        '\\end{enumEX}} \n'
+        '\\end{ex}\n \\end{minipage}\n\n')
     return content
     
