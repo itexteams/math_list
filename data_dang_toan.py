@@ -8689,6 +8689,7 @@ dang_p2_b2_c2_ds12 = [
     (8, "[2D22BV08] Tổng hợp: Lợi nhuận kinh doanh của một công ty"),
     (9, "[2D22BV09] Tổng hợp: Độ tuổi khách hàng mua quần áo thời trang"),
     (10, "[2D22BV10] Tổng hợp: Thời gian hoàn thành bài kiểm tra của học sinh"),
+    (11, "[2D22BV11] Tổng hợp: Kiểm tra khối lượng các gói cà phê của một dây chuyền đóng gói"),
 ]
 
 dang_p3_b2_c2_ds12 = [
