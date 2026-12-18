@@ -8109,6 +8109,7 @@ dang_p3_b1_c1_ds12 = [
     (11, "[2D11CV11] Khác: Tìm độ tuổi vỏ nào siêu trí tuệ IQ đạt độ dày cực đại"),
     (28, "[2D11CV28] Khác: Tìm khoảng cường độ dòng điện để công suất tăng"),
     (38, "[2D11CV38] Khác: Lỗ thủng phun nước trên thân bồn chứa nước đạt độ xa cực đại"),             
+    (42, "[2D11CN42] Cực trị: Tìm số điểm cực trị của hàm số y=f(x) khi biết đạo hàm dạng tích"),
 ]
 
 dang_p4_b1_c1_ds12 = [
@@ -8300,6 +8301,7 @@ dang_p3_b2_c1_ds12 = [
     (49, "[2D12CV49] Khác: Tìm vị trí của cây nến đặt ở độ cao bằng bao nhiêu cm để độ sáng thực tế chiếu lên đồng xu là lớn nhất"),
     (51, "[2D12CV51] Khác: Xác định khoảng cách lớn nhất giữa cáp an toàn và cầu treo theo phương thẳng đứng"),
     (58, "[2D12CV58] Khác: Tìm độ trễ tối thiểu của nền tảng thi trắc nghiệm trực tuyến"),
+    (80, "[2D12CV80] Hình học: Gấp đoạn dây thép thành khung hình chóp cụt tứ giác đều có thể tích lớn nhất"),
 ]
 
 dang_p4_b2_c1_ds12 = [
@@ -8568,6 +8570,7 @@ dang_p3_b4_c1_ds12 = [
     (9, "[2D14CV09] Khác: Tính độ sâu của hồ"),            
     (10, "[2D14CV10] Khác: Tìm độ cao lớn nhất mà tàu lượn siêu tốc đạt được"), 
     (17, "[2D14CV17] Khác: Tìm độ dài ngắn nhất của chiếu cầu nối hai xã của tỉnh Đồng Tháp"), 
+    (19, "[2D14CT19] Xác định hàm: Cho đồ thị hàm bậc hai trên bậc nhất chứa tham số m, n. Tính giá trị biểu thức"),
 ]
 
 dang_p4_b4_c1_ds12 = [
@@ -9847,6 +9850,7 @@ dang_p3_b2_c1_hh12 = [
     (9, "[2H12CV09] Ứng dụng: Xác định tọa độ chiếc xe kéo thông qua hệ thức lượng trong tam giác"),
     (10, "[2H12CV10] Ứng dụng: Xác định tọa độ khinh khí cầu có các hướng gắn với hệ trục Oxyz"),
     (11, "[2H12CV11] Ứng dụng: Xác định tọa độ máy bay khi biết tọa độ 2 thời điểm bay trước đó"),
+    (12, "[2H12CT12] Vectơ: Hai vectơ cùng phương xác định tọa độ chứa ẩn và tính giá trị biểu thức"),
 ]
 
 dang_p4_b2_c1_hh12 = [
@@ -10022,6 +10026,8 @@ dang_p3_b3_c1_hh12 = [
     (17, "[2H13CV17] Ứng dụng: Tìm thời gian để bi vàng tiếp xúc với hai bi xanh"),            
     (19, "[2H13CV22] Ứng dụng: Tìm vị trí chim bói cá"),
     (20, "[2H13CV23] Ứng dụng: Tìm vị trí máy bay sau t phút"),
+    (21, "[2H13CV21] Ứng dụng: Tính khoảng cách từ máy bay đến đài kiểm soát không lưu sau hai giai đoạn bay"),
+    (22, "[2H13CT22] Vectơ: Tính tích vô hướng của hai vectơ trong tứ diện có ba cạnh đôi một vuông góc"),
 ]
 
 dang_p4_b3_c1_hh12 = [
