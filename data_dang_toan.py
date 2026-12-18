@@ -8612,6 +8612,7 @@ dang_p1_b1_c2_ds12 = [
     (20, "[2D21AV20] Khoảng tứ phân vị: Thống kê số bệnh nhân đến khám bệnh"),
     (23, "[2D21AN23] Khoảng tứ phân vị: Biết Q1, Q2, Q3. Tìm khoảng tứ phân vị"),
     (24, "[2D21AV24] Khoảng tứ phân vị: Số giờ đọc sách của các sinh viên"),
+    (26, "[2D21AN26] Khoảng biến thiên: Thời gian truy cập internet của học sinh lớp 12"),
 ]
 
 dang_p2_b1_c2_ds12 = [
