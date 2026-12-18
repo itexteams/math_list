@@ -8064,6 +8064,7 @@ dang_p2_b1_c1_ds12 = [
     (14, "[2D11BV14] Hình học: Cho hàm y=b2/b1. Tìm ĐB-NB, cực trị, tính diện tích tam giác tạo bảo tiệm cận xiên và hai trục số"),
     (9, "[2D11BV09] Chuyển động: Vận tốc của chất điểm chuyển động"),
     (32, "[2D11BV32] Chuyển động: Chất điểm chuyển động với phương trình quãng đường. Tìm thời điểm vận tốc giảm"),
+    (33, "[2D11BV33] Kinh tế: Bài toán tối ưu lợi nhuận sản xuất của cơ sở X"),
 ]
 
 dang_p3_b1_c1_ds12 = [
