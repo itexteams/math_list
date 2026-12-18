@@ -8546,6 +8546,7 @@ dang_p2_b4_c1_ds12 = [
     (23, "[2D14BV23] Hình học: Cho bảng biến thiên của hàm số y=b3. Tìm min-max, giao điểm, hệ số âm"),
     (24, "[2D14BV24] Hình học: Cho bảng biến thiên của hàm số y=b3. Tìm cực trị, min-max, đơn điệu, giao điểm"),
     (25, "[2D14BV25] Hình học: Cho đồ thị của hàm số y=b3. Tìm cực trị, giao điểm, dấu các hệ số"),
+    (30, "[2D14BT30] Tổng hợp: Khảo sát tập xác định, đạo hàm, tính đơn điệu và cực trị của hàm số y=(ax+b)/(x+d)"),
 ]
 
 dang_p3_b4_c1_ds12 = [
