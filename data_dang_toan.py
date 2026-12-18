@@ -8027,6 +8027,7 @@ dang_p1_b1_c1_ds12 = [
     (36, "[2D11AV36] Cực trị: Tìm hoành độ giao điểm của đường thẳng đi qua hai điểm cực trị với trục Ox"),
     (46, "[2D11AV46] Cực trị: Xác định hàm số biết đồ thị của hai điểm cực trị là gốc tọa độ và điểm A"),
     (48, "[2D11AV48] Cực trị: Cực trị của hàm y=(1/a)^b2"),
+    (51, "[2D11AN51] ĐB-NB: Tìm khoảng nghịch biến của hàm số bậc ba qua đồ thị"),
 
 ]
 
