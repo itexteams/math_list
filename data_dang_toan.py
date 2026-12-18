@@ -9665,6 +9665,7 @@ dang_p1_b1_c1_hh12 = [
     (21, "[2H11AT21] Độ dài vectơ: Cho hình lập phương cạnh a. Tính độ dài vectơ"),
     (23, "[2H11AT23] Độ dài vectơ: Cho chóp, đáy là hình hành. Tính độ dài của tổng hai vectơ"),
     (29, "[2H11AV29] Ứng dụng: Tính độ lớn lực tổng hợp của 3 lực tác dụng lên một vật"),
+    (38, "[2H11AN38] Cơ bản: Cho hình lăng trụ tam giác ABC.A'B'C', tìm vectơ bằng vectơ cho trước"),
 ]
 
 dang_p2_b1_c1_hh12 = [
