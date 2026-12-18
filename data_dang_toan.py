@@ -8670,6 +8670,7 @@ dang_p1_b2_c2_ds12 = [
     (18, "[2D22AT18] Phương sai-Độ lệch chuẩn: Tính độ lệch chuẩn của bảng số liệu về thời gian tập luyện nhảy hiện đại"),            
     (11, "[2D22AV11] Phương sai-Độ lệch chuẩn: MH25-So sánh độ lệch chuẩn của hai mẫu số liệu ghép nhóm"),
     (12, "[2D22AV12] Phương sai-Độ lệch chuẩn: Tính phương sai, độ lệch chuẩn của mẫu số liệu ghép nhóm"),
+    (19, "[2D22AN19] Phương sai-Độ lệch chuẩn: Tính độ lệch chuẩn khi biết phương sai của mẫu số liệu ghép nhóm"),
 ]
 
 dang_p2_b2_c2_ds12 = [
