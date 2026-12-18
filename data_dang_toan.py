@@ -8167,6 +8167,7 @@ dang_p1_b2_c1_ds12 = [
     (36, "[2D12AV36] Chuyển động: Tìm thời điểm vận tốc lớn nhất của chuyển động biết hàm quãng đường s=b3"),
     (37, "[2D12AV37] Chuyển động: Tìm vận tốc lớn nhất của chuyển động trong khoảng t giây đầu biết hàm quãng đường s=b3"),
     (34, "[2D12AN34] Khác: Sự thay đổi nhiệt độ trong ngày của thành phố Nha Trang"),
+    (39, "[2D12AN39] Đồ thị: Tìm điểm đạt giá trị nhỏ nhất của hàm số trên đoạn khi biết đồ thị"),
 ]
 
 dang_p2_b2_c1_ds12 = [
