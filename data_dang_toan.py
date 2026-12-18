@@ -8369,6 +8369,7 @@ dang_p1_b3_c1_ds12 = [
     (35, "[2D13AT35] Hình học: Cho hàm số y=b2/b1. Tìm tọa độ giao điểm của hai đường tiệm cận"),
     (17, "[2D13AT17] Tham số: Tìm m để tiệm cận đứng đi qua một điểm"),
     (22, "[2D13AT22] Tham số: Tìm m để tiệm cận xiên đi qua một điểm"),
+    (38, "[2D13AN38] Tiệm cận: Tìm tiệm cận đứng, tiệm cận ngang của hàm số y=(ax+b)/(cx+d) biết đồ thị"),
 ]
 
 dang_p2_b3_c1_ds12 = [
