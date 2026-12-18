@@ -9911,6 +9911,7 @@ dang_p1_b3_c1_hh12 = [
     (48, "[2H13AV48] Ứng dụng: Tính chu vi của tam giác"),
     (49, "[2H13AV49] Ứng dụng: Tính chu vi tam giác DBC với D tạo với tam giác ABC một hình bình hành"),
     (51, "[2H13AV48] Ứng dụng: Cho ba điểm A, B, C. Tính chu vi của tam giác"),
+    (57, "[2H13AN57] Phép toán: Tìm tọa độ tổng, hiệu hai vectơ trong không gian Oxyz"),
 ]
 
 dang_p2_b3_c1_hh12 = [
