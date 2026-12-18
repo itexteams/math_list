@@ -8613,6 +8613,7 @@ dang_p1_b1_c2_ds12 = [
     (23, "[2D21AN23] Khoảng tứ phân vị: Biết Q1, Q2, Q3. Tìm khoảng tứ phân vị"),
     (24, "[2D21AV24] Khoảng tứ phân vị: Số giờ đọc sách của các sinh viên"),
     (26, "[2D21AN26] Khoảng biến thiên: Thời gian truy cập internet của học sinh lớp 12"),
+    (27, "[2D21AN27] Khoảng tứ phân vị: Công thức tính khoảng tứ phân vị của mẫu số liệu ghép nhóm"),
 ]
 
 dang_p2_b1_c2_ds12 = [
