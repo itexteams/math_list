@@ -9994,6 +9994,7 @@ dang_p2_b3_c1_hh12 = [
     (11, "[2H13BV11] Ứng dụng: Sức chứa của bể nước bằng nhựa"),
     (18, "[2H13BV18] Ứng dụng: Cho hình ngôi nhà gắn hệ trục tọa độ, tìm tọa độ và tính độ dài cạnh"),
     (20, "[2H13BV20] Ứng dụng: Lực căng dây cáp khi nâng xe máy"),
+    (77, "[2H13BV77] Tổng hợp: Cho hình lăng trụ đứng ABC.A'B'C' gắn hệ tọa độ Oxyz, tìm tọa độ và góc giữa hai vectơ"),
 
 ]
 

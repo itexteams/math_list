@@ -1,6 +1,6 @@
 {
-  "version": 1797594581,
-  "updated_at": "2026-12-18 18:49:41",
+  "version": 1797595085,
+  "updated_at": "2026-12-18 18:58:05",
   "files": {
     "dang10_p1_b1_c1_ds10": "d62ab67a43dc51cc43826e57cbd21a30",
     "dang10_p1_b1_c1_ds11": "26082d0d79cf48ead33cc59e76ffcf6e",
@@ -8520,6 +8520,7 @@
     "dang77_p1_b2_c3_hh10": "37eb57d08c4349e9c9f775d275a7948a",
     "dang77_p1_b2_c4_ds10": "0f9d3f6edab9354186bb51f6340525fb",
     "dang77_p1_b3_c1_ds11": "5984c9605ac8fab062a530c14745eafd",
+    "dang77_p2_b3_c1_hh12": "ff67f7207c6ab6190a2feb473f147de6",
     "dang77_p3_b2_c1_ds12": "52ca8fd2513afc3537bbe25cf6e4c414",
     "dang77_p3_b3_c3_ds12": "c03eaa1011bff96e9476317f4c41b232",
     "dang77_p4_b2_c3_hh10": "2b32ffaceb50050702b17edd8e245e66",
