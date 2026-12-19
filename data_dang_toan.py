@@ -8073,6 +8073,7 @@ dang_p3_b1_c1_ds12 = [
     (3, "[2D11CT03] Cực trị: Tìm số điểm cực trị của hàm số y=f(x) khi biết đạo hàm y'=f'(x)"),
     (5, "[2D11CV05] Cực trị: Cực trị của hàm số bậc hai trên bậc nhất"),
     (6, "[2D11CV06] Cực trị: Tìm khoảng cách giữa hai điểm cực trị của đồ thị hàm số bậc 2 trên bậc nhất"),
+    (43, "[2D11CV43] Cực trị: Tìm khoảng cách giữa hai điểm cực trị của đồ thị hàm số bậc 3"),
     (13, "[2D11CV13] Cực trị: Tính khoảng cách giữa hai điểm cực trị của hàm số bậc 3"),
     (14, "[2D11CV14] Cực trị: Tính tổng các tọa độ của hai điểm cực trị hàm số bậc 3"),
     (15, "[2D11CV15] Cực trị: Tính khoảng cách từ điểm O đến đường thẳng nối hai điểm cực trị hàm số bậc 3"),
@@ -8302,6 +8303,7 @@ dang_p3_b2_c1_ds12 = [
     (51, "[2D12CV51] Khác: Xác định khoảng cách lớn nhất giữa cáp an toàn và cầu treo theo phương thẳng đứng"),
     (58, "[2D12CV58] Khác: Tìm độ trễ tối thiểu của nền tảng thi trắc nghiệm trực tuyến"),
     (80, "[2D12CV80] Hình học: Gấp đoạn dây thép thành khung hình chóp cụt tứ giác đều có thể tích lớn nhất"),
+    (81, "[2D12CV81] Khác: Độ dâng lớn nhất của mực nước"),
 ]
 
 dang_p4_b2_c1_ds12 = [
@@ -8549,6 +8551,7 @@ dang_p2_b4_c1_ds12 = [
     (24, "[2D14BV24] Hình học: Cho bảng biến thiên của hàm số y=b3. Tìm cực trị, min-max, đơn điệu, giao điểm"),
     (25, "[2D14BV25] Hình học: Cho đồ thị của hàm số y=b3. Tìm cực trị, giao điểm, dấu các hệ số"),
     (30, "[2D14BT30] Tổng hợp: Khảo sát tập xác định, đạo hàm, tính đơn điệu và cực trị của hàm số y=(ax+b)/(x+d)"),
+    (31, "[2D14BV31] Tổng hợp: Tính diện tích tam giác tạo bởi hai đường tiệm cận với trục hoành"),
 ]
 
 dang_p3_b4_c1_ds12 = [
@@ -8680,6 +8683,7 @@ dang_p1_b2_c2_ds12 = [
     (11, "[2D22AV11] Phương sai-Độ lệch chuẩn: MH25-So sánh độ lệch chuẩn của hai mẫu số liệu ghép nhóm"),
     (12, "[2D22AV12] Phương sai-Độ lệch chuẩn: Tính phương sai, độ lệch chuẩn của mẫu số liệu ghép nhóm"),
     (19, "[2D22AN19] Phương sai-Độ lệch chuẩn: Tính độ lệch chuẩn khi biết phương sai của mẫu số liệu ghép nhóm"),
+    (20, "[2D22AN20] Phương sai-Độ lệch chuẩn: Công thức tính phương sai"),
 ]
 
 dang_p2_b2_c2_ds12 = [
@@ -8694,6 +8698,7 @@ dang_p2_b2_c2_ds12 = [
     (9, "[2D22BV09] Tổng hợp: Độ tuổi khách hàng mua quần áo thời trang"),
     (10, "[2D22BV10] Tổng hợp: Thời gian hoàn thành bài kiểm tra của học sinh"),
     (11, "[2D22BV11] Tổng hợp: Kiểm tra khối lượng các gói cà phê của một dây chuyền đóng gói"),
+    (12, "[2D22BV12] Tổng hợp: So sánh phương sai của mẫu số liệu điện tiêu thụ tại khu dân cư"),
 ]
 
 dang_p3_b2_c2_ds12 = [
@@ -8714,6 +8719,7 @@ dang_p3_b2_c2_ds12 = [
     (10, "[2D22CV10] Độ lệch chuẩn: Thống kê lượng điện tiêu thụ hàng tháng"),
     (16, "[2D22CV16] Độ lệch chuẩn: Tính sai số tương đối của độ lệch chuẩn"),
     (17, "[2D22CV17] Độ lệch chuẩn: Cho số liệu chứa tham số. Tìm độ lệch chuẩn"),
+    (18, "[2D22CV18] Độ lệch chuẩn: Độ lệch chuẩn khối lương các con cá song"),
 ]
 
 dang_p4_b2_c2_ds12 = [
@@ -9738,6 +9744,7 @@ dang_p3_b1_c1_hh12 = [
     (8, "[2H11CV08] Ứng dụng: Lực căng của ba sợi dây treo đèn trang trí"),
     (10, "[2H11CV10] Ứng dụng: Tính độ lớn lực tổng hợp của 3 lực tác dụng lên một vật"),
     (11, "[2H11CV11] Ứng dụng: Em bé và cầu trượt, tính công sinh bởi trọng lực"),
+    (13, "[2H11CV13] Ứng dụng: Tỉnh tổng độ dài nhỏ nhất của 4 thanh kim loại"),
     
 ]
 
@@ -10001,12 +10008,15 @@ dang_p2_b3_c1_hh12 = [
     (11, "[2H13BV11] Ứng dụng: Sức chứa của bể nước bằng nhựa"),
     (18, "[2H13BV18] Ứng dụng: Cho hình ngôi nhà gắn hệ trục tọa độ, tìm tọa độ và tính độ dài cạnh"),
     (20, "[2H13BV20] Ứng dụng: Lực căng dây cáp khi nâng xe máy"),
+    (78, "[2H13BV78] Ứng dụng: Tính khoảng cách từ bóng đén đến 1 điểm trong căn phòng"),
     (77, "[2H13BV77] Tổng hợp: Cho hình lăng trụ đứng ABC.A'B'C' gắn hệ tọa độ Oxyz, tìm tọa độ và góc giữa hai vectơ"),
+    (79, "[2H13BV79] Tổng hợp: Cho ba điểm A, B, C. Tìm GTNN của MA^2+MB^2+MC^2"),
 
 ]
 
 dang_p3_b3_c1_hh12 = [
     (3, "[2H13CV03] Khoảng cách: MH25-Tính khoảng cách OM biết khoảng cách từ M đến các điểm A, B, C, D"), 
+    (24, "[2H13CV24] Khoảng cách: Tính chu vi của tam giác ABC"),
     (4, "[2H13CV04] Tâm tỉ cự: Tâm tỉ cự cho trước 2 điểm. Tìm GTNN của biểu thức độ dài"),
     (5, "[2H13CV05] Tâm tỉ cự: Tâm tỉ cự cho trước 3 điểm. Tìm GTNN của biểu thức độ dài"),
     (6, "[2H13CV06] Tâm tỉ cự: Tâm tỉ cự. Tìm GTNN của tổng bình phương hai vectơ"),
@@ -10028,6 +10038,7 @@ dang_p3_b3_c1_hh12 = [
     (20, "[2H13CV23] Ứng dụng: Tìm vị trí máy bay sau t phút"),
     (21, "[2H13CV21] Ứng dụng: Tính khoảng cách từ máy bay đến đài kiểm soát không lưu sau hai giai đoạn bay"),
     (22, "[2H13CT22] Vectơ: Tính tích vô hướng của hai vectơ trong tứ diện có ba cạnh đôi một vuông góc"),
+    (23, "[2H13CV23] Ứng dụng: Quãng đường ngắn nhất của Drone"),
 ]
 
 dang_p4_b3_c1_hh12 = [
