@@ -1,6 +1,6 @@
 {
-  "version": 1797669075,
-  "updated_at": "2026-12-19 15:31:15",
+  "version": 1797670695,
+  "updated_at": "2026-12-19 15:58:15",
   "files": {
     "dang10_p1_b1_c1_ds10": "d62ab67a43dc51cc43826e57cbd21a30",
     "dang10_p1_b1_c1_ds11": "26082d0d79cf48ead33cc59e76ffcf6e",
@@ -5689,6 +5689,7 @@
     "dang39_p1_b1_c1_ds12": "784b44cd19ff00111d774357f3c04177",
     "dang39_p1_b1_c1_hh10": "f4e57c72f238cd14da640831b068162c",
     "dang39_p1_b1_c1_hh11": "884643e2c8c6c479b636ca0ed5af9ce6",
+    "dang39_p1_b1_c1_hh12": "25a3602e15a7c4d5f392b00b3e1a9807",
     "dang39_p1_b1_c2_ds11": "b09918974b15477ee0a711fbaedb8e79",
     "dang39_p1_b1_c2_hh11": "4caa777563d2ccd848882d9ee2368806",
     "dang39_p1_b1_c2_hh12": "ada8b991e0ccfd2452329ab1d08063c4",
@@ -6091,6 +6092,7 @@
     "dang40_p1_b1_c1_ds12": "16f32c2cddf6d4de08e169bbdd8d0073",
     "dang40_p1_b1_c1_hh10": "d1cf440165170ca3979779ae54e4964c",
     "dang40_p1_b1_c1_hh11": "83d8d54ea6e1dcaa7c8be7814c782c48",
+    "dang40_p1_b1_c1_hh12": "3d1498957fb7b3188d34a39b72dbf529",
     "dang40_p1_b1_c2_ds11": "25d2688b0844233920854531abf10832",
     "dang40_p1_b1_c2_hh11": "b7c3e21389a8723d7dcf079bad1ce8c9",
     "dang40_p1_b1_c3_ds10": "250fda2977a0ffb3ee966a6010043e05",
@@ -6183,6 +6185,7 @@
     "dang41_p1_b1_c1_ds12": "624ce7e42fc871f2af745edb79ec6c5c",
     "dang41_p1_b1_c1_hh10": "26b11f940bef238cba13b056404bbee1",
     "dang41_p1_b1_c1_hh11": "271465d76a8458ccd24340f810ac20e7",
+    "dang41_p1_b1_c1_hh12": "b5509fc9b0d96e910c20ddb3f3645792",
     "dang41_p1_b1_c2_ds11": "28ee220b94aed9d6913d71f4e223c1ea",
     "dang41_p1_b1_c2_hh11": "466ca8e4166aeaaaff6343ecb2917ad9",
     "dang41_p1_b1_c3_ds10": "ad70f2c947bfb42fcc88e2899ebc49a5",

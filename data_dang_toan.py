@@ -9677,11 +9677,14 @@ dang_p1_b1_c1_hh12 = [
     (22, "[2H11AT22] Tích vô hướng: Cho hình tứ giác có tất cả các cạnh bằng a. Tính tích vô hướng của hai vectơ"),            
     (6, "[2H11AV06] Tích vô hướng: Cho tứ diện đều ABCD. Tính tích vô hướng hai vectơ"),
     (7, "[2H11AV07] Tích vô hướng: Cho chóp tứ giác đều S.ABCD. Tính tích vô hướng hai vectơ"),
+    (41, "[2H11AN41] Tích vô hướng: Cho lập phương cạnh a. Tính tích vô hướng hai vectơ"),
     (3, "[2H11AT03] Độ dài vectơ: Tính độ dài vectơ"),
     (21, "[2H11AT21] Độ dài vectơ: Cho hình lập phương cạnh a. Tính độ dài vectơ"),
     (23, "[2H11AT23] Độ dài vectơ: Cho chóp, đáy là hình hành. Tính độ dài của tổng hai vectơ"),
     (29, "[2H11AV29] Ứng dụng: Tính độ lớn lực tổng hợp của 3 lực tác dụng lên một vật"),
     (38, "[2H11AN38] Cơ bản: Cho hình lăng trụ tam giác ABC.A'B'C', tìm vectơ bằng vectơ cho trước"),
+    (39, "[2H11AN39] Cơ bản: Cho hình chóp S.ABCD. Tìm vectơ ngược hướng với vec(AB)"),
+    (40, "[2H11AN40] Cơ bản: Cho lăng trụ ABC.A'B'C'. Tính tổng hai vectơ"),
 ]
 
 dang_p2_b1_c1_hh12 = [
