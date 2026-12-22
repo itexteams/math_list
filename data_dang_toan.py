@@ -8171,6 +8171,7 @@ dang_p1_b2_c1_ds12 = [
     (37, "[2D12AV37] Chuyển động: Tìm vận tốc lớn nhất của chuyển động trong khoảng t giây đầu biết hàm quãng đường s=b3"),
     (34, "[2D12AN34] Khác: Sự thay đổi nhiệt độ trong ngày của thành phố Nha Trang"),
     (39, "[2D12AN39] Đồ thị: Tìm điểm đạt giá trị nhỏ nhất của hàm số trên đoạn khi biết đồ thị"),
+    (40, "[2D12AN40] Đồ thị: Tính M-m hoặc M+m của hàm số liên tục trên đoạn [a;b] khi biết đồ thị"),
 ]
 
 dang_p2_b2_c1_ds12 = [
@@ -8220,6 +8221,7 @@ dang_p2_b2_c1_ds12 = [
     (26, "[2D12BV26] Hình học: Tính thể tích lớn nhất của khối chóp lục giác đều được làm từ tấm bìa"),            
     (30, "[2D12BV30] Hình học: Tính thể tích lớn nhất của khúc gỗ "),      
     (42, "[2D12BV42] Hình học: Tính thể tích bể nước bê tông hình trụ"),         
+    (47, "[2D12BV47] Chuyển động: Tính vận tốc, thời điểm dừng, gia tốc và vận tốc lớn nhất của vật chuyển động theo quy luật S(t)"),
 ]
 
 dang_p3_b2_c1_ds12 = [
@@ -8304,6 +8306,7 @@ dang_p3_b2_c1_ds12 = [
     (58, "[2D12CV58] Khác: Tìm độ trễ tối thiểu của nền tảng thi trắc nghiệm trực tuyến"),
     (80, "[2D12CV80] Hình học: Gấp đoạn dây thép thành khung hình chóp cụt tứ giác đều có thể tích lớn nhất"),
     (81, "[2D12CV81] Khác: Độ dâng lớn nhất của mực nước"),
+    (82, "[2D12CV82] Hình học: Tìm chiều rộng đáy bể hình hộp chữ nhật không nắp có diện tích bề mặt nhỏ nhất"),
 ]
 
 dang_p4_b2_c1_ds12 = [
@@ -8552,6 +8555,7 @@ dang_p2_b4_c1_ds12 = [
     (25, "[2D14BV25] Hình học: Cho đồ thị của hàm số y=b3. Tìm cực trị, giao điểm, dấu các hệ số"),
     (30, "[2D14BT30] Tổng hợp: Khảo sát tập xác định, đạo hàm, tính đơn điệu và cực trị của hàm số y=(ax+b)/(x+d)"),
     (31, "[2D14BV31] Tổng hợp: Tính diện tích tam giác tạo bởi hai đường tiệm cận với trục hoành"),
+    (32, "[2D14BT32] Tổng hợp: Khảo sát hàm số bậc ba về đạo hàm, đơn điệu, cực trị và tương giao y=m"),
 ]
 
 dang_p3_b4_c1_ds12 = [
@@ -8574,6 +8578,8 @@ dang_p3_b4_c1_ds12 = [
     (10, "[2D14CV10] Khác: Tìm độ cao lớn nhất mà tàu lượn siêu tốc đạt được"), 
     (17, "[2D14CV17] Khác: Tìm độ dài ngắn nhất của chiếu cầu nối hai xã của tỉnh Đồng Tháp"), 
     (19, "[2D14CT19] Xác định hàm: Cho đồ thị hàm bậc hai trên bậc nhất chứa tham số m, n. Tính giá trị biểu thức"),
+    (20, "[2D14CV20] Xác định hàm: Cho hàm số bậc ba đi qua một điểm và có hai cực trị x1, x2, tính y(x_k)"),
+    (21, "[2D14CV21] Tổng hợp: Tìm parabol đi qua điểm cực đại và có đỉnh là điểm cực tiểu của hàm bậc hai trên bậc nhất"),
 ]
 
 dang_p4_b4_c1_ds12 = [
@@ -8623,6 +8629,7 @@ dang_p1_b1_c2_ds12 = [
     (24, "[2D21AV24] Khoảng tứ phân vị: Số giờ đọc sách của các sinh viên"),
     (26, "[2D21AN26] Khoảng biến thiên: Thời gian truy cập internet của học sinh lớp 12"),
     (27, "[2D21AN27] Khoảng tứ phân vị: Công thức tính khoảng tứ phân vị của mẫu số liệu ghép nhóm"),
+    (28, "[2D21AN28] Khoảng biến thiên: Thống kê thời gian tự học trong ngày của học sinh"),
 ]
 
 dang_p2_b1_c2_ds12 = [
@@ -8645,6 +8652,7 @@ dang_p3_b1_c2_ds12 = [
     (5, "[2D21CV05] Khoảng tứ phân vị: Tốc độ giao bóng của vận động viên quần vợt"),
     (6, "[2D21CV06] Khoảng tứ phân vị: Điểm toán của một nhóm thí sinh"),
     (7, "[2D21CV07] Khoảng tứ phân vị: Thời gian giải Rubik"),
+    (8, "[2D21CT08] Khoảng tứ phân vị: Thống kê thời gian di chuyển từ nhà đến trường của học sinh"),
 ]
 
 dang_p4_b1_c2_ds12 = [
@@ -8699,6 +8707,7 @@ dang_p2_b2_c2_ds12 = [
     (10, "[2D22BV10] Tổng hợp: Thời gian hoàn thành bài kiểm tra của học sinh"),
     (11, "[2D22BV11] Tổng hợp: Kiểm tra khối lượng các gói cà phê của một dây chuyền đóng gói"),
     (12, "[2D22BV12] Tổng hợp: So sánh phương sai của mẫu số liệu điện tiêu thụ tại khu dân cư"),
+    (13, "[2D22BV13] Tổng hợp: So sánh điểm kiểm tra môn Toán của hai lớp 12A và 12B"),
 ]
 
 dang_p3_b2_c2_ds12 = [
@@ -9685,6 +9694,7 @@ dang_p1_b1_c1_hh12 = [
     (38, "[2H11AN38] Cơ bản: Cho hình lăng trụ tam giác ABC.A'B'C', tìm vectơ bằng vectơ cho trước"),
     (39, "[2H11AN39] Cơ bản: Cho hình chóp S.ABCD. Tìm vectơ ngược hướng với vec(AB)"),
     (40, "[2H11AN40] Cơ bản: Cho lăng trụ ABC.A'B'C'. Tính tổng hai vectơ"),
+    (42, "[2H11AN42] Cơ bản: Cho hình hộp ABCD.A'B'C'D', tìm mệnh đề vectơ sai"),
 ]
 
 dang_p2_b1_c1_hh12 = [
@@ -10014,7 +10024,7 @@ dang_p2_b3_c1_hh12 = [
     (78, "[2H13BV78] Ứng dụng: Tính khoảng cách từ bóng đén đến 1 điểm trong căn phòng"),
     (77, "[2H13BV77] Tổng hợp: Cho hình lăng trụ đứng ABC.A'B'C' gắn hệ tọa độ Oxyz, tìm tọa độ và góc giữa hai vectơ"),
     (79, "[2H13BV79] Tổng hợp: Cho ba điểm A, B, C. Tìm GTNN của MA^2+MB^2+MC^2"),
-
+    (80, "[2H13BT80] Tổng hợp: Cho ba điểm A, B, C, tìm vectơ AB, trọng tâm G, đỉnh hình bình hành và điểm M trên (Oxy) sao cho MA^2+MB^2 nhỏ nhất"),
 ]
 
 dang_p3_b3_c1_hh12 = [
@@ -10042,6 +10052,8 @@ dang_p3_b3_c1_hh12 = [
     (21, "[2H13CV21] Ứng dụng: Tính khoảng cách từ máy bay đến đài kiểm soát không lưu sau hai giai đoạn bay"),
     (22, "[2H13CT22] Vectơ: Tính tích vô hướng của hai vectơ trong tứ diện có ba cạnh đôi một vuông góc"),
     (23, "[2H13CV23] Ứng dụng: Quãng đường ngắn nhất của Drone"),
+    (25, "[2H13CT25] Ứng dụng: Tìm tọa độ vị trí của drone sau hai giai đoạn bay thẳng đều"),
+    (26, "[2H13CV26] Tâm tỉ cự: Tìm điểm M trong tam giác ABC thỏa mãn tỉ lệ diện tích các tam giác MAB, MBC, MCA"),
 ]
 
 dang_p4_b3_c1_hh12 = [
