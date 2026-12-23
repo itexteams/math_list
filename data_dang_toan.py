@@ -8172,6 +8172,7 @@ dang_p1_b2_c1_ds12 = [
     (34, "[2D12AN34] Khác: Sự thay đổi nhiệt độ trong ngày của thành phố Nha Trang"),
     (39, "[2D12AN39] Đồ thị: Tìm điểm đạt giá trị nhỏ nhất của hàm số trên đoạn khi biết đồ thị"),
     (40, "[2D12AN40] Đồ thị: Tính M-m hoặc M+m của hàm số liên tục trên đoạn [a;b] khi biết đồ thị"),
+    (41, "[2D12AN41] Đồ thị: Tìm GTLN, GTNN của hàm số liên tục trên đoạn [a;b] khi biết đồ thị (giá trị phân số)"),
 ]
 
 dang_p2_b2_c1_ds12 = [
@@ -8222,6 +8223,7 @@ dang_p2_b2_c1_ds12 = [
     (30, "[2D12BV30] Hình học: Tính thể tích lớn nhất của khúc gỗ "),      
     (42, "[2D12BV42] Hình học: Tính thể tích bể nước bê tông hình trụ"),         
     (47, "[2D12BV47] Chuyển động: Tính vận tốc, thời điểm dừng, gia tốc và vận tốc lớn nhất của vật chuyển động theo quy luật S(t)"),
+    (48, "[2D12BV48] Hình học: Làm thùng tôn hình hộp chữ nhật không nắp có thể tích cho trước sao cho tốn ít vật liệu nhất"),
 ]
 
 dang_p3_b2_c1_ds12 = [
@@ -8307,6 +8309,7 @@ dang_p3_b2_c1_ds12 = [
     (80, "[2D12CV80] Hình học: Gấp đoạn dây thép thành khung hình chóp cụt tứ giác đều có thể tích lớn nhất"),
     (81, "[2D12CV81] Khác: Độ dâng lớn nhất của mực nước"),
     (82, "[2D12CV82] Hình học: Tìm chiều rộng đáy bể hình hộp chữ nhật không nắp có diện tích bề mặt nhỏ nhất"),
+    (83, "[2D12CV83] Chuyển động: Tìm tốc độ chạy nhỏ nhất của nhân viên gác đường tàu để kịp trao tín hiệu cho toa cuối"),
 ]
 
 dang_p4_b2_c1_ds12 = [
@@ -8556,6 +8559,7 @@ dang_p2_b4_c1_ds12 = [
     (30, "[2D14BT30] Tổng hợp: Khảo sát tập xác định, đạo hàm, tính đơn điệu và cực trị của hàm số y=(ax+b)/(x+d)"),
     (31, "[2D14BV31] Tổng hợp: Tính diện tích tam giác tạo bởi hai đường tiệm cận với trục hoành"),
     (32, "[2D14BT32] Tổng hợp: Khảo sát hàm số bậc ba về đạo hàm, đơn điệu, cực trị và tương giao y=m"),
+    (33, "[2D14BN33] Tổng hợp: Khảo sát TXĐ, tiệm cận và tâm đối xứng của hàm phân thức y=(ax+b)/(cx+d)"),
 ]
 
 dang_p3_b4_c1_ds12 = [
@@ -8642,6 +8646,7 @@ dang_p2_b1_c2_ds12 = [
     (7, "[2D21BV07] Khoảng tứ phân vị: Thời gian đi làm bằng xe bus, xét thời gian bất thường"),
     (8, "[2D21BV08] Tổng hợp: Lượng nước sinh hoạt của các hộ gia đình trong khu vực"),
     (9, "[2D21BV09] Tổng hợp: Số điểm môn toán của một nhóm học sinh"),
+    (10, "[2D21BN10] Khoảng tứ phân vị: Thống kê độ tuổi học viên lớp bơi lội"),
 ]
 
 dang_p3_b1_c2_ds12 = [
@@ -8692,6 +8697,7 @@ dang_p1_b2_c2_ds12 = [
     (12, "[2D22AV12] Phương sai-Độ lệch chuẩn: Tính phương sai, độ lệch chuẩn của mẫu số liệu ghép nhóm"),
     (19, "[2D22AN19] Phương sai-Độ lệch chuẩn: Tính độ lệch chuẩn khi biết phương sai của mẫu số liệu ghép nhóm"),
     (20, "[2D22AN20] Phương sai-Độ lệch chuẩn: Công thức tính phương sai"),
+    (21, "[2D22AT21] Phương sai-Độ lệch chuẩn: Thống kê số giờ tự học mỗi tuần của học sinh"),
 ]
 
 dang_p2_b2_c2_ds12 = [
@@ -9774,6 +9780,7 @@ dang_p4_b1_c1_hh12 = [
     (9, "[2H11DV09] Ứng dụng: Lực căng của ba sợi dây treo đèn trang trí"),
     (11, "[2H11DV11] Ứng dụng: Tính độ lớn lực tổng hợp của 3 lực tác dụng lên một vật"),
     (12, "[2H11DV12] Ứng dụng: Em bé và cầu trượt, tính công sinh bởi trọng lực"),
+    (13, "[2H11DN13] Tích vô hướng: Tính tích vô hướng hai vectơ cạnh trong tứ diện đều"),
 ]
 
 dang_p1_b2_c1_hh12 = [
@@ -9810,6 +9817,7 @@ dang_p1_b2_c1_hh12 = [
     (32, "[2H12AT32] Điểm: Cho hai điểm A, B, trung điểm M. Tìm biểu diễn vec(OM)"), 
     (33, "[2H12AT33] Điểm: Cho hai điểm A, B, trung điểm M. Tìm tọa độ điểm B"), 
     (17, "[2H12AN17] Góc: Tìm góc giữa OA và mặt phẳng tọa độ"),            
+    (34, "[2H12AN34] Điểm: Xác định tọa độ đỉnh của hình hộp chữ nhật OABC.O'A'B'C' gắn hệ trục Oxyz"),
 ]
 
 dang_p2_b2_c1_hh12 = [
@@ -9871,6 +9879,7 @@ dang_p3_b2_c1_hh12 = [
     (10, "[2H12CV10] Ứng dụng: Xác định tọa độ khinh khí cầu có các hướng gắn với hệ trục Oxyz"),
     (11, "[2H12CV11] Ứng dụng: Xác định tọa độ máy bay khi biết tọa độ 2 thời điểm bay trước đó"),
     (12, "[2H12CT12] Vectơ: Hai vectơ cùng phương xác định tọa độ chứa ẩn và tính giá trị biểu thức"),
+    (13, "[2H12CN13] Điểm: Ba điểm A, B, C thẳng hàng, xác định hai tọa độ chưa biết của điểm C"),
 ]
 
 dang_p4_b2_c1_hh12 = [
@@ -10025,6 +10034,7 @@ dang_p2_b3_c1_hh12 = [
     (77, "[2H13BV77] Tổng hợp: Cho hình lăng trụ đứng ABC.A'B'C' gắn hệ tọa độ Oxyz, tìm tọa độ và góc giữa hai vectơ"),
     (79, "[2H13BV79] Tổng hợp: Cho ba điểm A, B, C. Tìm GTNN của MA^2+MB^2+MC^2"),
     (80, "[2H13BT80] Tổng hợp: Cho ba điểm A, B, C, tìm vectơ AB, trọng tâm G, đỉnh hình bình hành và điểm M trên (Oxy) sao cho MA^2+MB^2 nhỏ nhất"),
+    (81, "[2H13BV81] Ứng dụng: Giá đỡ ba chân đặt máy quay phim chịu trọng lực"),
 ]
 
 dang_p3_b3_c1_hh12 = [
@@ -10054,6 +10064,7 @@ dang_p3_b3_c1_hh12 = [
     (23, "[2H13CV23] Ứng dụng: Quãng đường ngắn nhất của Drone"),
     (25, "[2H13CT25] Ứng dụng: Tìm tọa độ vị trí của drone sau hai giai đoạn bay thẳng đều"),
     (26, "[2H13CV26] Tâm tỉ cự: Tìm điểm M trong tam giác ABC thỏa mãn tỉ lệ diện tích các tam giác MAB, MBC, MCA"),
+    (27, "[2H13CT27] Ứng dụng: Tính tốc độ của máy bay tiêm kích bay thẳng đều giữa hai điểm A và B"),
 ]
 
 dang_p4_b3_c1_hh12 = [
