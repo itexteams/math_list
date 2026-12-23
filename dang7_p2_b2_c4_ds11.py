@@ -128,111 +128,131 @@ from mpl_toolkits.mplot3d import Axes3D  # Cần cho 3D
 
 
 def bt_dang7_p2_b2_c4_ds11(self):
-            # Khai báo biến
-            # --- HÀM BỔ TRỢ ĐỊNH DẠNG SỐ KIỂU VIỆT NAM ---
-            def format_num_vn(num, precision=3):
-                """
-                Chuyển số sang chuỗi: dấu chấm thành dấu phẩy, 
-                nếu là số nguyên (phần thập phân = 0) thì không hiện .0
-                """
-                num_rounded = round(float(num), precision)
-                # Định dạng :g giúp loại bỏ các số 0 thừa ở cuối và phần thập phân nếu bằng 0
-                formatted = "{:g}".format(num_rounded)
-                return formatted.replace('.', ',')
+    def fmt_dec(val):
+        s = str(val.normalize())
+        if 'E' in s or 'e' in s:
+            s = '{:f}'.format(val)
+        if '.' in s:
+            s = s.rstrip('0').rstrip('.')
+        return s.replace('.', ',')
 
-            # Khai báo biến ký hiệu
-            t = symbols('t')
+    # Random tham số A, B, C sao cho v(t) > 0 (A*C - B > (C + 2)^2) và t_max không quá sát số nguyên
+    while True:
+        A = randint(20, 45)
+        C = randint(3, 8)
+        B = randint(5, 15)
+        diff_const = A * C - B
+        if diff_const <= (C + 2) ** 2:
+            continue
 
-            # --- BƯỚC 1: RANDOM CÁC THÔNG SỐ CỦA BÀI TOÁN ---
-            A = random.randint(20, 40)  # Giới hạn dân số
-            C = random.randint(3, 8)    # Hằng số ở mẫu
-            B = random.randint(5, 15)   # Hằng số ở tử
-            t_target = 24               # Năm 2024
+        t_max_dec = (Decimal(diff_const).sqrt() - Decimal(C))
+        frac_part = t_max_dec - int(t_max_dec)
+        if Decimal('0.15') <= frac_part <= Decimal('0.85'):
+            break
 
-            f_t = (A*t + B) / (t + C)
-            v_t = diff(f_t, t)
+    t_target = random.choice([20, 22, 24, 25, 26])
+    year_target = 2000 + t_target
 
-            # Tính toán các giá trị
-            limit_val = A # Số nguyên
-            diff_const = A*C - B # Số nguyên
-            v_t_target = v_t.subs(t, t_target)
-            t_max = sqrt(diff_const) - C
+    v_t_rat = Rational(diff_const, (t_target + C) ** 2)
 
-            # Định dạng các số thực để đưa vào chuỗi
-            v_val_str = format_num_vn(v_t_target, 3)
-            v_val_wrong_str = format_num_vn(float(v_t_target) + 0.1, 3)
-            t_max_approx_str = format_num_vn(t_max, 2)
+    v_dec = Decimal(v_t_rat.p) / Decimal(v_t_rat.q)
+    v_round = v_dec.quantize(Decimal('0.001'), rounding=ROUND_HALF_UP)
+    v_wrong_round = v_round + Decimal('0.1')
 
-            # Nội dung câu hỏi
-            noidungcauhoi = (r'''Số dân của một thị trấn sau $t$ năm kể từ năm 2000 được mô tả bởi hàm số $f(t)=\frac{%s t + %s}{t + %s}, t > 0$, trong đó $f(t)$ được tính bằng nghìn người. Tốc độ tăng dân số của thị trấn vào năm thứ $t_0$ kể từ năm 2000 là $v(t_0) = \lim_{t \to t_0} \frac{f(t) - f(t_0)}{t - t_0}$ (tính bằng nghìn người/năm).''' 
-                             % (latex(A), latex(B), latex(C)))
+    v_val_str = fmt_dec(v_round)
+    v_wrong_str = fmt_dec(v_wrong_round)
+    t_max_str = fmt_dec(t_max_dec.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP))
 
-            ########################################################################
-            # Nhận biết
-            nb_da_1_d = r'\True Giới hạn của hàm số dân số khi $t \to +\infty$ là %s (nghìn người)' % (format_num_vn(limit_val))
-            nb_da_1_s = r'Giới hạn của hàm số dân số khi $t \to +\infty$ là %s (nghìn người)' % (format_num_vn(limit_val + 2))
-            list_nb_da_1 = [nb_da_1_d, nb_da_1_s]
+    num_years = int(t_max_dec)
+    wrong_years = num_years + random.choice([2, 3])
 
-            loigiai_nb_1 = (r'''Ta có $\lim_{t \to +\infty} f(t) = \lim_{t \to +\infty} \frac{%st + %s}{t + %s} = %s$.''' 
-                            % (latex(A), latex(B), latex(C), format_num_vn(limit_val)))
+    noidungcauhoi = (
+        'Số dân của một thị trấn sau $t$ năm kể từ năm $2000$ được mô tả bởi hàm số '
+        '$f(t) = \\dfrac{%s t + %s}{t + %s},\\ t > 0$, trong đó $f(t)$ được tính bằng nghìn người. '
+        'Tốc độ tăng dân số của thị trấn vào năm thứ $t_0$ kể từ năm $2000$ là '
+        '$v(t_0) = \\lim\\limits_{t \\to t_0} \\dfrac{f(t) - f(t_0)}{t - t_0}$ (tính bằng nghìn người/năm).\n'
+        % (str(A), str(B), str(C))
+    )
 
-            ########################################################################
-            # Thông hiểu
-            th_da_1_d = r'\True Khi thời gian $t$ càng lớn, số dân của thị trấn sẽ tiến dần đến %s nghìn người' % (format_num_vn(limit_val))
-            th_da_1_s = r'Khi thời gian $t$ càng lớn, số dân của thị trấn sẽ tăng vô hạn'
-            list_th_da_1 = [th_da_1_d, th_da_1_s]
+    # Ý a: Giới hạn hàm số dân số khi t -> +oo
+    wrong_lim = A + random.choice([-3, -2, 2, 3])
+    a_da_d = '\\True Giới hạn của hàm số dân số khi $t \\to +\\infty$ là $%s$ (nghìn người)' % str(A)
+    a_da_s = 'Giới hạn của hàm số dân số khi $t \\to +\\infty$ là $%s$ (nghìn người)' % str(wrong_lim)
+    list_a = [a_da_d, a_da_s]
+    lg_a_base = (
+        'Ta có $\\lim\\limits_{t \\to +\\infty} f(t) = \\lim\\limits_{t \\to +\\infty} \\dfrac{%s t + %s}{t + %s} '
+        '= \\lim\\limits_{t \\to +\\infty} \\dfrac{%s + \\dfrac{%s}{t}}{1 + \\dfrac{%s}{t}} = %s$.'
+        % (str(A), str(B), str(C), str(A), str(B), str(C), str(A))
+    )
+    list_lg_a = [lg_a_base + ' Mệnh đề đúng.', lg_a_base + ' Do đó giới hạn không phải $%s$. Mệnh đề sai.' % str(wrong_lim)]
 
-            loigiai_th_1 = (r'''Vì $\lim_{t \to +\infty} f(t) = %s$ nên khi thời gian $t$ càng lớn, số dân thị trấn tiến sát ngưỡng %s nghìn người.''' 
-                            % (format_num_vn(limit_val), format_num_vn(limit_val)))
+    # Ý b: Xu hướng dân số khi t -> +oo
+    b_da_d = '\\True Khi thời gian $t$ càng lớn, số dân của thị trấn sẽ tiến dần đến ngưỡng $%s$ nghìn người' % str(A)
+    b_da_s = 'Khi thời gian $t$ càng lớn, số dân của thị trấn sẽ tăng lên vô hạn'
+    list_b = [b_da_d, b_da_s]
+    lg_b_base = (
+        'Vì $\\lim\\limits_{t \\to +\\infty} f(t) = %s$ và $f\'(t) = \\dfrac{%s}{(t + %s)^2} > 0$ với mọi $t > 0$ '
+        'nên khi $t$ càng lớn, số dân thị trấn tăng nhưng bị chặn trên và tiến sát ngưỡng $%s$ nghìn người.'
+        % (str(A), str(diff_const), str(C), str(A))
+    )
+    list_lg_b = [lg_b_base + ' Mệnh đề đúng.', lg_b_base + ' Vì vậy dân số không tăng vô hạn. Mệnh đề sai.']
 
-            ########################################################################
-            # Vận dụng
-            vd_da_1_d = r'\True Tốc độ tăng dân số vào năm 2024 xấp xỉ %s nghìn người/năm' % (v_val_str)
-            vd_da_1_s = r'Tốc độ tăng dân số vào năm 2024 xấp xỉ %s nghìn người/năm' % (v_val_wrong_str)
-            list_vd_da_1 = [vd_da_1_d, vd_da_1_s]
+    # Ý c: Tốc độ tăng dân số tại năm year_target (t = t_target)
+    c_da_d = '\\True Tốc độ tăng dân số vào năm $%s$ xấp xỉ $%s$ nghìn người/năm' % (str(year_target), v_val_str)
+    c_da_s = 'Tốc độ tăng dân số vào năm $%s$ xấp xỉ $%s$ nghìn người/năm' % (str(year_target), v_wrong_str)
+    list_c = [c_da_d, c_da_s]
+    lg_c_base = (
+        'Tốc độ tăng dân số tại thời điểm $t$ là $v(t) = f\'(t) = \\dfrac{%s}{(t + %s)^2}$.\\\\\n'
+        'Tại năm $%s$ (ứng với $t = %s - 2000 = %s$), ta có '
+        '$v(%s) = \\dfrac{%s}{(%s + %s)^2} = \\dfrac{%s}{%s} \\approx %s$ (nghìn người/năm).'
+        % (
+            str(diff_const), str(C),
+            str(year_target), str(year_target), str(t_target),
+            str(t_target), str(diff_const), str(t_target), str(C), str(diff_const), str((t_target + C) ** 2), v_val_str,
+        )
+    )
+    list_lg_c = [lg_c_base + ' Mệnh đề đúng.', lg_c_base + ' Do đó không phải xấp xỉ $%s$ nghìn người/năm. Mệnh đề sai.' % v_wrong_str]
 
-            loigiai_vd_1 = (r'''Tốc độ tăng dân số là $v(t) = f'(t) = \frac{%s}{(t + %s)^2}$. Tại năm 2024 ($t=%s$), ta có $v(%s) = \frac{%s}{(%s + %s)^2} \approx %s$.''' 
-                            % (latex(diff_const), latex(C), latex(t_target), latex(t_target), latex(diff_const), latex(t_target), latex(C), v_val_str))
+    # Ý d: Số giá trị nguyên dương của t để v(t) > 1 (1000 người/năm)
+    d_da_d = '\\True Có đúng $%s$ năm nguyên $t \\in \\mathbb{N}^*$ kể từ năm $2000$ mà tốc độ tăng dân số vượt quá $1\\,000$ người/năm' % str(num_years)
+    d_da_s = 'Có đúng $%s$ năm nguyên $t \\in \\mathbb{N}^*$ kể từ năm $2000$ mà tốc độ tăng dân số vượt quá $1\\,000$ người/năm' % str(wrong_years)
+    list_d = [d_da_d, d_da_s]
+    lg_d_base = (
+        'Tốc độ tăng dân số vượt quá $1\\,000$ người/năm (tức $1$ nghìn người/năm) khi và chỉ khi:\\\\\n'
+        '$v(t) > 1 \\Leftrightarrow \\dfrac{%s}{(t + %s)^2} > 1 \\Leftrightarrow (t + %s)^2 < %s \\Leftrightarrow 0 < t < \\sqrt{%s} - %s \\approx %s$ (vì $t > 0$).\\\\\n'
+        'Suy ra các giá trị nguyên dương $t \\in \\mathbb{N}^*$ thỏa mãn là $t \\in \\{1; 2; \\dots; %s\\}$, gồm có $%s$ năm.'
+        % (str(diff_const), str(C), str(C), str(diff_const), str(diff_const), str(C), t_max_str, str(num_years), str(num_years))
+    )
+    list_lg_d = [lg_d_base + ' Mệnh đề đúng.', lg_d_base + ' Do đó không phải $%s$ năm. Mệnh đề sai.' % str(wrong_years)]
 
-            ########################################################################
-            # Vận dụng cao
-            num_years = math.floor(float(t_max)) if float(t_max) > 0 else 0
-            vdc_da_1_d = r'\True Có %s năm kể từ năm 2000 mà tốc độ tăng dân số lớn hơn 1000 người/năm' % (num_years)
-            vdc_da_1_s = r'Có %s năm kể từ năm 2000 mà tốc độ tăng dân số lớn hơn 1000 người/năm' % (num_years + 2)
-            list_vdc_da_1 = [vdc_da_1_d, vdc_da_1_s]
+    # Chọn tổ hợp sao cho 1 <= số ý đúng <= 3
+    while True:
+        ia = random.choice([0, 1])
+        ib = random.choice([0, 1])
+        ic = random.choice([0, 1])
+        id_ = random.choice([0, 1])
+        answers = [list_a[ia], list_b[ib], list_c[ic], list_d[id_]]
+        true_count = sum('\\True' in ans for ans in answers)
+        if 1 <= true_count <= 3:
+            break
 
-            loigiai_vdc_1 = (r'''Để tốc độ > 1 nghìn người/năm: $v(t) > 1 \Leftrightarrow \frac{%s}{(t + %s)^2} > 1 \Leftrightarrow (t + %s)^2 < %s$. \\ Suy ra $0 < t < \sqrt{%s} - %s \approx %s$. Vậy có %s năm thỏa mãn.''' 
-                             % (latex(diff_const), latex(C), latex(C), latex(diff_const), latex(diff_const), latex(C), t_max_approx_str, num_years))
-
-            # --- BƯỚC 2: XỬ LÝ RANDOM ĐÁP ÁN ĐÚNG/SAI THEO MẪU ---
-            def count_true_answers(answers):
-                return sum('\\True' in ans for ans in answers)
-
-            while True:
-                nb_sel = random.choice(list_nb_da_1)
-                th_sel = random.choice(list_th_da_1)
-                vd_sel = random.choice(list_vd_da_1)
-                vdc_sel = random.choice(list_vdc_da_1)
-                if 1 <= count_true_answers([nb_sel, th_sel, vd_sel, vdc_sel]) <= 3:
-                    break
-
-            # --- BƯỚC 3: XUẤT NỘI DUNG ---
-            content = (r'\begin{minipage}{\textwidth} ' + '\n' +
-                r'\begin{ex}' + '\n' +
-                str(noidungcauhoi) + '\n' +
-                r'\choiceTFn' + '\n' +
-                '{' + nb_sel + '}\n' +
-                '{' + th_sel + '}\n' +
-                '{' + vd_sel + '}\n' +
-                '{' + vdc_sel + '}\n' +
-                r'\loigiai{' + '\n' +
-                r'\begin{enumEX}[a)]{1}' + '\n' +
-                r'\item ' + loigiai_nb_1 + '\n' +
-                r'\item ' + loigiai_th_1 + '\n' +
-                r'\item ' + loigiai_vd_1 + '\n' +
-                r'\item ' + loigiai_vdc_1 + '\n' +
-                r'\end{enumEX}}' + '\n' +
-                r'\end{ex}' + '\n' +
-                r'\end{minipage}' + '\n\n')
-            return content
+    # Xuất câu trắc nghiệm chuẩn cấu trúc dang1_p2_b1_c1_ds12.py
+    content = (
+        '\\begin{minipage}{\\textwidth} \n'
+        '\\begin{ex}\n' + str(noidungcauhoi) +
+        '\\choiceTFn \n'
+        '{' + str(list_a[ia]) + '}\n'
+        '{' + str(list_b[ib]) + '}\n'
+        '{' + str(list_c[ic]) + '}\n'
+        '{' + str(list_d[id_]) + '}\n'
+        '\\loigiai{ \n'
+        '\\begin{enumEX}[a)]{1} \n'
+        '\\item ' + str(list_lg_a[ia]) + '\n'
+        '\\item ' + str(list_lg_b[ib]) + '\n'
+        '\\item ' + str(list_lg_c[ic]) + '\n'
+        '\\item ' + str(list_lg_d[id_]) + '\n'
+        '\\end{enumEX}\n}\n'
+        '\\end{ex}\n \\end{minipage} \n\n'
+    ).replace('\\frac', '\\dfrac')
+    return content
 

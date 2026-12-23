@@ -128,90 +128,101 @@ from mpl_toolkits.mplot3d import Axes3D  # Cần cho 3D
 
 
 def bt_dang11_p1_b5_c1_hh11(self):
-    # Khai báo biến
-    lisdang = ['1']
-    dang = random.choice(lisdang)
+    # Danh sách các bộ ký hiệu điểm đầu mút, mặt phẳng, phương chiếu và giao điểm
+    danh_sach_bo = [
+        ('A', 'B', '(P)', '\\Delta', 'H'),
+        ('M', 'N', '(P)', '\\Delta', 'K'),
+        ('C', 'D', '(Q)', 'd', 'E'),
+        ('A', 'B', '(\\alpha)', '\\Delta', 'H'),
+        ('M', 'N', '(\\beta)', 'd', 'I'),
+    ]
+    d1, d2, mp, phuong, giao = random.choice(danh_sach_bo)
+    ten_thanh = '%s%s' % (d1, d2)
+    mp_plain = mp.replace('(', '').replace(')', '')
 
-    if dang == '1':
-        # Danh sách các bộ ký hiệu điểm đầu mút, mặt phẳng và phương chiếu
-        danh_sach_bo = [
-            ('A', 'B', '(P)', '\\Delta', 'H'),
-            ('M', 'N', '(P)', '\\Delta', 'K'),
-            ('C', 'D', '(Q)', 'd', 'E'),
-            ('A', 'B', '(\\alpha)', '\\Delta', 'H'),
-            ('M', 'N', '(\\beta)', 'd', 'I')
-        ]
-        d1, d2, mp, phuong, giao = random.choice(danh_sach_bo)
-        ten_thanh = '%s%s' % (d1, d2)
+    # Các phương án trắc nghiệm (không có dấu chấm ở cuối)
+    da = 'một điểm'
+    s = [
+        'một đoạn thẳng có độ dài bằng $%s$' % ten_thanh,
+        'một đường thẳng song song với $%s$' % ten_thanh,
+        'một tia có gốc tại giao điểm của $%s$ với $%s$' % (ten_thanh, mp),
+        'một đoạn thẳng có độ dài lớn hơn $%s$' % ten_thanh,
+        'một nửa đường thẳng',
+    ]
+    random.shuffle(s)
+    das1, das2, das3 = s[0], s[1], s[2]
 
-        # Các đáp án trắc nghiệm (không có dấu chấm ở cuối các phương án)
-        du = ['một điểm']
-        da = random.choice(du)
+    # Nội dung câu hỏi
+    noidungcauhoi = (
+        'Một thanh kim loại mảnh $%s$ được đặt đúng theo phương của các tia sáng song song. '
+        'Giả sử đường thẳng $%s$ cắt mặt sàn $%s$. Khi coi bóng nắng là phép chiếu song song lên $%s$ theo phương tia sáng, '
+        'bóng của thanh $%s$ là \n'
+        % (ten_thanh, ten_thanh, mp, mp, ten_thanh)
+    )
 
-        s = [
-            'một đoạn thẳng có độ dài bằng $%s$' % ten_thanh,
-            'một đường thẳng song song với $%s$' % ten_thanh,
-            'một tia có gốc tại giao điểm của $%s$ với $%s$' % (ten_thanh, mp),
-            'một đoạn thẳng có độ dài lớn hơn $%s$' % ten_thanh,
-            'một nửa đường thẳng'
-        ]
+    # Các đáp án
+    da_d = '\\True ' + str(da)
+    da_s1 = str(das1)
+    da_s2 = str(das2)
+    da_s3 = str(das3)
 
-        das1 = random.choice(s)
-        s.remove(das1)
-        das2 = random.choice(s)
-        s.remove(das2)
-        das3 = random.choice(s)
+    # Đưa các đáp án vào 1 danh sách và trộn ngẫu nhiên
+    list_1 = [da_d, da_s1, da_s2, da_s3]
+    random.shuffle(list_1)
 
-        # Nội dung câu hỏi
-        noidungcauhoi = ('''Một thanh kim loại mảnh $%s$ được đặt đúng theo phương của các tia sáng song song. Giả sử đường thẳng $%s$ cắt mặt sàn $%s$. Khi coi bóng nắng là phép chiếu song song lên $%s$ theo phương tia sáng, bóng của thanh $%s$ là'''
-                         % (ten_thanh, ten_thanh, mp, mp, ten_thanh))
+    # Nội dung lời giải chi tiết (dùng // thay cho || và vẽ hình TikZ chuẩn hóa)
+    hinh_minh_hoa = (
+        '\\begin{center}\n'
+        '\\begin{tikzpicture}[scale=0.85, font=\\footnotesize, line join=round, line cap=round, >=stealth]\n'
+        '\\coordinate (P1) at (-0.5,-1.2);\n'
+        '\\coordinate (P2) at (7,-1.2);\n'
+        '\\coordinate (P3) at (8,0.5);\n'
+        '\\coordinate (P4) at (0.5,0.5);\n'
+        '\\draw[line width=1pt] (P1)--(P2)--(P3)--(P4)--cycle;\n'
+        '\\node at (0.2,-0.8) {$%s$};\n'
+        '\\coordinate (A) at (2.3,3.8);\n'
+        '\\coordinate (B) at (3.1,2.2);\n'
+        '\\coordinate (H) at (4.3,-0.2);\n'
+        '\\draw[line width=1pt] (A)--(B);\n'
+        '\\draw[line width=1pt, dashed] (B)--(H);\n'
+        '\\draw[line width=1pt, ->] (1.1,4.0)--(3.25,-0.3);\n'
+        '\\draw[line width=1pt, ->] (2.9,4.2)--(5.05,-0.1);\n'
+        '\\draw[line width=1pt, ->] (4.5,4.1)--(6.65,-0.2);\n'
+        '\\node at (5.9,3.5) {Tia sáng};\n'
+        '\\fill (A) circle (1pt) node[left] {$%s$};\n'
+        '\\fill (B) circle (1pt) node[right] {$%s$};\n'
+        '\\fill (H) circle (1pt) node[below right] {$%s$};\n'
+        '\\end{tikzpicture}\n'
+        '\\end{center}'
+        % (mp_plain, d1, d2, giao)
+    )
 
-        # Các đáp án
-        da_d = ('\\True ' + str(da))
-        da_s1 = str(das1)
-        da_s2 = str(das2)
-        da_s3 = str(das3)
+    loigiai = (
+        'Thanh $%s$ được đặt đúng theo phương các tia sáng nên $%s // %s$, với $%s$ là phương chiếu. '
+        'Mọi điểm trên thanh đều được chiếu theo các đường thẳng trùng với đường thẳng chứa $%s$.\\\\\n'
+        'Vì đường thẳng $%s$ cắt mặt sàn $%s$ tại điểm $%s$ nên tất cả các điểm của thanh $%s$ đều có cùng một hình chiếu là điểm $%s$. '
+        'Do đó bóng của thanh $%s$ bị suy biến thành một điểm.\n'
+        '%s'
+        % (
+            ten_thanh, ten_thanh, phuong, phuong,
+            ten_thanh,
+            ten_thanh, mp, giao, ten_thanh, giao,
+            ten_thanh,
+            hinh_minh_hoa,
+        )
+    )
 
-        # Đưa các đáp án vào danh sách và trộn ngẫu nhiên
-        list_1 = [da_d, da_s1, da_s2, da_s3]
-        random.shuffle(list_1)
-
-        mp_plain = mp.replace('(', '').replace(')', '')
-
-        # Nội dung lời giải (thay || bằng // theo quy định và vẽ hình TikZ)
-        loigiai = ('''\\begin{center}
-        \\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]
-        \\coordinate (P1) at (-0.5,-1.2);
-        \\coordinate (P2) at (7,-1.2);
-        \\coordinate (P3) at (8,0.5);
-        \\coordinate (P4) at (0.5,0.5);
-        \\draw[line width=1pt, color=black] (P1)--(P2)--(P3)--(P4)--cycle;
-        \\node[color=black] at (0,-0.8) {$%s$};
-        \\coordinate (A) at (2.3,3.8);
-        \\coordinate (B) at (3.1,2.2);
-        \\coordinate (H) at (4.3,-0.2);
-        \\draw[line width=1pt, color=black] (A)--(B);
-        \\draw[line width=1pt, dashed, color=black] (B)--(H);
-        \\draw[line width=1pt, ->, color=black] (1.1,4.0)--(3.3,-0.3);
-        \\draw[line width=1pt, ->, color=black] (2.9,4.2)--(5.1,-0.1);
-        \\draw[line width=1pt, ->, color=black] (4.5,4.1)--(6.8,-0.2);
-        \\node[color=black] at (5.8,3.5) {Tia sáng};
-        \\fill[color=black] (A) circle (1pt) node[left] {$%s$};
-        \\fill[color=black] (B) circle (1pt) node[right] {$%s$};
-        \\fill[color=black] (H) circle (1pt) node[below right] {$%s$};
-        \\end{tikzpicture}
-        \\end{center} Thanh $%s$ được đặt đúng theo phương các tia sáng, nên $%s // %s$, với $%s$ là phương chiếu. Mọi điểm trên thanh đều được chiếu theo các đường thẳng trùng với đường thẳng chứa $%s$.\\\\
-    Vì đường thẳng $%s$ cắt mặt sàn $%s$ tại một điểm nên tất cả các điểm của thanh đều có cùng một hình chiếu là điểm giao đó. Bóng của thanh vì thế bị suy biến thành một điểm.'''
-                   % (ten_thanh, ten_thanh, phuong, phuong, ten_thanh, ten_thanh, mp_plain, mp, d1, d2, giao))
-
-    # Xuất câu trắc nghiệm
-    content = ('\\begin{minipage}{\\textwidth}\n'
-               '\\begin{ex}\n' + str(noidungcauhoi) + '\n\\choice\n'
-               '{' + str(list_1[0]) + '}\n'
-               '{' + str(list_1[1]) + '}\n'
-               '{' + str(list_1[2]) + '}\n'
-               '{' + str(list_1[3]) + '}\n'
-               '\\loigiai{' + str(loigiai) + '}\n'
-               '\\end{ex}\n\\end{minipage}\n\n')
+    # Xuất câu trắc nghiệm chuẩn cấu trúc dang1_p1_b1_c1_ds12.py
+    content = (
+        '\\begin{minipage}{\\textwidth} \n'
+        '\\begin{ex}\n' + str(noidungcauhoi) +
+        '\\choice \n'
+        '{' + str(list_1[1]) + '}\n'
+        '{' + str(list_1[2]) + '}\n'
+        '{' + str(list_1[3]) + '}\n'
+        '{' + str(list_1[0]) + '}\n'
+        '\\loigiai{' + str(loigiai) + '}\n'
+        '\\end{ex}\n \\end{minipage} \n\n'
+    ).replace('\\frac', '\\dfrac')
     return content
 
