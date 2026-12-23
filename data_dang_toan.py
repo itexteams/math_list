@@ -8111,6 +8111,7 @@ dang_p3_b1_c1_ds12 = [
     (28, "[2D11CV28] Khác: Tìm khoảng cường độ dòng điện để công suất tăng"),
     (38, "[2D11CV38] Khác: Lỗ thủng phun nước trên thân bồn chứa nước đạt độ xa cực đại"),             
     (42, "[2D11CN42] Cực trị: Tìm số điểm cực trị của hàm số y=f(x) khi biết đạo hàm dạng tích"),
+    (44, "[2D11CN44] Cực trị: Tính hiệu giá trị cực đại và giá trị cực tiểu của hàm số bậc ba"),
 ]
 
 dang_p4_b1_c1_ds12 = [
@@ -8173,6 +8174,7 @@ dang_p1_b2_c1_ds12 = [
     (39, "[2D12AN39] Đồ thị: Tìm điểm đạt giá trị nhỏ nhất của hàm số trên đoạn khi biết đồ thị"),
     (40, "[2D12AN40] Đồ thị: Tính M-m hoặc M+m của hàm số liên tục trên đoạn [a;b] khi biết đồ thị"),
     (41, "[2D12AN41] Đồ thị: Tìm GTLN, GTNN của hàm số liên tục trên đoạn [a;b] khi biết đồ thị (giá trị phân số)"),
+    (42, "[2D12AN42] Đồ thị: Tìm giá trị lớn nhất của hàm số liên tục trên đoạn [a;b] khi biết đồ thị"),
 ]
 
 dang_p2_b2_c1_ds12 = [
@@ -8225,6 +8227,7 @@ dang_p2_b2_c1_ds12 = [
     (47, "[2D12BV47] Chuyển động: Tính vận tốc, thời điểm dừng, gia tốc và vận tốc lớn nhất của vật chuyển động theo quy luật S(t)"),
     (48, "[2D12BV48] Hình học: Làm thùng tôn hình hộp chữ nhật không nắp có thể tích cho trước sao cho tốn ít vật liệu nhất"),
     (49, "[2D12BN49] Tổng hợp: Khảo sát TXĐ, đạo hàm và GTLN-GTNN của hàm phân thức y=(ax+b)/(x+d) trên đoạn [m; n]"),
+    (50, "[2D12BV50] Chuyển động: Tối ưu chi phí vận tải xe tải trên tuyến cao tốc Chi Lăng - Hà Nội"),
 ]
 
 dang_p3_b2_c1_ds12 = [
@@ -8313,6 +8316,8 @@ dang_p3_b2_c1_ds12 = [
     (83, "[2D12CV83] Chuyển động: Tìm tốc độ chạy nhỏ nhất của nhân viên gác đường tàu để kịp trao tín hiệu cho toa cuối"),
     (84, "[2D12CT84] Kinh tế: Tìm số sản phẩm cần sản xuất để lợi nhuận thu được là lớn nhất"),
     (85, "[2D12CV85] Hình học: Tìm tổng độ dài đường ống dẫn nước nhỏ nhất nối từ trạm C đến hai nhà máy A và B"),
+    (86, "[2D12CT86] Tổng hợp: Tìm giá trị biểu thức M+m của hàm số y=(ax^2+bx+c)/(x-x0) trên đoạn [L; R]"),
+    (87, "[2D12CV87] Kinh tế: Tối ưu chi phí lắp đặt đường ống nước ngầm qua sông Kỳ Cùng và trên bờ"),
 ]
 
 dang_p4_b2_c1_ds12 = [
@@ -8564,6 +8569,7 @@ dang_p2_b4_c1_ds12 = [
     (31, "[2D14BV31] Tổng hợp: Tính diện tích tam giác tạo bởi hai đường tiệm cận với trục hoành"),
     (32, "[2D14BT32] Tổng hợp: Khảo sát hàm số bậc ba về đạo hàm, đơn điệu, cực trị và tương giao y=m"),
     (33, "[2D14BN33] Tổng hợp: Khảo sát TXĐ, tiệm cận và tâm đối xứng của hàm phân thức y=(ax+b)/(cx+d)"),
+    (34, "[2D14BT34] Tổng hợp: Tiệm cận xiên, cực trị, khoảng cách hai cực trị và diện tích tam giác hàm y=(ax^2+bx+c)/(x-x0)"),
 ]
 
 dang_p3_b4_c1_ds12 = [
@@ -8704,6 +8710,7 @@ dang_p1_b2_c2_ds12 = [
     (19, "[2D22AN19] Phương sai-Độ lệch chuẩn: Tính độ lệch chuẩn khi biết phương sai của mẫu số liệu ghép nhóm"),
     (20, "[2D22AN20] Phương sai-Độ lệch chuẩn: Công thức tính phương sai"),
     (21, "[2D22AT21] Phương sai-Độ lệch chuẩn: Thống kê số giờ tự học mỗi tuần của học sinh"),
+    (22, "[2D22AN22] Phương sai-Độ lệch chuẩn: Tính phương sai thời gian tự đọc sách mỗi ngày của học sinh"),
 ]
 
 dang_p2_b2_c2_ds12 = [
@@ -8720,6 +8727,7 @@ dang_p2_b2_c2_ds12 = [
     (11, "[2D22BV11] Tổng hợp: Kiểm tra khối lượng các gói cà phê của một dây chuyền đóng gói"),
     (12, "[2D22BV12] Tổng hợp: So sánh phương sai của mẫu số liệu điện tiêu thụ tại khu dân cư"),
     (13, "[2D22BV13] Tổng hợp: So sánh điểm kiểm tra môn Toán của hai lớp 12A và 12B"),
+    (14, "[2D22BV14] Tổng hợp: Kiểm tra độ ổn định của hai dây chuyền đóng gói hoa hồi khô"),
 ]
 
 dang_p3_b2_c2_ds12 = [
@@ -9770,6 +9778,7 @@ dang_p3_b1_c1_hh12 = [
     (10, "[2H11CV10] Ứng dụng: Tính độ lớn lực tổng hợp của 3 lực tác dụng lên một vật"),
     (11, "[2H11CV11] Ứng dụng: Em bé và cầu trượt, tính công sinh bởi trọng lực"),
     (13, "[2H11CV13] Ứng dụng: Tỉnh tổng độ dài nhỏ nhất của 4 thanh kim loại"),
+    (14, "[2H11CT14] Kỹ năng: Tính độ dài đường chéo hình hộp chữ nhật nghiêng biết góc giữa cạnh bên và hai cạnh đáy"),
     
 ]
 
@@ -10042,6 +10051,7 @@ dang_p2_b3_c1_hh12 = [
     (80, "[2H13BT80] Tổng hợp: Cho ba điểm A, B, C, tìm vectơ AB, trọng tâm G, đỉnh hình bình hành và điểm M trên (Oxy) sao cho MA^2+MB^2 nhỏ nhất"),
     (81, "[2H13BV81] Ứng dụng: Giá đỡ ba chân đặt máy quay phim chịu trọng lực"),
     (82, "[2H13BN82] Tổng hợp: Cho tam giác ABC, xác định biểu diễn OA theo i, j, k, tọa độ AB, trung điểm I và tích vô hướng AB.AC"),
+    (83, "[2H13BV83] Tổng hợp: Cho A, B, C, tìm trung điểm, tam giác vuông cân, đỉnh hình vuông và thể tích khối chóp đều"),
 ]
 
 dang_p3_b3_c1_hh12 = [
@@ -10073,6 +10083,8 @@ dang_p3_b3_c1_hh12 = [
     (26, "[2H13CV26] Tâm tỉ cự: Tìm điểm M trong tam giác ABC thỏa mãn tỉ lệ diện tích các tam giác MAB, MBC, MCA"),
     (27, "[2H13CT27] Ứng dụng: Tính tốc độ của máy bay tiêm kích bay thẳng đều giữa hai điểm A và B"),
     (28, "[2H13CV28] Ứng dụng: Lực căng của ba sợi dây cáp treo chiếc đèn trang trí"),
+    (29, "[2H13CT29] Ứng dụng: Tính tổng chiều dài dây điện đi gấp khúc trong phòng học thông minh"),
+    (30, "[2H13CV30] Ứng dụng: Tính khoảng cách ngắn nhất giữa hai drone bay thẳng đều trong không gian Oxyz"),
 ]
 
 dang_p4_b3_c1_hh12 = [
