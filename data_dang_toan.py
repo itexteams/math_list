@@ -8224,6 +8224,7 @@ dang_p2_b2_c1_ds12 = [
     (42, "[2D12BV42] Hình học: Tính thể tích bể nước bê tông hình trụ"),         
     (47, "[2D12BV47] Chuyển động: Tính vận tốc, thời điểm dừng, gia tốc và vận tốc lớn nhất của vật chuyển động theo quy luật S(t)"),
     (48, "[2D12BV48] Hình học: Làm thùng tôn hình hộp chữ nhật không nắp có thể tích cho trước sao cho tốn ít vật liệu nhất"),
+    (49, "[2D12BN49] Tổng hợp: Khảo sát TXĐ, đạo hàm và GTLN-GTNN của hàm phân thức y=(ax+b)/(x+d) trên đoạn [m; n]"),
 ]
 
 dang_p3_b2_c1_ds12 = [
@@ -8310,6 +8311,8 @@ dang_p3_b2_c1_ds12 = [
     (81, "[2D12CV81] Khác: Độ dâng lớn nhất của mực nước"),
     (82, "[2D12CV82] Hình học: Tìm chiều rộng đáy bể hình hộp chữ nhật không nắp có diện tích bề mặt nhỏ nhất"),
     (83, "[2D12CV83] Chuyển động: Tìm tốc độ chạy nhỏ nhất của nhân viên gác đường tàu để kịp trao tín hiệu cho toa cuối"),
+    (84, "[2D12CT84] Kinh tế: Tìm số sản phẩm cần sản xuất để lợi nhuận thu được là lớn nhất"),
+    (85, "[2D12CV85] Hình học: Tìm tổng độ dài đường ống dẫn nước nhỏ nhất nối từ trạm C đến hai nhà máy A và B"),
 ]
 
 dang_p4_b2_c1_ds12 = [
@@ -8340,6 +8343,7 @@ dang_p4_b2_c1_ds12 = [
     (11, "[2D12DV11] Hình học: Cho tam giác đều, tìm độ dài cạnh khi diện tích hình chữ nhật lớn nhất"),
     (5, "[2D12DV05] Quần thể: Tìm thời gian nồng độ thuốc trong máu lớn nhất"),
     (14, "[2D12DV14] Khác: Tìm độ sâu của hồ tại điểm sâu nhất"),
+    (28, "[2D12DV28] Hình học: Tìm vị trí bến thuyền M trên bờ hồ hàm bậc ba cách đường thẳng Delta ngắn nhất"),
 ]
 
 dang_p1_b3_c1_ds12 = [
@@ -8603,6 +8607,7 @@ dang_p4_b4_c1_ds12 = [
     (6, "[2D14DV06] Khác: Tìm độ cao lớn nhất của chùm bóng bay"),
     (9, "[2D14DV09] Khác: Tính độ sâu của hồ"),
     (10, "[2D14DV10] Khác: Tìm độ cao lớn nhất mà tàu lượn siêu tốc đạt được"),  
+    (17, "[2D14DN17] Tổng hợp: Tìm tọa độ các điểm cực trị của đồ thị hàm số phân thức bậc hai trên bậc nhất"),
 ]
 
 dang_p1_b1_c2_ds12 = [
@@ -8634,6 +8639,7 @@ dang_p1_b1_c2_ds12 = [
     (26, "[2D21AN26] Khoảng biến thiên: Thời gian truy cập internet của học sinh lớp 12"),
     (27, "[2D21AN27] Khoảng tứ phân vị: Công thức tính khoảng tứ phân vị của mẫu số liệu ghép nhóm"),
     (28, "[2D21AN28] Khoảng biến thiên: Thống kê thời gian tự học trong ngày của học sinh"),
+    (29, "[2D21AN29] Khoảng biến thiên: Khảo sát thời gian tập thể dục trong ngày của học sinh khối 12"),
 ]
 
 dang_p2_b1_c2_ds12 = [
@@ -10035,6 +10041,7 @@ dang_p2_b3_c1_hh12 = [
     (79, "[2H13BV79] Tổng hợp: Cho ba điểm A, B, C. Tìm GTNN của MA^2+MB^2+MC^2"),
     (80, "[2H13BT80] Tổng hợp: Cho ba điểm A, B, C, tìm vectơ AB, trọng tâm G, đỉnh hình bình hành và điểm M trên (Oxy) sao cho MA^2+MB^2 nhỏ nhất"),
     (81, "[2H13BV81] Ứng dụng: Giá đỡ ba chân đặt máy quay phim chịu trọng lực"),
+    (82, "[2H13BN82] Tổng hợp: Cho tam giác ABC, xác định biểu diễn OA theo i, j, k, tọa độ AB, trung điểm I và tích vô hướng AB.AC"),
 ]
 
 dang_p3_b3_c1_hh12 = [
@@ -10065,6 +10072,7 @@ dang_p3_b3_c1_hh12 = [
     (25, "[2H13CT25] Ứng dụng: Tìm tọa độ vị trí của drone sau hai giai đoạn bay thẳng đều"),
     (26, "[2H13CV26] Tâm tỉ cự: Tìm điểm M trong tam giác ABC thỏa mãn tỉ lệ diện tích các tam giác MAB, MBC, MCA"),
     (27, "[2H13CT27] Ứng dụng: Tính tốc độ của máy bay tiêm kích bay thẳng đều giữa hai điểm A và B"),
+    (28, "[2H13CV28] Ứng dụng: Lực căng của ba sợi dây cáp treo chiếc đèn trang trí"),
 ]
 
 dang_p4_b3_c1_hh12 = [
@@ -10086,6 +10094,7 @@ dang_p4_b3_c1_hh12 = [
     (15, "[2H13DV15] Ứng dụng: Phạm vị rada theo dõi"),
     (17, "[2H13DV17] Ứng dụng: Tìm vị trí chim bói cá"),
     (18, "[2H13DV18] Ứng dụng: Tìm vị trí máy bay sau t phút"),
+    (19, "[2H13DN19] Tổng hợp: Chứng minh tam giác ABC vuông tại A, tìm đỉnh D của hình chữ nhật ABDC và tính diện tích"),
 ]
 
 dang_p1_b1_c2_hh12 = [
