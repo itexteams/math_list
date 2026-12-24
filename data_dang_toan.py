@@ -8112,6 +8112,7 @@ dang_p3_b1_c1_ds12 = [
     (38, "[2D11CV38] Khác: Lỗ thủng phun nước trên thân bồn chứa nước đạt độ xa cực đại"),             
     (42, "[2D11CN42] Cực trị: Tìm số điểm cực trị của hàm số y=f(x) khi biết đạo hàm dạng tích"),
     (44, "[2D11CN44] Cực trị: Tính hiệu giá trị cực đại và giá trị cực tiểu của hàm số bậc ba"),
+    (45, "[2D11CV45] Thực tế: Tìm chi phí vận hành thiết bị bay theo hàm bậc ba"),
 ]
 
 dang_p4_b1_c1_ds12 = [
@@ -8175,6 +8176,7 @@ dang_p1_b2_c1_ds12 = [
     (40, "[2D12AN40] Đồ thị: Tính M-m hoặc M+m của hàm số liên tục trên đoạn [a;b] khi biết đồ thị"),
     (41, "[2D12AN41] Đồ thị: Tìm GTLN, GTNN của hàm số liên tục trên đoạn [a;b] khi biết đồ thị (giá trị phân số)"),
     (42, "[2D12AN42] Đồ thị: Tìm giá trị lớn nhất của hàm số liên tục trên đoạn [a;b] khi biết đồ thị"),
+    (43, "[2D12AT43] BBT: Tìm GTLN, GTNN của hàm số trên đoạn [a;b] khi biết bảng xét dấu f'(x) và đẳng thức hàm số"),
 ]
 
 dang_p2_b2_c1_ds12 = [
@@ -8319,6 +8321,7 @@ dang_p3_b2_c1_ds12 = [
     (86, "[2D12CT86] Tổng hợp: Tìm giá trị biểu thức M+m của hàm số y=(ax^2+bx+c)/(x-x0) trên đoạn [L; R]"),
     (87, "[2D12CV87] Kinh tế: Tối ưu chi phí lắp đặt đường ống nước ngầm qua sông Kỳ Cùng và trên bờ"),
     (88, "[2D12CV88] Quần thể: Thời gian tối thiểu để uống liều thuốc thứ hai tránh ngộ độc"),
+    (89, "[2D12CV89] Hình học: Độ dài ngắn nhất của chiếc thang cứu hỏa bắc qua mái che tòa nhà"),
 ]
 
 dang_p4_b2_c1_ds12 = [
@@ -8572,6 +8575,8 @@ dang_p2_b4_c1_ds12 = [
     (33, "[2D14BN33] Tổng hợp: Khảo sát TXĐ, tiệm cận và tâm đối xứng của hàm phân thức y=(ax+b)/(cx+d)"),
     (34, "[2D14BT34] Tổng hợp: Tiệm cận xiên, cực trị, khoảng cách hai cực trị và diện tích tam giác hàm y=(ax^2+bx+c)/(x-x0)"),
     (35, "[2D14BN35] Tổng hợp: Đọc bảng biến thiên và xác định các hệ số hàm y=(ax^2+bx+c)/(x-x0)"),
+    (36, "[2D14BT36] Ứng dụng: Chi phí trung bình trên một sản phẩm dạng f(x) = ax + b + k/(x - x0)"),
+    (37, "[2D14BT37] Tổng hợp: Cho bảng biến thiên hàm bậc ba, xét đơn điệu, cực trị, min-max và đường thẳng qua hai cực trị"),
 ]
 
 dang_p3_b4_c1_ds12 = [
@@ -8713,6 +8718,7 @@ dang_p1_b2_c2_ds12 = [
     (20, "[2D22AN20] Phương sai-Độ lệch chuẩn: Công thức tính phương sai"),
     (21, "[2D22AT21] Phương sai-Độ lệch chuẩn: Thống kê số giờ tự học mỗi tuần của học sinh"),
     (22, "[2D22AN22] Phương sai-Độ lệch chuẩn: Tính phương sai thời gian tự đọc sách mỗi ngày của học sinh"),
+    (23, "[2D22AT23] Phương sai-Độ lệch chuẩn: Tính tổng tử và mẫu phân số tối giản của phương sai mẫu số liệu ghép nhóm"),
 ]
 
 dang_p2_b2_c2_ds12 = [
@@ -9784,7 +9790,7 @@ dang_p3_b1_c1_hh12 = [
     (14, "[2H11CT14] Kỹ năng: Tính độ dài đường chéo hình hộp chữ nhật nghiêng biết góc giữa cạnh bên và hai cạnh đáy"),
     (15, "[2H11CN15] Kỹ năng: Tìm hệ số tỉ lệ k giữa hai vectơ trong hình lăng trụ tam giác"),
     (16, "[2H11CN16] Kỹ năng: Tính tích vô hướng hai vectơ cạnh trong tứ diện đều ABCD"),
-    
+    (17, "[2H11CT17] Kỹ năng: Tính cosin góc giữa hai vectơ liên quan đến trung điểm cạnh trong tứ diện đều"),
 ]
 
 dang_p4_b1_c1_hh12 = [
@@ -9838,6 +9844,8 @@ dang_p1_b2_c1_hh12 = [
     (33, "[2H12AT33] Điểm: Cho hai điểm A, B, trung điểm M. Tìm tọa độ điểm B"), 
     (17, "[2H12AN17] Góc: Tìm góc giữa OA và mặt phẳng tọa độ"),            
     (34, "[2H12AN34] Điểm: Xác định tọa độ đỉnh của hình hộp chữ nhật OABC.O'A'B'C' gắn hệ trục Oxyz"),
+    (35, "[2H12AN35] Vectơ: Chọn biểu diễn đúng của vectơ a qua ba vectơ đơn vị i, j, k"),
+    (36, "[2H12AN36] Điểm: Tìm tọa độ vectơ OM' với M' là hình chiếu của M lên mặt phẳng tọa độ"),
 ]
 
 dang_p2_b2_c1_hh12 = [
@@ -9973,6 +9981,7 @@ dang_p1_b3_c1_hh12 = [
     (49, "[2H13AV49] Ứng dụng: Tính chu vi tam giác DBC với D tạo với tam giác ABC một hình bình hành"),
     (51, "[2H13AV48] Ứng dụng: Cho ba điểm A, B, C. Tính chu vi của tam giác"),
     (57, "[2H13AN57] Phép toán: Tìm tọa độ tổng, hiệu hai vectơ trong không gian Oxyz"),
+    (58, "[2H13AT58] Độ dài: Tìm tọa độ điểm M trên trục Oz cách đều hai điểm A và B"),
 ]
 
 dang_p2_b3_c1_hh12 = [
@@ -10060,6 +10069,8 @@ dang_p2_b3_c1_hh12 = [
     (82, "[2H13BN82] Tổng hợp: Cho tam giác ABC, xác định biểu diễn OA theo i, j, k, tọa độ AB, trung điểm I và tích vô hướng AB.AC"),
     (83, "[2H13BV83] Tổng hợp: Cho A, B, C, tìm trung điểm, tam giác vuông cân, đỉnh hình vuông và thể tích khối chóp đều"),
     (84, "[2H13BN84] Tổng hợp: Xác định đẳng thức vectơ, độ dài EB và góc giữa EA, EB trong hình hộp chữ nhật OABC.EFGH"),
+    (85, "[2H13BV85] Tổng hợp: Tính độ dài đoạn thẳng, góc AOC, tâm ngoại tiếp tam giác ABC và chia đoạn tỉ lệ diện tích"),
+    (86, "[2H13BT86] Tổng hợp: Tìm vectơ AB, hình chiếu lên trục, đỉnh hình bình hành và min tích vô hướng MA.MC"),
 ]
 
 dang_p3_b3_c1_hh12 = [
@@ -10094,6 +10105,9 @@ dang_p3_b3_c1_hh12 = [
     (29, "[2H13CT29] Ứng dụng: Tính tổng chiều dài dây điện đi gấp khúc trong phòng học thông minh"),
     (30, "[2H13CV30] Ứng dụng: Tính khoảng cách ngắn nhất giữa hai drone bay thẳng đều trong không gian Oxyz"),
     (31, "[2H13CN31] Vectơ: Tính độ dài vectơ u = AB +- AC trong không gian Oxyz"),
+    (32, "[2H13CV32] Tổng hợp: Gắn hệ trục Oxyz cho lăng trụ tam giác đều, tính T = sqrt(3)(a + b + c) của vectơ BC'"),
+    (33, "[2H13CN33] Vectơ: Tìm tham số để hai vectơ vuông góc trong không gian Oxyz"),
+    (34, "[2H13CV34] Ứng dụng: Tìm vị trí trên đoạn đường bay của máy bay gần radar nhất"),
 ]
 
 dang_p4_b3_c1_hh12 = [
