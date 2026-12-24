@@ -8318,6 +8318,7 @@ dang_p3_b2_c1_ds12 = [
     (85, "[2D12CV85] Hình học: Tìm tổng độ dài đường ống dẫn nước nhỏ nhất nối từ trạm C đến hai nhà máy A và B"),
     (86, "[2D12CT86] Tổng hợp: Tìm giá trị biểu thức M+m của hàm số y=(ax^2+bx+c)/(x-x0) trên đoạn [L; R]"),
     (87, "[2D12CV87] Kinh tế: Tối ưu chi phí lắp đặt đường ống nước ngầm qua sông Kỳ Cùng và trên bờ"),
+    (88, "[2D12CV88] Quần thể: Thời gian tối thiểu để uống liều thuốc thứ hai tránh ngộ độc"),
 ]
 
 dang_p4_b2_c1_ds12 = [
@@ -8570,6 +8571,7 @@ dang_p2_b4_c1_ds12 = [
     (32, "[2D14BT32] Tổng hợp: Khảo sát hàm số bậc ba về đạo hàm, đơn điệu, cực trị và tương giao y=m"),
     (33, "[2D14BN33] Tổng hợp: Khảo sát TXĐ, tiệm cận và tâm đối xứng của hàm phân thức y=(ax+b)/(cx+d)"),
     (34, "[2D14BT34] Tổng hợp: Tiệm cận xiên, cực trị, khoảng cách hai cực trị và diện tích tam giác hàm y=(ax^2+bx+c)/(x-x0)"),
+    (35, "[2D14BN35] Tổng hợp: Đọc bảng biến thiên và xác định các hệ số hàm y=(ax^2+bx+c)/(x-x0)"),
 ]
 
 dang_p3_b4_c1_ds12 = [
@@ -8767,6 +8769,7 @@ dang_p4_b2_c2_ds12 = [
     (8, "[2D22DV08] Độ lệch chuẩn: Tốc độ bóng của cú giao bóng bàn"),
     (9, "[2D22DV09] Độ lệch chuẩn: Thống kê lượng mưa"),
     (10, "[2D22DV10] Độ lệch chuẩn: Thống kê lượng điện tiêu thụ hàng tháng"),
+    (16, "[2D22DV16] Độ lệch chuẩn: Phương sai và độ lệch chuẩn quãng đường lái xe theo ngày"),
 ]
 
 dang_p1_b1_c3_ds12 = [
@@ -9779,6 +9782,8 @@ dang_p3_b1_c1_hh12 = [
     (11, "[2H11CV11] Ứng dụng: Em bé và cầu trượt, tính công sinh bởi trọng lực"),
     (13, "[2H11CV13] Ứng dụng: Tỉnh tổng độ dài nhỏ nhất của 4 thanh kim loại"),
     (14, "[2H11CT14] Kỹ năng: Tính độ dài đường chéo hình hộp chữ nhật nghiêng biết góc giữa cạnh bên và hai cạnh đáy"),
+    (15, "[2H11CN15] Kỹ năng: Tìm hệ số tỉ lệ k giữa hai vectơ trong hình lăng trụ tam giác"),
+    (16, "[2H11CN16] Kỹ năng: Tính tích vô hướng hai vectơ cạnh trong tứ diện đều ABCD"),
     
 ]
 
@@ -9906,6 +9911,8 @@ dang_p4_b2_c1_hh12 = [
     (6, "[2H12DV06] Ứng dụng: Xác định tọa độ chiếc xe kéo thông qua hệ thức lượng trong tam giác"),
     (7, "[2H12DV07] Ứng dụng: Xác định tọa độ khinh khí cầu có các hướng gắn với hệ trục Oxyz"),
     (8, "[2H12DV08] Ứng dụng: Xác định tọa độ máy bay khi biết tọa độ 2 thời điểm bay trước đó"),
+    (9, "[2H12DT09] Điểm: Tìm tọa độ điểm D để tứ giác ABCD là hình bình hành theo vectơ AB = vectơ DC"),
+    (10, "[2H12DV10] Ứng dụng: Tìm tọa độ điểm M trên tường nhà kho sao cho tổng độ dài dây điện MI+MK nhỏ nhất"),
 ]
 
 dang_p1_b3_c1_hh12 = [
@@ -10052,6 +10059,7 @@ dang_p2_b3_c1_hh12 = [
     (81, "[2H13BV81] Ứng dụng: Giá đỡ ba chân đặt máy quay phim chịu trọng lực"),
     (82, "[2H13BN82] Tổng hợp: Cho tam giác ABC, xác định biểu diễn OA theo i, j, k, tọa độ AB, trung điểm I và tích vô hướng AB.AC"),
     (83, "[2H13BV83] Tổng hợp: Cho A, B, C, tìm trung điểm, tam giác vuông cân, đỉnh hình vuông và thể tích khối chóp đều"),
+    (84, "[2H13BN84] Tổng hợp: Xác định đẳng thức vectơ, độ dài EB và góc giữa EA, EB trong hình hộp chữ nhật OABC.EFGH"),
 ]
 
 dang_p3_b3_c1_hh12 = [
@@ -10085,6 +10093,7 @@ dang_p3_b3_c1_hh12 = [
     (28, "[2H13CV28] Ứng dụng: Lực căng của ba sợi dây cáp treo chiếc đèn trang trí"),
     (29, "[2H13CT29] Ứng dụng: Tính tổng chiều dài dây điện đi gấp khúc trong phòng học thông minh"),
     (30, "[2H13CV30] Ứng dụng: Tính khoảng cách ngắn nhất giữa hai drone bay thẳng đều trong không gian Oxyz"),
+    (31, "[2H13CN31] Vectơ: Tính độ dài vectơ u = AB +- AC trong không gian Oxyz"),
 ]
 
 dang_p4_b3_c1_hh12 = [
