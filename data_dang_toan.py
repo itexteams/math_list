@@ -8322,6 +8322,7 @@ dang_p3_b2_c1_ds12 = [
     (87, "[2D12CV87] Kinh tế: Tối ưu chi phí lắp đặt đường ống nước ngầm qua sông Kỳ Cùng và trên bờ"),
     (88, "[2D12CV88] Quần thể: Thời gian tối thiểu để uống liều thuốc thứ hai tránh ngộ độc"),
     (89, "[2D12CV89] Hình học: Độ dài ngắn nhất của chiếc thang cứu hỏa bắc qua mái che tòa nhà"),
+    (90, "[2D12CT90] Kinh tế: Tìm giá bán mỗi kg sản phẩm sau giảm giá để lợi nhuận lớn nhất"),
 ]
 
 dang_p4_b2_c1_ds12 = [
@@ -8353,6 +8354,7 @@ dang_p4_b2_c1_ds12 = [
     (5, "[2D12DV05] Quần thể: Tìm thời gian nồng độ thuốc trong máu lớn nhất"),
     (14, "[2D12DV14] Khác: Tìm độ sâu của hồ tại điểm sâu nhất"),
     (28, "[2D12DV28] Hình học: Tìm vị trí bến thuyền M trên bờ hồ hàm bậc ba cách đường thẳng Delta ngắn nhất"),
+    (29, "[2D12DT29] Kinh tế: Tìm chi phí sản xuất bình quân nhỏ nhất cho một sản phẩm"),
 ]
 
 dang_p1_b3_c1_ds12 = [
@@ -8537,6 +8539,7 @@ dang_p1_b4_c1_ds12 = [
     (25, "[2D14AT25] Tương giao: Cho đồ thị hàm số y=f(x). Tìm số nghiệm của phương trình f(x)=a"),
     (26, "[2D14AT26] Tương giao: Cho bảng biến thiên của hàm số y=f(x). Tìm số nghiệm của phương trình f(x)=a"),
     (27, "[2D14AV27] Tương giao: Cho bảng biến thiên của hàm số y=f(x). Tìm số nghiệm của phương trình f(cosx)+a=0"),
+    (28, "[2D14AN28] Đồ thị: Xác định tiệm cận và giao điểm với các trục tọa độ của đồ thị hàm bậc nhất trên bậc nhất"),
 ]
 
 dang_p2_b4_c1_ds12 = [
@@ -8621,6 +8624,7 @@ dang_p4_b4_c1_ds12 = [
     (9, "[2D14DV09] Khác: Tính độ sâu của hồ"),
     (10, "[2D14DV10] Khác: Tìm độ cao lớn nhất mà tàu lượn siêu tốc đạt được"),  
     (17, "[2D14DN17] Tổng hợp: Tìm tọa độ các điểm cực trị của đồ thị hàm số phân thức bậc hai trên bậc nhất"),
+    (18, "[2D14DN18] Cực trị: Tìm điểm cực đại và điểm cực tiểu của đồ thị hàm số bậc ba"),
 ]
 
 dang_p1_b1_c2_ds12 = [
@@ -8653,6 +8657,7 @@ dang_p1_b1_c2_ds12 = [
     (27, "[2D21AN27] Khoảng tứ phân vị: Công thức tính khoảng tứ phân vị của mẫu số liệu ghép nhóm"),
     (28, "[2D21AN28] Khoảng biến thiên: Thống kê thời gian tự học trong ngày của học sinh"),
     (29, "[2D21AN29] Khoảng biến thiên: Khảo sát thời gian tập thể dục trong ngày của học sinh khối 12"),
+    (30, "[2D21AN30] Khoảng biến thiên: Tìm khoảng biến thiên của bảng số liệu có nhóm tần số bằng 0"),
 ]
 
 dang_p2_b1_c2_ds12 = [
@@ -8677,6 +8682,7 @@ dang_p3_b1_c2_ds12 = [
     (6, "[2D21CV06] Khoảng tứ phân vị: Điểm toán của một nhóm thí sinh"),
     (7, "[2D21CV07] Khoảng tứ phân vị: Thời gian giải Rubik"),
     (8, "[2D21CT08] Khoảng tứ phân vị: Thống kê thời gian di chuyển từ nhà đến trường của học sinh"),
+    (9, "[2D21CT09] Khoảng tứ phân vị: Khảo sát điểm đánh giá bộ phim của khán giả"),
 ]
 
 dang_p4_b1_c2_ds12 = [
@@ -8719,6 +8725,7 @@ dang_p1_b2_c2_ds12 = [
     (21, "[2D22AT21] Phương sai-Độ lệch chuẩn: Thống kê số giờ tự học mỗi tuần của học sinh"),
     (22, "[2D22AN22] Phương sai-Độ lệch chuẩn: Tính phương sai thời gian tự đọc sách mỗi ngày của học sinh"),
     (23, "[2D22AT23] Phương sai-Độ lệch chuẩn: Tính tổng tử và mẫu phân số tối giản của phương sai mẫu số liệu ghép nhóm"),
+    (24, "[2D22AT24] Phương sai-Độ lệch chuẩn: Tính độ lệch chuẩn bảng điểm kiểm tra ghép nhóm"),
 ]
 
 dang_p2_b2_c2_ds12 = [
@@ -9724,6 +9731,7 @@ dang_p1_b1_c1_hh12 = [
     (39, "[2H11AN39] Cơ bản: Cho hình chóp S.ABCD. Tìm vectơ ngược hướng với vec(AB)"),
     (40, "[2H11AN40] Cơ bản: Cho lăng trụ ABC.A'B'C'. Tính tổng hai vectơ"),
     (42, "[2H11AN42] Cơ bản: Cho hình hộp ABCD.A'B'C'D', tìm mệnh đề vectơ sai"),
+    (43, "[2H11AN43] Đẳng thức vectơ: Tính tổng vectơ từ đỉnh hình chóp tam giác đến trọng tâm đáy"),
 ]
 
 dang_p2_b1_c1_hh12 = [
@@ -9791,6 +9799,7 @@ dang_p3_b1_c1_hh12 = [
     (15, "[2H11CN15] Kỹ năng: Tìm hệ số tỉ lệ k giữa hai vectơ trong hình lăng trụ tam giác"),
     (16, "[2H11CN16] Kỹ năng: Tính tích vô hướng hai vectơ cạnh trong tứ diện đều ABCD"),
     (17, "[2H11CT17] Kỹ năng: Tính cosin góc giữa hai vectơ liên quan đến trung điểm cạnh trong tứ diện đều"),
+    (18, "[2H11CT18] Kỹ năng: Tính tích vô hướng hai vectơ trong hình chóp có đáy là hình chữ nhật và cạnh bên vuông góc đáy"),
 ]
 
 dang_p4_b1_c1_hh12 = [
@@ -10071,6 +10080,7 @@ dang_p2_b3_c1_hh12 = [
     (84, "[2H13BN84] Tổng hợp: Xác định đẳng thức vectơ, độ dài EB và góc giữa EA, EB trong hình hộp chữ nhật OABC.EFGH"),
     (85, "[2H13BV85] Tổng hợp: Tính độ dài đoạn thẳng, góc AOC, tâm ngoại tiếp tam giác ABC và chia đoạn tỉ lệ diện tích"),
     (86, "[2H13BT86] Tổng hợp: Tìm vectơ AB, hình chiếu lên trục, đỉnh hình bình hành và min tích vô hướng MA.MC"),
+    (87, "[2H13BN87] Tổng hợp: Xác định tọa độ đỉnh, tích vô hướng và góc giữa hai vectơ trong hình hộp chữ nhật OABC.O'A'B'C'"),
 ]
 
 dang_p3_b3_c1_hh12 = [
@@ -10130,6 +10140,7 @@ dang_p4_b3_c1_hh12 = [
     (17, "[2H13DV17] Ứng dụng: Tìm vị trí chim bói cá"),
     (18, "[2H13DV18] Ứng dụng: Tìm vị trí máy bay sau t phút"),
     (19, "[2H13DN19] Tổng hợp: Chứng minh tam giác ABC vuông tại A, tìm đỉnh D của hình chữ nhật ABDC và tính diện tích"),
+    (20, "[2H13DT20] Tổng hợp: Tính số đo góc BAC và diện tích tam giác ABC trong không gian Oxyz"),
 ]
 
 dang_p1_b1_c2_hh12 = [
