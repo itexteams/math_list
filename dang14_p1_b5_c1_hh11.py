@@ -162,7 +162,7 @@ def bt_dang14_p1_b5_c1_hh11(self):
         das3 = random.choice(s)
 
         # Câu hỏi
-        noidungcauhoi = ('''Hình bình hành $%s$ qua một phép chiếu song song có hình chiếu là tứ giác $%s$. Tứ giác $%s$ nhất thiết là'''
+        noidungcauhoi = ('Hình bình hành $%s$ qua một phép chiếu song song có hình chiếu là tứ giác $%s$. Tứ giác $%s$ nhất thiết là \n'
                          % (tg, hch, hch))
 
         # Các phương án
@@ -181,14 +181,14 @@ def bt_dang14_p1_b5_c1_hh11(self):
                    % (tg, canh1, canh2, canh3, canh4, hcanh1, hcanh2, hcanh3, hcanh4, hch))
 
     # Xuất câu trắc nghiệm
-    content = ('\\begin{minipage}{\\textwidth} \n' +
-               '\\begin{ex}\n' +
-               str(noidungcauhoi) + '\n\\choice \n' +
-               '{' + str(list_1[0]) + '}\n' +
-               '{' + str(list_1[1]) + '}\n' +
-               '{' + str(list_1[2]) + '}\n' +
-               '{' + str(list_1[3]) + '}\n' +
-               '\\loigiai{' + str(loigiai) + '}\n' +
-               '\\end{ex}\n \\end{minipage} \n\n')
+    content = ('\\begin{minipage}{\\textwidth} \n'
+        '\\begin{ex}\n'+ str(noidungcauhoi)+
+        '\\choice \n'
+        '{'+str(list_1[1])+'}\n'
+        '{'+str(list_1[2])+'}\n'
+        '{'+str(list_1[3])+'}\n'
+        '{'+str(list_1[0])+'}\n'
+        '\\loigiai{'+str(loigiai)+'}\n'
+        '\\end{ex}\n \\end{minipage} \n\n').replace('\\frac', '\\dfrac')
     return content
 

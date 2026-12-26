@@ -163,7 +163,7 @@ def bt_dang18_p1_b5_c1_hh11(self):
         das3 = random.choice(s)
 
         # Nội dung câu hỏi
-        noidungcauhoi = ('''Trong mặt phẳng $(%s)$ có đường tròn tâm $%s$ với hai đường kính $%s$ và $%s$ vuông góc nhau. Qua một phép chiếu song song lên mặt phẳng $(%s)$, các điểm $%s,%s,%s,%s,%s$ lần lượt có hình chiếu là $%s,%s,%s,%s,%s$. Khẳng định nào sau đây là \\textbf{Sai}?'''
+        noidungcauhoi = ('Trong mặt phẳng $(%s)$ có đường tròn tâm $%s$ với hai đường kính $%s$ và $%s$ vuông góc nhau. Qua một phép chiếu song song lên mặt phẳng $(%s)$, các điểm $%s,%s,%s,%s,%s$ lần lượt có hình chiếu là $%s,%s,%s,%s,%s$. Khẳng định nào sau đây là \\textbf{Sai}? \n'
                          % (mp1, tam, dk1, dk2, mp2, pA, pB, pC, pD, tam, hpA, hpB, hpC, hpD, hpO))
 
         # Các phương án
@@ -187,14 +187,14 @@ def bt_dang18_p1_b5_c1_hh11(self):
                       hpA, hpB, hpC, hpD))
 
     # Xuất câu trắc nghiệm
-    content = ('\\begin{minipage}{\\textwidth} \n' +
-               '\\begin{ex}\n' +
-               str(noidungcauhoi) + '\n\\choice \n' +
-               '{' + str(list_1[0]) + '}\n' +
-               '{' + str(list_1[1]) + '}\n' +
-               '{' + str(list_1[2]) + '}\n' +
-               '{' + str(list_1[3]) + '}\n' +
-               '\\loigiai{' + str(loigiai) + '}\n' +
-               '\\end{ex}\n \\end{minipage} \n\n')
+    content = ('\\begin{minipage}{\\textwidth} \n'
+        '\\begin{ex}\n'+ str(noidungcauhoi)+
+        '\\choice \n'
+        '{'+str(list_1[1])+'}\n'
+        '{'+str(list_1[2])+'}\n'
+        '{'+str(list_1[3])+'}\n'
+        '{'+str(list_1[0])+'}\n'
+        '\\loigiai{'+str(loigiai)+'}\n'
+        '\\end{ex}\n \\end{minipage} \n\n').replace('\\frac', '\\dfrac')
     return content
 

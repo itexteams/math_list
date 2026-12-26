@@ -178,7 +178,7 @@ def bt_dang19_p1_b5_c1_hh11(self):
     \\draw (S) -- (C);
     \\fill (A) circle (1.5pt); \\fill (B) circle (1.5pt); \\fill (C) circle (1.5pt); \\fill (S) circle (1.5pt);
     \\end{tikzpicture}'''
-        noidungcauhoi = "Trong không gian, hình nào không phải là hình biểu diễn của hình chóp tam giác?"
+        noidungcauhoi = "Trong không gian, hình nào không phải là hình biểu diễn của hình chóp tam giác? \n"
         da_d = '\\True ' + hinh_B
         da_s1 = hinh_A
         da_s2 = hinh_C
@@ -187,12 +187,12 @@ def bt_dang19_p1_b5_c1_hh11(self):
         random.shuffle(list_1)
         loigiai = "Hình B sai vì là hình vẽ tứ giác có 2 đường chéo cắt nhau, nên không là hình biểu diễn của hình chóp tam giác gồm 4 cạnh có điểm chung tại đỉnh."
     content = ('\\begin{minipage}{\\textwidth} \n'
-        '\\begin{ex}\n'+ str(noidungcauhoi)+ '\n'
+        '\\begin{ex}\n'+ str(noidungcauhoi)+
         '\\choice \n'
         '{'+str(list_1[1])+'}\n'
         '{'+str(list_1[2])+'}\n'
         '{'+str(list_1[3])+'}\n'
         '{'+str(list_1[0])+'}\n'
         '\\loigiai{'+str(loigiai)+'}\n'
-        '\\end{ex}\n \\end{minipage} \n\n')
+        '\\end{ex}\n \\end{minipage} \n\n').replace('\\frac', '\\dfrac')
     return content

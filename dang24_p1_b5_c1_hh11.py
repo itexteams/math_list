@@ -129,124 +129,86 @@ from mpl_toolkits.mplot3d import Axes3D  # Cần cho 3D
 
 
 def bt_dang24_p1_b5_c1_hh11(self):
-    # Khai báo biến
-    noidungcauhoi = ('''Cho hình hộp chữ nhật $ABCD.A'B'C'D'$.''')
-    nb_da_1_d = '\\True $ADC\'B\'$ là hình bình hành'
-    nb_da_1_s = '$ADC\'B\'$ không là hình bình hành'
-    list_nb_da_1=[nb_da_1_d,nb_da_1_s]
-    nb_da_1=random.choice(list_nb_da_1)
-    list_nb_1 = [nb_da_1]
-    loigiai_nb_1 = ('''\\begin{center}
-    \\begin{tikzpicture}[line join=round, line cap=round,>=stealth,font=\\footnotesize,scale=1]
-    \\coordinate (A) at (0.5,0);
-    \\coordinate (D) at (3.5,0);
-    \\coordinate (B) at (1.5,1.5);
-    \\coordinate (C) at (4.5,1.5);
-    \\coordinate (A') at (0.5,3);
-    \\coordinate (D') at (3.5,3);
-    \\coordinate (B') at (1.5,4.5);
-    \\coordinate (C') at (4.5,4.5);
-    \\coordinate (I) at ($(B')+(B')-(A')$);
-    \\fill[yellow!30] (D) -- (B) -- (I) -- (C') -- cycle;
-    \\draw[line width=1pt] (A) -- (D) -- (C) -- (C') -- (D') -- (A') -- cycle;
-    \\draw[line width=1pt] (D) -- (D') (C') -- (B') -- (A') (D) -- (C');
-    \\draw[line width=1pt] (I) -- (C') (I) -- (B') (D') -- (B');
-    \\draw[line width=1pt,dashed] (A) -- (B) -- (C) (B) -- (B') (D) -- (B') (C') -- (B) (D) -- (B) -- (I);
-    \\fill (A) circle (1.5pt) node[below left] {$A$};
-    \\fill (B) circle (1.5pt) node[below left] {$B$};
-    \\fill (C) circle (1.5pt) node[right] {$C$};
-    \\fill (D) circle (1.5pt) node[below right] {$D$};
-    \\fill (A') circle (1.5pt) node[left] {$A'$};
-    \\fill (B') circle (1.5pt) node[above left] {$B'$};
-    \\fill (C') circle (1.5pt) node[right] {$C'$};
-    \\fill (D') circle (1.5pt) node[right] {$D'$};
-    \\fill (I) circle (1.5pt) node[above] {$I$};
-    \\end{tikzpicture}
-    \\end{center}
-     Vì $\\begin{cases} AD \\parallel B'C' (\\parallel A'D') \\\\ AD = B'C' (= A'D') \\end{cases} \\Rightarrow ADC'B'$ là hình bình hành.''')
-    list_nb_2 = [loigiai_nb_1]
-    combined_nb = list(zip(list_nb_1, list_nb_2))
-    random.shuffle(combined_nb)
-    shuffled_answers_nb, shuffled_solutions_nb = zip(*combined_nb)
-    th_da_1_d = '\\True Hình chiếu song song của $A$ lên mặt phẳng $(BCC\'B\')$ qua phép chiếu song song theo phương của đường thẳng $C\'D$ là $B\'$'
-    th_da_1_s = 'Hình chiếu song song của $A$ lên mặt phẳng $(BCC\'B\')$ qua phép chiếu song song theo phương của đường thẳng $C\'D$ là $C\'$'
-    list_th_da_1=[th_da_1_d,th_da_1_s]
-    th_da_1=random.choice(list_th_da_1)
-    list_th_1 = [th_da_1]
-    loigiai_th_1 = ('''Vì $ADC\'B\'$ là hình bình hành nên $AB\' \\parallel C\'D$.
-    Do đó điểm $B\'$ là hình chiếu song song của $A$ lên mặt phẳng $(BCC\'B\')$ qua phép chiếu song song theo đường thẳng $C\'D$.''')
-    list_th_2 = [loigiai_th_1]
-    combined_th = list(zip(list_th_1, list_th_2))
-    random.shuffle(combined_th)
-    shuffled_answers_th, shuffled_solutions_th = zip(*combined_th)
-    vd_da_1_d = '\\True Hình chiếu song song của $\\Delta AB\'D\'$ trên mặt phẳng $(BCC\'B\')$ qua phép chiếu song song theo phương của đường thẳng $C\'D\'$ là $\\Delta BB\'C\'$'
-    vd_da_1_s = 'Hình chiếu song song của $\\Delta AB\'D\'$ trên mặt phẳng $(BCC\'B\')$ qua phép chiếu song song theo phương của đường thẳng $C\'D\'$ là $\\Delta BCC\'$'
-    list_vd_da_1=[vd_da_1_d,vd_da_1_s]
-    vd_da_1=random.choice(list_vd_da_1)
-    list_vd_1 = [vd_da_1]
-    loigiai_vd_1 = ('''Ta có $B\' \\in (BCC\'B\')$ và $AB \\parallel C\'D\'$ nên qua phép chiếu song song theo phương $C\'D\'$ lên mặt phẳng $(BCC\'B\')$ biến $\\Delta AB\'D\'$ thành $\\Delta BB\'C\'$.''')
-    list_vd_2 = [loigiai_vd_1]
-    combined_vd = list(zip(list_vd_1, list_vd_2))
-    random.shuffle(combined_vd)
-    shuffled_answers_vd, shuffled_solutions_vd = zip(*combined_vd)
-    vdc_da_1_s = 'Hình chiếu của hình hộp $ABCD.A\'B\'C\'D\'$ lên mặt phẳng $(BC\'D)$ theo phương $AB$ là một hình tam giác'
-    vdc_da_1_d = '\\True Hình chiếu của hình hộp $ABCD.A\'B\'C\'D\'$ lên mặt phẳng $(BC\'D)$ theo phương $AB$ là một hình bình hành'
-    list_vdc_da_1=[vdc_da_1_d,vdc_da_1_s]
-    vdc_da_1=random.choice(list_vdc_da_1)
-    list_vdc_1 = [vdc_da_1]
-    loigiai_vdc_1 = ('''Gọi $I$ là điểm đối xứng của $A\'$ qua $B\'$.
-    Khi đó, ta chứng minh được $C\'I \\parallel D\'B\' \\parallel DB, C\'I = DB$.
-    Nên $(DC\'B)$ mở rộng thành $(DBIC\')$ và $DBIC\'$ là hình bình hành.
-    Xét phép chiếu song song theo phương $AB$ lên $(BC\'D)$ ta có:
-    Hình chiếu của $D, B, C\'$ là chính nó;
-    Hình chiếu của $A$ là $B$; Hình chiếu của $A\', B\'$ là $I$;
-    Hình chiếu của $D\'$ là $C\'$, hình chiếu của $C$ là $D$.
-    Do đó, hình chiếu của hình hộp $ABCD.A\'B\'C\'D\'$ lên $(BC\'D)$ theo phương $AB$ là hình bình hành $DBIC\'$.''')
-    list_vdc_2 = [loigiai_vdc_1]
-    combined_vdc = list(zip(list_vdc_1, list_vdc_2))
-    random.shuffle(combined_vdc)
-    shuffled_answers_vdc, shuffled_solutions_vdc = zip(*combined_vdc)
-    def count_true_answers(answers):
-        return sum('\\True' in ans for ans in answers)
-    while True:
-        nb_da_1 = random.choice(list_nb_da_1)
-        th_da_1 = random.choice(list_th_da_1)
-        vd_da_1 = random.choice(list_vd_da_1)
-        vdc_da_1 = random.choice(list_vdc_da_1)
-        answers = [nb_da_1, th_da_1, vd_da_1, vdc_da_1]
-        true_count = count_true_answers(answers)
-        if 1 <= true_count <= 3:
-            break
-    list_nb_1 = [nb_da_1]
-    list_th_1 = [th_da_1]
-    list_vd_1 = [vd_da_1]
-    list_vdc_1 = [vdc_da_1]
-    combined_nb = list(zip(list_nb_1, list_nb_2))
-    combined_th = list(zip(list_th_1, list_th_2))
-    combined_vd = list(zip(list_vd_1, list_vd_2))
-    combined_vdc = list(zip(list_vdc_1, list_vdc_2))
-    random.shuffle(combined_nb)
-    random.shuffle(combined_th)
-    random.shuffle(combined_vd)
-    random.shuffle(combined_vdc)
-    shuffled_answers_nb, shuffled_solutions_nb = zip(*combined_nb)
-    shuffled_answers_th, shuffled_solutions_th = zip(*combined_th)
-    shuffled_answers_vd, shuffled_solutions_vd = zip(*combined_vd)
-    shuffled_answers_vdc, shuffled_solutions_vdc = zip(*combined_vdc)
+    # Danh sách các bộ phương án sai
+    s = [
+        'một hình tam giác',
+        'một hình chữ nhật',
+        'một hình ngũ giác',
+        'một hình lục giác'
+    ]
+    das1, das2, das3 = random.sample(s, 3)
+
+    # Đáp án đúng
+    da = 'một hình bình hành'
+
+    # Nội dung câu hỏi
+    noidungcauhoi = (
+        'Cho hình hộp chữ nhật $ABCD.A\'B\'C\'D\'$. '
+        'Hình chiếu song song của hình hộp $ABCD.A\'B\'C\'D\'$ lên mặt phẳng $(BC\'D)$ theo phương $AB$ là \n'
+    )
+
+    # Các đáp án
+    da_d = '\\True ' + str(da)
+    da_s1 = str(das1)
+    da_s2 = str(das2)
+    da_s3 = str(das3)
+
+    # Đưa các đáp án vào 1 danh sách và xáo trộn ngẫu nhiên
+    list_1 = [da_d, da_s1, da_s2, da_s3]
+    random.shuffle(list_1)
+
+    # Hình vẽ minh họa TikZ chuẩn hóa
+    hinh_ve = (
+        '\\begin{center}\n'
+        '\\begin{tikzpicture}[line join=round, line cap=round, >=stealth, font=\\footnotesize, scale=1]\n'
+        '\\coordinate (A) at (0.5,0);\n'
+        '\\coordinate (D) at (3.5,0);\n'
+        '\\coordinate (B) at (1.5,1.5);\n'
+        '\\coordinate (C) at (4.5,1.5);\n'
+        '\\coordinate (A\') at (0.5,3);\n'
+        '\\coordinate (D\') at (3.5,3);\n'
+        '\\coordinate (B\') at (1.5,4.5);\n'
+        '\\coordinate (C\') at (4.5,4.5);\n'
+        '\\coordinate (I) at (2.5,6);\n'
+        '\\draw[line width=1pt] (A) -- (D) -- (C) -- (C\') -- (D\') -- (A\') -- cycle;\n'
+        '\\draw[line width=1pt] (D) -- (D\') (C\') -- (B\') -- (A\') (D) -- (C\');\n'
+        '\\draw[line width=1pt] (I) -- (C\') (I) -- (B\') (D\') -- (B\');\n'
+        '\\draw[line width=1pt, dashed] (A) -- (B) -- (C) (B) -- (B\') (D) -- (B\') (C\') -- (B) (D) -- (B) -- (I);\n'
+        '\\fill (A) circle (1pt) node[below left] {$A$};\n'
+        '\\fill (B) circle (1pt) node[below left] {$B$};\n'
+        '\\fill (C) circle (1pt) node[right] {$C$};\n'
+        '\\fill (D) circle (1pt) node[below right] {$D$};\n'
+        '\\fill (A\') circle (1pt) node[left] {$A\'$};\n'
+        '\\fill (B\') circle (1pt) node[above left] {$B\'$};\n'
+        '\\fill (C\') circle (1pt) node[right] {$C\'$};\n'
+        '\\fill (D\') circle (1pt) node[right] {$D\'$};\n'
+        '\\fill (I) circle (1pt) node[above] {$I$};\n'
+        '\\end{tikzpicture}\n'
+        '\\end{center}'
+    )
+
+    # Nội dung lời giải
+    loigiai = (
+        'Gọi $I$ là điểm đối xứng của $A\'$ qua $B\'$.\\\\ \n'
+        'Khi đó $C\'I // D\'B\' // DB$ và $C\'I = DB$, suy ra $DBIC\'$ là hình bình hành và mặt phẳng $(BC\'D)$ mở rộng thành $(DBIC\')$.\\\\ \n'
+        'Xét phép chiếu song song theo phương $AB$ lên mặt phẳng $(BC\'D)$, ta có:\\\\ \n'
+        '+ Hình chiếu của $D, B, C\'$ lần lượt là chính nó;\\\\ \n'
+        '+ Hình chiếu của $A$ là $B$, hình chiếu của $C$ là $D$;\\\\ \n'
+        '+ Hình chiếu của $A\', B\'$ là $I$, hình chiếu của $D\'$ là $C\'$.\\\\ \n'
+        'Mặt khác, $\\overrightarrow{DB} \\cdot \\overrightarrow{DC\'} = AB^2 > 0$ nên $DBIC\'$ không phải là hình chữ nhật.\\\\ \n'
+        'Vậy hình chiếu của hình hộp $ABCD.A\'B\'C\'D\'$ lên mặt phẳng $(BC\'D)$ theo phương $AB$ là hình bình hành $DBIC\'$.\n'
+        '%s'
+        % hinh_ve
+    )
+
+    # Xuất câu trắc nghiệm chuẩn cấu trúc dang1_p1_b1_c1_ds12.py
     content = ('\\begin{minipage}{\\textwidth} \n'
-        '\\begin{ex}\n'+
-    str(noidungcauhoi)+ 
-        '\n\\choiceTFn \n'
-       '{'+str(shuffled_answers_nb[0])+'}\n'
-       '{'+str(shuffled_answers_th[0])+'}\n'
-       '{'+str(shuffled_answers_vd[0])+'}\n'
-       '{'+str(shuffled_answers_vdc[0])+'}\n'
-        '\\loigiai{ \n'
-        '\\begin{enumEX}[a)]{1} \n'
-        '\\item '+str(shuffled_solutions_nb[0])+'\n'
-        '\\item '+str(shuffled_solutions_th[0])+'\n'
-        '\\item '+str(shuffled_solutions_vd[0])+'\n'
-        '\\item '+str(shuffled_solutions_vdc[0])+'\n'
-        '\\end{enumEX}} \n'
-        '\\end{ex}\n \\end{minipage} \n\n')
+        '\\begin{ex}\n'+ str(noidungcauhoi)+
+        '\\choice \n'
+        '{'+str(list_1[1])+'}\n'
+        '{'+str(list_1[2])+'}\n'
+        '{'+str(list_1[3])+'}\n'
+        '{'+str(list_1[0])+'}\n'
+        '\\loigiai{'+str(loigiai)+'}\n'
+        '\\end{ex}\n \\end{minipage} \n\n').replace('\\frac', '\\dfrac')
     return content

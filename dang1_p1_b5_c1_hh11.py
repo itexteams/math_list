@@ -148,7 +148,7 @@ def bt_dang1_p1_b5_c1_hh11(self):
                 s.remove(das2)
                 das3 = random.choice(s)
                 # Câu hỏi
-                noidungcauhoi = ('Nếu đường thẳng $a$ cắt mặt phẳng chiếu $(P)$ tại điểm $A$ thì hình chiếu của $a$ sẽ là'
+                noidungcauhoi = ('Nếu đường thẳng $a$ cắt mặt phẳng chiếu $(P)$ tại điểm $A$ thì hình chiếu của $a$ sẽ là \n'
                                 )
                 # Các đáp án
                 da_d = ('\\True ' +str(da))
@@ -167,7 +167,7 @@ def bt_dang1_p1_b5_c1_hh11(self):
                 du = ['Một đường thẳng luôn cắt hình chiếu của nó',
                     ]
                 da= random.choice(du)
-                s = ['Một tam giác bất kỳ đề có thể xem là hình biểu diễn của một tam giác cân',
+                s = ['Một tam giác bất kỳ đều có thể xem là hình biểu diễn của một tam giác cân',
                     'Một đường thẳng có thể song song với hình chiếu của nó',
                     'Hình chiếu song song của hai đường thẳng chéo nhau có thể song song với nhau',
                     ]
@@ -178,7 +178,7 @@ def bt_dang1_p1_b5_c1_hh11(self):
                 s.remove(das2)
                 das3 = random.choice(s)
                 # Câu hỏi
-                noidungcauhoi = ('Trong các mện đề sau mệnh đề nào \\textbf{sai}?'
+                noidungcauhoi = ('Trong các mệnh đề sau mệnh đề nào \\textbf{sai}? \n'
                                 )
                 # Các đáp án
                 da_d = ('\\True ' +str(da))
@@ -207,7 +207,7 @@ def bt_dang1_p1_b5_c1_hh11(self):
                 s.remove(das2)
                 das3 = random.choice(s)
                 # Câu hỏi
-                noidungcauhoi = ('Hình chiếu của hình vuông không thể là hình nào trong các hình sau?'
+                noidungcauhoi = ('Hình chiếu của hình vuông không thể là hình nào trong các hình sau? \n'
                                 )
                 # Các đáp án
                 da_d = ('\\True ' +str(da))
@@ -236,7 +236,7 @@ def bt_dang1_p1_b5_c1_hh11(self):
                 s.remove(das2)
                 das3 = random.choice(s)
                 # Câu hỏi
-                noidungcauhoi = ('Qua phép chiếu song song biến ba đường thẳng song song thành'
+                noidungcauhoi = ('Qua phép chiếu song song biến ba đường thẳng song song thành \n'
                                 )
                 # Các đáp án
                 da_d = ('\\True ' +str(da))
@@ -265,7 +265,7 @@ def bt_dang1_p1_b5_c1_hh11(self):
                 s.remove(das2)
                 das3 = random.choice(s)
                 # Câu hỏi
-                noidungcauhoi = ('Trong các mệnh đề sau mệnh đề nào \\textbf{sai}?'
+                noidungcauhoi = ('Trong các mệnh đề sau mệnh đề nào \\textbf{sai}? \n'
                                 )
                 # Các đáp án
                 da_d = ('\\True ' +str(da))
@@ -294,7 +294,7 @@ def bt_dang1_p1_b5_c1_hh11(self):
                 s.remove(das2)
                 das3 = random.choice(s)
                 # Câu hỏi
-                noidungcauhoi = ('Khẳng định nào sau đây đúng?'
+                noidungcauhoi = ('Khẳng định nào sau đây đúng? \n'
                                 )
                 # Các đáp án
                 da_d = ('\\True ' +str(da))
@@ -312,7 +312,7 @@ def bt_dang1_p1_b5_c1_hh11(self):
                 du = ['Phép chiếu song song biến hai đường thẳng song song thành hai đường thẳng song song',
                     ]
                 da= random.choice(du)
-                s = ['Phép chiếu song song biến đường thẳng thành đường thẳng, biến tia thành tia, biến đoạn thẳng thảnh đoạn thẳng',
+                s = ['Phép chiếu song song biến đường thẳng thành đường thẳng, biến tia thành tia, biến đoạn thẳng thành đoạn thẳng',
                     'Phép chiếu song song biến ba điểm thẳng hàng thành ba điểm thẳng hàng và không thay đổi thứ tự của ba điểm đó',
                     'Phép chiếu song song không làm thay đổi tỉ số độ dài của hai đoạn thẳng nằm trên hai đường thẳng song song hoặc cùng nằm trên một đường thẳng',
                     ]
@@ -323,7 +323,7 @@ def bt_dang1_p1_b5_c1_hh11(self):
                 s.remove(das2)
                 das3 = random.choice(s)
                 # Câu hỏi
-                noidungcauhoi = ('Trong các mệnh đề sau mệnh đề nào \\textbf{sai}?'
+                noidungcauhoi = ('Trong các mệnh đề sau mệnh đề nào \\textbf{sai}? \n'
                                 )
                 # Các đáp án
                 da_d = ('\\True ' +str(da))
@@ -353,7 +353,7 @@ def bt_dang1_p1_b5_c1_hh11(self):
                 s.remove(das2)
                 das3 = random.choice(s)
                 # Câu hỏi
-                noidungcauhoi = ('Qua phép chiếu song song, tính chất nào không được bảo toàn?'
+                noidungcauhoi = ('Qua phép chiếu song song, tính chất nào không được bảo toàn? \n'
                                 )
                 # Các đáp án
                 da_d = ('\\True ' +str(da))

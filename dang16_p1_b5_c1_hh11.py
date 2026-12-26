@@ -161,7 +161,7 @@ def bt_dang16_p1_b5_c1_hh11(self):
         das3 = random.choice(s)
 
         # Nội dung câu hỏi
-        noidungcauhoi = ('''Hình chiếu song song của một %s, dùng làm hình biểu diễn của %s trong không gian, có thể là'''
+        noidungcauhoi = ('Hình chiếu song song của một %s, dùng làm hình biểu diễn của %s trong không gian, có thể là \n'
                          % (ten_hinh, ten_hinh))
 
         # Các phương án
@@ -180,14 +180,14 @@ def bt_dang16_p1_b5_c1_hh11(self):
                    % (ten_hinh, da_dung, loai_hinh, dac_biet, ten_hinh))
 
     # Xuất câu trắc nghiệm
-    content = ('\\begin{minipage}{\\textwidth} \n' +
-               '\\begin{ex}\n' +
-               str(noidungcauhoi) + '\n\\choice \n' +
-               '{' + str(list_1[0]) + '}\n' +
-               '{' + str(list_1[1]) + '}\n' +
-               '{' + str(list_1[2]) + '}\n' +
-               '{' + str(list_1[3]) + '}\n' +
-               '\\loigiai{' + str(loigiai) + '}\n' +
-               '\\end{ex}\n \\end{minipage} \n\n')
+    content = ('\\begin{minipage}{\\textwidth} \n'
+        '\\begin{ex}\n'+ str(noidungcauhoi)+
+        '\\choice \n'
+        '{'+str(list_1[1])+'}\n'
+        '{'+str(list_1[2])+'}\n'
+        '{'+str(list_1[3])+'}\n'
+        '{'+str(list_1[0])+'}\n'
+        '\\loigiai{'+str(loigiai)+'}\n'
+        '\\end{ex}\n \\end{minipage} \n\n').replace('\\frac', '\\dfrac')
     return content
 

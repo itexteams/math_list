@@ -136,7 +136,7 @@ def bt_dang20_p1_b5_c1_hh11(self):
         vertices=['A','B','C','D']
         random.shuffle(vertices)
         A,B,C,D=vertices
-        noidungcauhoi=('''Cho tứ diện $%s%s%s%s$. Gọi $G$ là trọng tâm của tam giác $%s%s%s$. Hình chiếu $G'$ của điểm $G$ trên mặt phẳng $(%s%s%s)$ theo phương chiếu $%s%s$ là:'''%(A,B,C,D,A,C,D,B,C,D,A,B))
+        noidungcauhoi=('Cho tứ diện $%s%s%s%s$. Gọi $G$ là trọng tâm của tam giác $%s%s%s$. Hình chiếu $G\'$ của điểm $G$ trên mặt phẳng $(%s%s%s)$ theo phương chiếu $%s%s$ là: \n'%(A,B,C,D,A,C,D,B,C,D,A,B))
         da=('Trọng tâm của tam giác $%s%s%s$'%(B,C,D))
         das1=('Trung điểm $%s%s$'%(B,C))
         das2=('Trung điểm $%s%s$'%(C,D))
@@ -173,13 +173,13 @@ def bt_dang20_p1_b5_c1_hh11(self):
     \\end{tikzpicture}
     \\end{center}'''%(C,D,A,B,B,A,B,C,D,A,B,B,A,B,A,B,A,B,B,C,D,A,B,C,D))
         content=('\\begin{minipage}{\\textwidth} \n'
-        '\\begin{ex}\n'+str(noidungcauhoi)+ 
-        '\n\\choice \n'
+        '\\begin{ex}\n'+str(noidungcauhoi)+
+        '\\choice \n'
         '{'+str(list_1[1])+'}\n'
         '{'+str(list_1[2])+'}\n'
         '{'+str(list_1[3])+'}\n'
         '{'+str(list_1[0])+'}\n'
         '\\loigiai{'+str(loigiai)+'}\n'
-        '\\end{ex}\n \\end{minipage} \n\n')
+        '\\end{ex}\n \\end{minipage} \n\n').replace('\\frac', '\\dfrac')
         content=content.replace('+ -','-').replace('- -','+')
     return content

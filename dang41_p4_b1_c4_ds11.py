@@ -132,42 +132,57 @@ def bt_dang41_p4_b1_c4_ds11(self):
     def fix_sign(s):
         return s.replace('+ -', '- ').replace('- -', '+ ').replace('+-', '-').replace('--', '+')
     def fmt_quad(a, b, c):
-        pa = "n^2" if a == 1 else ("-n^2" if a == -1 else f"{a}n^2")
-        pb = "+ n" if b == 1 else ("- n" if b == -1 else (f"+ {b}n" if b > 0 else f"- {abs(b)}n"))
-        pc = f"+ {c}" if c > 0 else f"- {abs(c)}"
-        return f"{pa} {pb} {pc}"
+        pa = 'n^2' if a == 1 else ('-n^2' if a == -1 else ('%sn^2' % a))
+        if b == 1:
+            pb = '+ n'
+        elif b == -1:
+            pb = '- n'
+        elif b > 0:
+            pb = '+ %sn' % b
+        else:
+            pb = '- %sn' % abs(b)
+        pc = ('+ %s' % c) if c > 0 else ('- %s' % abs(c))
+        return '%s %s %s' % (pa, pb, pc)
     def fmt_quad_div(a, b, c):
-        pb = f"+ \\dfrac{{{b}}}{{n}}" if b > 0 else f"- \\dfrac{{{abs(b)}}}{{n}}"
-        pc = f"+ \\dfrac{{{c}}}{{n^2}}" if c > 0 else f"- \\dfrac{{{abs(c)}}}{{n^2}}"
-        return f"{a} {pb} {pc}"
+        pb = ('+ \\dfrac{%s}{n}' % b) if b > 0 else ('- \\dfrac{%s}{n}' % abs(b))
+        pc = ('+ \\dfrac{%s}{n^2}' % c) if c > 0 else ('- \\dfrac{%s}{n^2}' % abs(c))
+        return '%s %s %s' % (a, pb, pc)
     def fmt_frac(val):
         if val.q == 1:
             return str(val.p)
         if val < 0:
-            return f"-\\dfrac{{{abs(val.p)}}}{{{val.q}}}"
-        return f"\\dfrac{{{val.p}}}{{{val.q}}}"
-    lisdang = ['1']
-    dang = random.choice(lisdang)
-    if dang == '1':
-        a1 = random.choice([i for i in range(-8, 9) if i != 0])
-        b1 = random.choice([i for i in range(-9, 10) if i != 0])
-        c1 = random.choice([i for i in range(-9, 10) if i != 0])
-        a2 = random.randint(1, 7)
-        b2 = random.choice([i for i in range(-9, 10) if i != 0])
-        c2 = random.choice([i for i in range(-9, 10) if i != 0])
-        tu = fmt_quad(a1, b1, c1)
-        mau = fmt_quad(a2, b2, c2)
-        tu_chia = fmt_quad_div(a1, b1, c1)
-        mau_chia = fmt_quad_div(a2, b2, c2)
-        kq = Rational(a1, a2)
-        kq_str = fmt_frac(kq)
-        raw_frac = f"\\dfrac{{{a1}}}{{{a2}}}" if a1 > 0 else f"-\\dfrac{{{abs(a1)}}}{{{a2}}}"
-        buoc_cuoi = f"= {raw_frac} = {kq_str}" if raw_frac != kq_str else f"= {kq_str}"
-        noidungcauhoi = fix_sign(f"Tính giới hạn $\\lim \\dfrac{{{tu}}}{{{mau}}}$.")
-        loigiai = fix_sign(f"Ta có: $$\\lim \\dfrac{{{tu}}}{{{mau}}} = \\lim \\dfrac{{{tu_chia}}}{{{mau_chia}}} {buoc_cuoi}.$$")
+            return '-\\dfrac{%s}{%s}' % (abs(val.p), val.q)
+        return '\\dfrac{%s}{%s}' % (val.p, val.q)
+
+    a1 = random.choice([i for i in range(-8, 9) if i != 0])
+    b1 = random.choice([i for i in range(-9, 10) if i != 0])
+    c1 = random.choice([i for i in range(-9, 10) if i != 0])
+    a2 = random.randint(1, 7)
+    b2 = random.choice([i for i in range(-9, 10) if i != 0])
+    c2 = random.choice([i for i in range(-9, 10) if i != 0])
+    tu = fmt_quad(a1, b1, c1)
+    mau = fmt_quad(a2, b2, c2)
+    tu_chia = fmt_quad_div(a1, b1, c1)
+    mau_chia = fmt_quad_div(a2, b2, c2)
+    kq = Rational(a1, a2)
+    kq_str = fmt_frac(kq)
+    raw_frac = ('\\dfrac{%s}{%s}' % (a1, a2)) if a1 > 0 else ('-\\dfrac{%s}{%s}' % (abs(a1), a2))
+    buoc_cuoi = ('= %s = %s' % (raw_frac, kq_str)) if raw_frac != kq_str else ('= %s' % kq_str)
+
+    # Nội dung câu hỏi
+    noidungcauhoi = fix_sign('Tính giới hạn $\\lim \\dfrac{%s}{%s}$. \n' % (tu, mau))
+
+    # Nội dung lời giải
+    loigiai = fix_sign(
+        'Ta có \\\\ \n'
+        '\\hspace*{1cm} $\\lim \\dfrac{%s}{%s} = \\lim \\dfrac{%s}{%s} %s$.'
+        % (tu, mau, tu_chia, mau_chia, buoc_cuoi)
+    )
+
+    # Xuất câu tự luận chuẩn cấu trúc dang1_p4_b1_c1_ds12.py
     content = ('\\begin{minipage}{\\textwidth} \n'
         '\\begin{ex}\n'+ str(noidungcauhoi)+
         '\\loigiai{ \n'
         +str(loigiai)+'}\n'
-        '\\end{ex}\n \\end{minipage} \n\n')
+        '\\end{ex}\n \\end{minipage} \n\n').replace('\\frac', '\\dfrac')
     return content

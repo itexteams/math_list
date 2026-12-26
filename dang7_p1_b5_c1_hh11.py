@@ -185,7 +185,7 @@ def bt_dang7_p1_b5_c1_hh11(self):
         noidungcauhoi = ('''Cho hai hình vẽ sau:\\\\
     Trên Hình A có $\\begin{cases} AH \\perp BC \\\\ HB = HC \\end{cases}$ và trên Hình B có $\\begin{cases} AB // CD, AD // BC \\\\ AC \\perp BD \\end{cases}$\\\\
     %s
-    Khẳng định nào sau đây là đúng?'''
+    Khẳng định nào sau đây là đúng? \n'''
                         %(hinh_ve
                         ))
         # Các đáp án
@@ -212,6 +212,14 @@ def bt_dang7_p1_b5_c1_hh11(self):
 
     # Xuất câu trắc nghiệm
 
-    content = ('\\begin{minipage}{\\textwidth} \n' '\\begin{ex}\n'+ str(noidungcauhoi)+ '\\choice \n' '{'+str(list_1[1])+'}\n' '{'+str(list_1[2])+'}\n' '{'+str(list_1[3])+'}\n' '{'+str(list_1[0])+'}\n' '\\loigiai{'+str(loigiai)+'}\n' '\\end{ex}\n \\end{minipage} \n\n')
+    content = ('\\begin{minipage}{\\textwidth} \n'
+        '\\begin{ex}\n'+ str(noidungcauhoi)+
+        '\\choice \n'
+        '{'+str(list_1[1])+'}\n'
+        '{'+str(list_1[2])+'}\n'
+        '{'+str(list_1[3])+'}\n'
+        '{'+str(list_1[0])+'}\n'
+        '\\loigiai{'+str(loigiai)+'}\n'
+        '\\end{ex}\n \\end{minipage} \n\n').replace('\\frac', '\\dfrac')
     return content
 

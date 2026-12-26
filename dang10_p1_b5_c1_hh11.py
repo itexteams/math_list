@@ -128,70 +128,63 @@ from mpl_toolkits.mplot3d import Axes3D  # Cần cho 3D
 
 
 def bt_dang10_p1_b5_c1_hh11(self):
-    # Khai báo biến
-    lisdang = ['1']
-    dang = random.choice(lisdang)
+    # Danh sách các bộ ký hiệu mặt phẳng, phương chiếu và điểm để hoán vị/random
+    danh_sach_bo = [
+        ('(P)', '\\Delta', 'A'),
+        ('(Q)', 'd', 'B'),
+        ('(P)', 'd', 'M'),
+        ('(\\alpha)', '\\Delta', 'A'),
+        ('(\\beta)', 'd', 'N'),
+        ('(P)', '\\Delta', 'M')
+    ]
+    mp, phuong, diem = random.choice(danh_sach_bo)
 
-    if dang == '1':
-        # Danh sách các bộ ký hiệu mặt phẳng, phương chiếu và điểm để hoán vị/random
-        danh_sach_bo = [
-            ('(P)', '\\Delta', 'A'),
-            ('(Q)', 'd', 'B'),
-            ('(P)', 'd', 'M'),
-            ('(\\alpha)', '\\Delta', 'A'),
-            ('(\\beta)', 'd', 'N'),
-            ('(P)', '\\Delta', 'M')
-        ]
-        mp, phuong, diem = random.choice(danh_sach_bo)
+    # Các đáp án trắc nghiệm (không có dấu chấm ở cuối các phương án)
+    da = 'chính điểm $%s$' % diem
+    s = [
+        'một điểm bất kì trên $%s$' % phuong,
+        'một điểm khác $%s$ thuộc $%s$' % (diem, mp),
+        'không xác định được',
+        'hình chiếu của $%s$ trên $%s$' % (diem, phuong),
+        'giao điểm của $%s$ với $%s$' % (phuong, mp)
+    ]
+    das1, das2, das3 = random.sample(s, 3)
 
-        # Các đáp án trắc nghiệm (không có dấu chấm ở cuối các phương án)
-        du = ['chính điểm $%s$' % diem]
-        da = random.choice(du)
+    # Nội dung câu hỏi
+    noidungcauhoi = (
+        'Thực hiện phép chiếu song song lên mặt phẳng $%s$ theo phương $%s$. '
+        'Nếu $%s \\in %s$ thì hình chiếu của $%s$ là \n'
+        % (mp, phuong, diem, mp, diem)
+    )
 
-        s = [
-            'một điểm bất kì trên $%s$' % phuong,
-            'một điểm khác $%s$ thuộc $%s$' % (diem, mp),
-            'không xác định được',
-            'hình chiếu của $%s$ trên $%s$' % (diem, phuong),
-            'giao điểm của $%s$ với $%s$' % (phuong, mp)
-        ]
+    # Các đáp án
+    da_d = '\\True ' + str(da)
+    da_s1 = str(das1)
+    da_s2 = str(das2)
+    da_s3 = str(das3)
 
-        das1 = random.choice(s)
-        s.remove(das1)
-        das2 = random.choice(s)
-        s.remove(das2)
-        das3 = random.choice(s)
+    # Đưa các đáp án vào 1 danh sách và xáo trộn ngẫu nhiên
+    list_1 = [da_d, da_s1, da_s2, da_s3]
+    random.shuffle(list_1)
 
-        # Nội dung câu hỏi
-        noidungcauhoi = ('''Thực hiện phép chiếu song song lên mặt phẳng $%s$ theo phương $%s$. Nếu $%s \\in %s$ thì hình chiếu của $%s$ là'''
-                         % (mp, phuong, diem, mp, diem))
+    # Nội dung lời giải
+    loigiai = (
+        'Nếu $%s \\in %s$, đường thẳng qua $%s$ song song với phương chiếu $%s$ cắt mặt phẳng $%s$ ngay tại $%s$.\\\\ \n'
+        'Do đó hình chiếu của $%s$ là chính điểm $%s$.'
+        % (diem, mp, diem, phuong, mp, diem, diem, diem)
+    )
 
-        # Các đáp án
-        da_d = ('\\True ' + str(da))
-        da_s1 = str(das1)
-        da_s2 = str(das2)
-        da_s3 = str(das3)
-
-        # Đưa các đáp án vào danh sách và xáo trộn ngẫu nhiên
-        list_1 = [da_d, da_s1, da_s2, da_s3]
-        random.shuffle(list_1)
-
-        # Tên mặt phẳng dạng ký hiệu không có ngoặc cho phần lời giải nếu cần
-        mp_plain = mp.replace('(', '').replace(')', '')
-
-        # Nội dung lời giải
-        loigiai = ('''Nếu $%s \\in %s$, đường thẳng qua $%s$ song song với phương chiếu $%s$ cắt mặt phẳng $%s$ ngay tại $%s$.\\\\
-    Do đó hình chiếu của $%s$ là chính $%s$.'''
-                   % (diem, mp_plain, diem, phuong, mp_plain, diem, diem, diem))
-
-    # Xuất câu trắc nghiệm
-    content = ('\\begin{minipage}{\\textwidth}\n'
-               '\\begin{ex}\n' + str(noidungcauhoi) + '\n\\choice\n'
-               '{' + str(list_1[0]) + '}\n'
-               '{' + str(list_1[1]) + '}\n'
-               '{' + str(list_1[2]) + '}\n'
-               '{' + str(list_1[3]) + '}\n'
-               '\\loigiai{' + str(loigiai) + '}\n'
-               '\\end{ex}\n\\end{minipage}\n\n')
+    # Xuất câu trắc nghiệm chuẩn cấu trúc dang1_p1_b1_c1_ds12.py
+    content = (
+        '\\begin{minipage}{\\textwidth} \n'
+        '\\begin{ex}\n' + str(noidungcauhoi) +
+        '\\choice \n'
+        '{' + str(list_1[1]) + '}\n'
+        '{' + str(list_1[2]) + '}\n'
+        '{' + str(list_1[3]) + '}\n'
+        '{' + str(list_1[0]) + '}\n'
+        '\\loigiai{' + str(loigiai) + '}\n'
+        '\\end{ex}\n \\end{minipage} \n\n'
+    ).replace('\\frac', '\\dfrac')
     return content
 

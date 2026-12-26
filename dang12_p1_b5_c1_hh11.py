@@ -161,7 +161,7 @@ def bt_dang12_p1_b5_c1_hh11(self):
         das3 = random.choice(s)
 
         # Câu hỏi
-        noidungcauhoi = ('''Hai đường thẳng $%s,%s$ song song và đều không cùng phương với phương chiếu $%s$. Qua một phép chiếu song song, hình chiếu $%s,%s$ của chúng có thể là'''
+        noidungcauhoi = ('Hai đường thẳng $%s,%s$ song song và đều không cùng phương với phương chiếu $%s$. Qua một phép chiếu song song, hình chiếu $%s,%s$ của chúng có thể là \n'
                          % (dt1, dt2, phuong_chieu, hch1, hch2))
 
         # Các phương án
@@ -180,14 +180,14 @@ def bt_dang12_p1_b5_c1_hh11(self):
                    % (hch1, hch2, hch1, hch2))
 
     # Xuất câu trắc nghiệm
-    content = ('\\begin{minipage}{\\textwidth} \n' +
-               '\\begin{ex}\n' +
-               str(noidungcauhoi) + '\n\\choice \n' +
-               '{' + str(list_1[0]) + '}\n' +
-               '{' + str(list_1[1]) + '}\n' +
-               '{' + str(list_1[2]) + '}\n' +
-               '{' + str(list_1[3]) + '}\n' +
-               '\\loigiai{' + str(loigiai) + '}\n' +
-               '\\end{ex}\n \\end{minipage} \n\n')
+    content = ('\\begin{minipage}{\\textwidth} \n'
+        '\\begin{ex}\n'+ str(noidungcauhoi)+
+        '\\choice \n'
+        '{'+str(list_1[1])+'}\n'
+        '{'+str(list_1[2])+'}\n'
+        '{'+str(list_1[3])+'}\n'
+        '{'+str(list_1[0])+'}\n'
+        '\\loigiai{'+str(loigiai)+'}\n'
+        '\\end{ex}\n \\end{minipage} \n\n').replace('\\frac', '\\dfrac')
     return content
 

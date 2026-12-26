@@ -150,7 +150,7 @@ def bt_dang8_p1_b5_c1_hh11(self):
         		\\draw [line width=1]    (289.1,92.4) -- (276.6,57.9) ;
         		\\draw [line width=1]    (394.1,196.4) -- (105.6,196.4) ;
         		\\draw [line width=1]    (173.1,129.9) -- (105.6,196.4) ;
-        		\\draw (118,179) node [anchor=north west][inner sep=0.75pt]  [font=\\footnotesize]  {$P)$};
+        		\\draw (118,179) node [anchor=north west][inner sep=0.75pt]  [font=\\footnotesize]  {$(P)$};
         		\\draw (262,83.5) node [anchor=north west][inner sep=0.75pt]  [font=\\footnotesize]  {$A$};
         		\\draw (314.5,70) node [anchor=north west][inner sep=0.75pt]  [font=\\footnotesize]  {$B$};
         		\\draw (289,175) node [anchor=north west][inner sep=0.75pt]  [font=\\footnotesize]  {$A'$};
@@ -171,7 +171,7 @@ def bt_dang8_p1_b5_c1_hh11(self):
         cauhoi_text = (
             "Trên hình vẽ, ta có phép chiếu song song theo phương $d$ lên mặt phẳng chiếu $(P)$; "
             "$AB // CG$ và $AB = DG$; $A', B', C', D', E', G'$ lần lượt là hình chiếu của $A, B, C, D, E, G$ qua phép chiếu nói trên.\\\\"
-            + hinh_ve + "Mệnh đề nào sau đây đúng?"
+            + hinh_ve + "Mệnh đề nào sau đây đúng? \n"
         )
         noidungcauhoi = "%s" % (cauhoi_text)
 
@@ -229,17 +229,14 @@ def bt_dang8_p1_b5_c1_hh11(self):
         loigiai = "%s" % (loigiai_text)
 
     # Xuất câu trắc nghiệm
-    content = (
-        '\\begin{minipage}{\\textwidth}\n'
-        '\\begin{ex}\n' +
-        str(noidungcauhoi) + '\n'
-        '\\choice\n'
-        '{' + str(list_1[0]) + '}\n'
-        '{' + str(list_1[1]) + '}\n'
-        '{' + str(list_1[2]) + '}\n'
-        '{' + str(list_1[3]) + '}\n'
-        '\\loigiai{' + str(loigiai) + '}\n'
-        '\\end{ex}\n'
-        '\\end{minipage}\n\n')
+    content = ('\\begin{minipage}{\\textwidth} \n'
+        '\\begin{ex}\n'+ str(noidungcauhoi)+
+        '\\choice \n'
+        '{'+str(list_1[1])+'}\n'
+        '{'+str(list_1[2])+'}\n'
+        '{'+str(list_1[3])+'}\n'
+        '{'+str(list_1[0])+'}\n'
+        '\\loigiai{'+str(loigiai)+'}\n'
+        '\\end{ex}\n \\end{minipage} \n\n').replace('\\frac', '\\dfrac')
     return content
 

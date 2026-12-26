@@ -137,7 +137,7 @@ def bt_dang26_p1_b5_c1_hh11(self):
         random.shuffle(vertices)
         A, B, C = vertices
         Ap, Bp, Cp = A + "'", B + "'", C + "'"
-        noidungcauhoi = ('''Cho hình lăng trụ $%s%s%s.%s%s%s$. Gọi $G$ là trọng tâm của tam giác $%s%s%s$. Qua phép chiếu song song đường thẳng $%s%s$ mặt phẳng chiếu là $(%s%s%s)$ biến $G$ thành $G'$. Tìm mệnh đề đúng?'''
+        noidungcauhoi = ('Cho hình lăng trụ $%s%s%s.%s%s%s$. Gọi $G$ là trọng tâm của tam giác $%s%s%s$. Qua phép chiếu song song đường thẳng $%s%s$ mặt phẳng chiếu là $(%s%s%s)$ biến $G$ thành $G\'$. Tìm mệnh đề đúng? \n'
                          % (A, B, C, Ap, Bp, Cp, A, B, C, A, Ap, Ap, Bp, Cp))
         da = ('$G\'$ là trọng tâm tam giác $%s%s%s$' % (Ap, Bp, Cp))
         das1 = ('$G\'$ là trung điểm của $%s%s$' % (Ap, Bp))
@@ -182,12 +182,12 @@ def bt_dang26_p1_b5_c1_hh11(self):
     \\end{tikzpicture}
     \\end{center}''' % (A, C, Ap, Cp, A, B, C, Ap, Bp, Cp, Bp, B, A, Ap, Cp, C, A, Ap, A, Ap, A, Ap, B, Bp, C, Cp, A, B, C, B, B, B, Bp, Bp, Bp, Ap, Bp, Cp, A, C, B, Ap, Cp, Bp))
         content = ('\\begin{minipage}{\\textwidth} \n'
-        '\\begin{ex}\n'+ str(noidungcauhoi)+ 
-        '\n\\choice \n'
+        '\\begin{ex}\n'+ str(noidungcauhoi)+
+        '\\choice \n'
         '{'+str(list_1[1])+'}\n'
         '{'+str(list_1[2])+'}\n'
         '{'+str(list_1[3])+'}\n'
         '{'+str(list_1[0])+'}\n'
         '\\loigiai{'+str(loigiai)+'}\n'
-        '\\end{ex}\n \\end{minipage} \n\n')
+        '\\end{ex}\n \\end{minipage} \n\n').replace('\\frac', '\\dfrac')
     return content

@@ -187,7 +187,7 @@ def bt_dang15_p1_b5_c1_hh11(self):
         das3 = random.choice(s)
 
         # Câu hỏi (bỏ hình vẽ)
-        noidungcauhoi = ('''Hình thang $ABCD$ có $AB // CD$. Một phép chiếu song song biến nó thành hình thang $A'B'C'D'$. Biết $AB=%s$, $CD=%s$, $A'B'=%s$ và $C'D'=x$. Giá trị của $x$ là'''
+        noidungcauhoi = ('Hình thang $ABCD$ có $AB // CD$. Một phép chiếu song song biến nó thành hình thang $A\'B\'C\'D\'$. Biết $AB=%s$, $CD=%s$, $A\'B\'=%s$ và $C\'D\'=x$. Giá trị của $x$ là \n'
                          % (s_AB, s_CD, s_ApBp))
 
         # Các đáp án
@@ -207,14 +207,14 @@ def bt_dang15_p1_b5_c1_hh11(self):
                    % (s_AB, s_CD, s_AB, s_CD, s_ApBp, s_AB, s_tich, s_x))
 
     # Xuất câu trắc nghiệm
-    content = ('\\begin{minipage}{\\textwidth} \n' +
-               '\\begin{ex}\n' +
-               str(noidungcauhoi) + '\n\\choice \n' +
-               '{' + str(list_1[0]) + '}\n' +
-               '{' + str(list_1[1]) + '}\n' +
-               '{' + str(list_1[2]) + '}\n' +
-               '{' + str(list_1[3]) + '}\n' +
-               '\\loigiai{' + str(loigiai) + '}\n' +
-               '\\end{ex}\n \\end{minipage} \n\n')
+    content = ('\\begin{minipage}{\\textwidth} \n'
+        '\\begin{ex}\n'+ str(noidungcauhoi)+
+        '\\choice \n'
+        '{'+str(list_1[1])+'}\n'
+        '{'+str(list_1[2])+'}\n'
+        '{'+str(list_1[3])+'}\n'
+        '{'+str(list_1[0])+'}\n'
+        '\\loigiai{'+str(loigiai)+'}\n'
+        '\\end{ex}\n \\end{minipage} \n\n').replace('\\frac', '\\dfrac')
     return content
 

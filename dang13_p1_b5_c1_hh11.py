@@ -163,7 +163,7 @@ def bt_dang13_p1_b5_c1_hh11(self):
         das3 = random.choice(s)
 
         # Câu hỏi
-        noidungcauhoi = ('''Ba điểm $%s,%s,%s$ thẳng hàng theo thứ tự $%s,%s,%s$ và đường thẳng $%s%s%s$ không cùng phương với phương chiếu. Gọi $%s,%s,%s$ là các hình chiếu tương ứng. Khẳng định nào sau đây đúng?'''
+        noidungcauhoi = ('Ba điểm $%s,%s,%s$ thẳng hàng theo thứ tự $%s,%s,%s$ và đường thẳng $%s%s%s$ không cùng phương với phương chiếu. Gọi $%s,%s,%s$ là các hình chiếu tương ứng. Khẳng định nào sau đây đúng? \n'
                          % (p1, p2, p3, p1, p2, p3, p1, p2, p3, hp1, hp2, hp3))
 
         # Các đáp án
@@ -182,14 +182,14 @@ def bt_dang13_p1_b5_c1_hh11(self):
                    % (p1, p2, p3, p1, p2, p3, hp1, hp2, hp3, hp2, hp1, hp3))
 
     # Xuất câu trắc nghiệm
-    content = ('\\begin{minipage}{\\textwidth} \n' +
-               '\\begin{ex}\n' +
-               str(noidungcauhoi) + '\n\\choice \n' +
-               '{' + str(list_1[0]) + '}\n' +
-               '{' + str(list_1[1]) + '}\n' +
-               '{' + str(list_1[2]) + '}\n' +
-               '{' + str(list_1[3]) + '}\n' +
-               '\\loigiai{' + str(loigiai) + '}\n' +
-               '\\end{ex}\n \\end{minipage} \n\n')
+    content = ('\\begin{minipage}{\\textwidth} \n'
+        '\\begin{ex}\n'+ str(noidungcauhoi)+
+        '\\choice \n'
+        '{'+str(list_1[1])+'}\n'
+        '{'+str(list_1[2])+'}\n'
+        '{'+str(list_1[3])+'}\n'
+        '{'+str(list_1[0])+'}\n'
+        '\\loigiai{'+str(loigiai)+'}\n'
+        '\\end{ex}\n \\end{minipage} \n\n').replace('\\frac', '\\dfrac')
     return content
 

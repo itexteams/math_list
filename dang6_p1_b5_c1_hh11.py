@@ -135,7 +135,7 @@ def bt_dang6_p1_b5_c1_hh11(self):
     if dang == '1':
         # Câu hỏi về tính chất của phép chiếu song song
         # Nội dung câu hỏi
-        cau_hoi_str = "Trong các mệnh đề sau, mệnh đề nào đúng?"
+        cau_hoi_str = "Trong các mệnh đề sau, mệnh đề nào đúng? \n"
         noidungcauhoi = "%s" % (cau_hoi_str)
 
         # Đáp án đúng
@@ -181,17 +181,14 @@ def bt_dang6_p1_b5_c1_hh11(self):
         loigiai = "%s" % (loigiai_str)
 
     # Xuất câu trắc nghiệm
-    content = (
-        '\\begin{minipage}{\\textwidth}\n'
-        '\\begin{ex}\n' +
-        str(noidungcauhoi) + '\n'
-        '\\choice\n'
-        '{' + str(list_1[0]) + '}\n'
-        '{' + str(list_1[1]) + '}\n'
-        '{' + str(list_1[2]) + '}\n'
-        '{' + str(list_1[3]) + '}\n'
-        '\\loigiai{' + str(loigiai) + '}\n'
-        '\\end{ex}\n'
-        '\\end{minipage}\n\n')
+    content = ('\\begin{minipage}{\\textwidth} \n'
+        '\\begin{ex}\n'+ str(noidungcauhoi)+
+        '\\choice \n'
+        '{'+str(list_1[1])+'}\n'
+        '{'+str(list_1[2])+'}\n'
+        '{'+str(list_1[3])+'}\n'
+        '{'+str(list_1[0])+'}\n'
+        '\\loigiai{'+str(loigiai)+'}\n'
+        '\\end{ex}\n \\end{minipage} \n\n').replace('\\frac', '\\dfrac')
     return content
 

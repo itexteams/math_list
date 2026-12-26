@@ -170,7 +170,7 @@ def bt_dang27_p1_b5_c1_hh11(self):
     \\fill (I) circle (1.5pt);
     \\end{tikzpicture}
     \\end{center}'''
-        noidungcauhoi = "Hình biểu diễn của hình hộp $ABCD.A'B'C'D'$ lên $(BC'D)$ theo phương $AB$ là:"
+        noidungcauhoi = "Hình biểu diễn của hình hộp $ABCD.A'B'C'D'$ lên $(BC'D)$ theo phương $AB$ là: \n"
         da_d = '\\True Một hình bình hành'
         da_s1 = 'Một tam giác'
         da_s2 = 'Một ngũ giác'
@@ -179,12 +179,12 @@ def bt_dang27_p1_b5_c1_hh11(self):
         random.shuffle(list_1)
         loigiai = "Gọi $I$ là điểm đối xứng của $A'$ qua $B'$.\\\\ Xét phép chiếu song theo phương $AB$ lên mặt phẳng $(BC'D)$, ta có:\\\\ Hình chiếu của $D, B, C'$ thành chính nó;\\\\ Hình chiếu của $A$ thành $B$;\\\\ Hình chiếu của $A', B'$ thành $I$;\\\\ Hình chiếu của $D'$ thành $C'$.\\\\ Do đó, hình chiếu của hình hộp $ABCD.A'B'C'D'$ lên $(BC'D)$ theo phương $AB$ là hình bình hành $BDC'I$." + hinh_ve
     content = ('\\begin{minipage}{\\textwidth} \n'
-        '\\begin{ex}\n'+ str(noidungcauhoi)+ '\n'
+        '\\begin{ex}\n'+ str(noidungcauhoi)+
         '\\choice \n'
         '{'+str(list_1[1])+'}\n'
         '{'+str(list_1[2])+'}\n'
         '{'+str(list_1[3])+'}\n'
         '{'+str(list_1[0])+'}\n'
         '\\loigiai{'+str(loigiai)+'}\n'
-        '\\end{ex}\n \\end{minipage} \n\n')
+        '\\end{ex}\n \\end{minipage} \n\n').replace('\\frac', '\\dfrac')
     return content

@@ -171,7 +171,7 @@ def bt_dang25_p1_b5_c1_hh11(self):
     \\fill (I) circle (1.5pt);
     \\end{tikzpicture}
     \\end{center}'''
-        noidungcauhoi = "Cho hình hộp $ABCD.A'B'C'D'$. Hình biểu diễn của $\\Delta A'C'D'$ qua phép chiếu song song lên mặt phẳng $(ABCD)$ theo phương $A'B$ là"
+        noidungcauhoi = "Cho hình hộp $ABCD.A'B'C'D'$. Hình biểu diễn của $\\Delta A'C'D'$ qua phép chiếu song song lên mặt phẳng $(ABCD)$ theo phương $A'B$ là \n"
         da_d = '\\True Một tam giác $BCI$, với $I$ là điểm sao cho $C$ là trung điểm của $DI$'
         da_s1 = 'Một tam giác $ABC$'
         da_s2 = 'Một tam giác $ACD$'
@@ -180,12 +180,12 @@ def bt_dang25_p1_b5_c1_hh11(self):
         random.shuffle(list_1)
         loigiai = "Gọi $f$ là phép chiếu song song lên mặt phẳng $(ABCD)$ theo phương $A'B$. Khi đó, $f$ biến:\\\\ + điểm $A'$ thành điểm $B$,\\\\ + điểm $D'$ thành điểm $C$\\\\ + điểm $C'$ thành điểm $I$, với $I$ là điểm sao cho $C$ là trung điểm của $DI$.\\\\ Vì vậy, ảnh của tam giác $A'C'D'$ qua phép chiếu song song lên mặt phẳng $(ABCD)$ theo phương $A'B$ là tam giác $BCI$." + hinh_ve
     content = ('\\begin{minipage}{\\textwidth} \n'
-        '\\begin{ex}\n'+ str(noidungcauhoi)+ '\n'
+        '\\begin{ex}\n'+ str(noidungcauhoi)+
         '\\choice \n'
         '{'+str(list_1[1])+'}\n'
         '{'+str(list_1[2])+'}\n'
         '{'+str(list_1[3])+'}\n'
         '{'+str(list_1[0])+'}\n'
         '\\loigiai{'+str(loigiai)+'}\n'
-        '\\end{ex}\n \\end{minipage} \n\n')
+        '\\end{ex}\n \\end{minipage} \n\n').replace('\\frac', '\\dfrac')
     return content

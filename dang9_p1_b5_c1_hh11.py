@@ -162,7 +162,7 @@ def bt_dang9_p1_b5_c1_hh11(self):
         das3 = random.choice(s)
 
         # Nội dung câu hỏi
-        noidungcauhoi = ('''Cho mặt phẳng $%s$ và phương chiếu $%s$ cắt $%s$. Với điểm $%s \\notin %s$, điểm $%s$ là hình chiếu song song của $%s$ trên $%s$ theo phương $%s$ khi và chỉ khi'''
+        noidungcauhoi = ('Cho mặt phẳng $%s$ và phương chiếu $%s$ cắt $%s$. Với điểm $%s \\notin %s$, điểm $%s$ là hình chiếu song song của $%s$ trên $%s$ theo phương $%s$ khi và chỉ khi \n'
                          % (mp, dt, mp, diem, mp, diem_chieu, diem, mp, dt))
 
         # Các đáp án (không có dấu chấm ở cuối phương án)
@@ -176,19 +176,22 @@ def bt_dang9_p1_b5_c1_hh11(self):
         random.shuffle(list_1)
 
         # Nội dung lời giải chi tiết, đầy đủ
-        loigiai = ('''Theo định nghĩa phép chiếu song song, hình chiếu $%s$ của điểm $%s$ trên mặt phẳng $%s$ theo phương $%s$ phải thỏa mãn đồng thời: $%s \\in %s$ và đường thẳng $%s%s // %s$.\\\\
-    Vì vậy phương án đúng là phương án có $%s \\in %s$ và $%s%s // %s$.'''
-                   % (diem_chieu, diem, mp, dt, diem_chieu, mp, diem, diem_chieu, dt,
-                      diem_chieu, mp, diem, diem_chieu, dt))
+        loigiai = (
+            'Theo định nghĩa phép chiếu song song, hình chiếu $%s$ của điểm $%s$ trên mặt phẳng $%s$ theo phương $%s$ phải thỏa mãn đồng thời: $%s \\in %s$ và đường thẳng $%s%s // %s$.\\\\ \n'
+            'Vì vậy phương án đúng là phương án có $%s \\in %s$ và $%s%s // %s$.'
+            % (diem_chieu, diem, mp, dt, diem_chieu, mp, diem, diem_chieu, dt,
+               diem_chieu, mp, diem, diem_chieu, dt)
+        )
 
     # Xuất câu trắc nghiệm
-    content = ('\\begin{minipage}{\\textwidth}\n'
-               '\\begin{ex}\n' + str(noidungcauhoi) + '\n\\choice\n'
-               '{' + str(list_1[0]) + '}\n'
-               '{' + str(list_1[1]) + '}\n'
-               '{' + str(list_1[2]) + '}\n'
-               '{' + str(list_1[3]) + '}\n'
-               '\\loigiai{' + str(loigiai) + '}\n'
-               '\\end{ex}\n\\end{minipage}\n\n')
+    content = ('\\begin{minipage}{\\textwidth} \n'
+        '\\begin{ex}\n'+ str(noidungcauhoi)+
+        '\\choice \n'
+        '{'+str(list_1[1])+'}\n'
+        '{'+str(list_1[2])+'}\n'
+        '{'+str(list_1[3])+'}\n'
+        '{'+str(list_1[0])+'}\n'
+        '\\loigiai{'+str(loigiai)+'}\n'
+        '\\end{ex}\n \\end{minipage} \n\n').replace('\\frac', '\\dfrac')
     return content
 

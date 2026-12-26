@@ -196,7 +196,7 @@ def bt_dang5_p1_b5_c1_hh11(self):
         das3 = random.choice(s)
 
         # Câu hỏi
-        noidungcauhoi = ('''Cho hình chóp $S.ABCD$ có đáy là hình bình hành. $M$ là trung điểm của $%s$. Hình chiếu song song của điểm $M$ theo phương $%s$ lên mặt phẳng $%s$ là điểm nào sau đây?'''
+        noidungcauhoi = ('Cho hình chóp $S.ABCD$ có đáy là hình bình hành. $M$ là trung điểm của $%s$. Hình chiếu song song của điểm $M$ theo phương $%s$ lên mặt phẳng $%s$ là điểm nào sau đây? \n'
                          % (canh_M, phuong, mp))
 
         # Các đáp án
@@ -217,14 +217,14 @@ def bt_dang5_p1_b5_c1_hh11(self):
                    % (phuong, mp, phuong, canh_day_ss, canh_M, canh_anh, phuong, mp, canh_anh))
 
     # Xuất câu trắc nghiệm
-    content = ('\\begin{minipage}{\\textwidth} \n' +
-               '\\begin{ex}\n' +
-               str(noidungcauhoi) + '\\choice \n' +
-               '{' + str(list_1[0]) + '}\n' +
-               '{' + str(list_1[1]) + '}\n' +
-               '{' + str(list_1[2]) + '}\n' +
-               '{' + str(list_1[3]) + '}\n' +
-               '\\loigiai{' + str(loigiai) + '}\n' +
-               '\\end{ex}\n \\end{minipage} \n\n')
+    content = ('\\begin{minipage}{\\textwidth} \n'
+        '\\begin{ex}\n'+ str(noidungcauhoi)+
+        '\\choice \n'
+        '{'+str(list_1[1])+'}\n'
+        '{'+str(list_1[2])+'}\n'
+        '{'+str(list_1[3])+'}\n'
+        '{'+str(list_1[0])+'}\n'
+        '\\loigiai{'+str(loigiai)+'}\n'
+        '\\end{ex}\n \\end{minipage} \n\n').replace('\\frac', '\\dfrac')
     return content
 

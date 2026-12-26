@@ -137,7 +137,7 @@ def bt_dang21_p1_b5_c1_hh11(self):
         random.shuffle(vertices)
         A,B,C=vertices
         Ap,Bp,Cp=A+"'",B+"'",C+"'"
-        noidungcauhoi=('''Cho hình lăng trụ $%s%s%s.%s%s%s$. $%s$ hình chiếu của $%s$ trên $(%s%s%s)$ qua phép chiếu song song theo phương là đường thẳng nào?'''%(A,B,C,Ap,Bp,Cp,Ap,A,Ap,Bp,Cp))
+        noidungcauhoi=('Cho hình lăng trụ $%s%s%s.%s%s%s$. $%s$ hình chiếu của $%s$ trên $(%s%s%s)$ qua phép chiếu song song theo phương là đường thẳng nào? \n'%(A,B,C,Ap,Bp,Cp,Ap,A,Ap,Bp,Cp))
         da=('$%s%s$'%(C,Cp))
         das1=('$%s%s$'%(C,Ap))
         das2=('$%s%s$'%(Cp,Ap))
@@ -168,13 +168,13 @@ def bt_dang21_p1_b5_c1_hh11(self):
     \\end{tikzpicture}
     \\end{center}'''%(Ap,A,Ap,Bp,Cp,C,Cp,A,B,C,Ap,Bp,Cp))
         content=('\\begin{minipage}{\\textwidth} \n'
-        '\\begin{ex}\n'+str(noidungcauhoi)+ 
-        '\n\\choice \n'
+        '\\begin{ex}\n'+str(noidungcauhoi)+
+        '\\choice \n'
         '{'+str(list_1[1])+'}\n'
         '{'+str(list_1[2])+'}\n'
         '{'+str(list_1[3])+'}\n'
         '{'+str(list_1[0])+'}\n'
         '\\loigiai{'+str(loigiai)+'}\n'
-        '\\end{ex}\n \\end{minipage} \n\n')
+        '\\end{ex}\n \\end{minipage} \n\n').replace('\\frac', '\\dfrac')
         content=content.replace('+ -','-').replace('- -','+')
     return content

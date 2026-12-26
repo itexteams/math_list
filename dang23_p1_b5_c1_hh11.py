@@ -136,7 +136,7 @@ def bt_dang23_p1_b5_c1_hh11(self):
         vertices=['A','B','C','D']
         random.shuffle(vertices)
         A,B,C,D=vertices
-        noidungcauhoi=('''Cho hình chóp $S.%s%s%s%s$ đáy là hình bình hành tâm $O$. Trên cạnh $S%s,S%s$ lần lượt lấy điểm $M,N$ sao cho $SM=2M%s$ và $SN=\\frac{1}{3}SD$. Hình chiếu của $M,N$ qua phép chiếu song song lên mặt phẳng chiếu $(%s%s%s%s)$ theo phương của đường thẳng $SO$ lần lượt là $P,Q$. Tính tỉ số $\\frac{OP}{OQ}$.'''%(A,B,C,D,B,D,B,A,B,C,D))
+        noidungcauhoi=('Cho hình chóp $S.%s%s%s%s$ đáy là hình bình hành tâm $O$. Trên cạnh $S%s,S%s$ lần lượt lấy điểm $M,N$ sao cho $SM=2M%s$ và $SN=\\frac{1}{3}S%s$. Hình chiếu của $M,N$ qua phép chiếu song song lên mặt phẳng chiếu $(%s%s%s%s)$ theo phương của đường thẳng $SO$ lần lượt là $P,Q$. Tính tỉ số $\\frac{OP}{OQ}$. \n'%(A,B,C,D,B,D,B,D,A,B,C,D))
         da=('$2$')
         das1=('$\\frac{1}{2}$')
         das2=('$\\frac{3}{4}$')
@@ -178,13 +178,13 @@ def bt_dang23_p1_b5_c1_hh11(self):
     \\end{tikzpicture}
     \\end{center}'''%(B,B,D,D,A,B,C,D,B,D,B,D,A,B,C,D))
         content=('\\begin{minipage}{\\textwidth} \n'
-        '\\begin{ex}\n'+str(noidungcauhoi)+ 
-        '\n\\choice \n'
+        '\\begin{ex}\n'+str(noidungcauhoi)+
+        '\\choice \n'
         '{'+str(list_1[1])+'}\n'
         '{'+str(list_1[2])+'}\n'
         '{'+str(list_1[3])+'}\n'
         '{'+str(list_1[0])+'}\n'
         '\\loigiai{'+str(loigiai)+'}\n'
-        '\\end{ex}\n \\end{minipage} \n\n')
+        '\\end{ex}\n \\end{minipage} \n\n').replace('\\frac', '\\dfrac')
         content=content.replace('+ -','-').replace('- -','+')
     return content
