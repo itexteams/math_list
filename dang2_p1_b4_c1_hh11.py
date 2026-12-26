@@ -163,7 +163,7 @@ def bt_dang2_p1_b4_c1_hh11(self):
                 shuffled_answers, shuffled_solutions = zip(*combined)    
                 da= shuffled_answers[0]
 
-                #NHập đáp án sai vào đây
+                #NHập đáp án sai vào đây (các mệnh đề đúng: hai mặt phẳng phân biệt song song với nhau)
                 s = ['''$(ABA')//(CC'D)$''',
                     '''$(ABCD)//(A'B'D')$''',
                     '''$(A'B'C'D')//(ABC)$''',
@@ -171,16 +171,11 @@ def bt_dang2_p1_b4_c1_hh11(self):
                     '''$(DCC')//(ABA')$''',
                     '''$(AD'A')//(CC'B)$''',
                     '''$(C'A'D')//(BCD)$''',
-                    '''$(ABA')//(CB'D')$''',
+                    '''$(BDA')//(CB'D')$''',
                     '''$(D'DC')//(AA'B')$''',
-
                     ]
 
-                das1 = random.choice(s)
-                s.remove(das1)
-                das2 = random.choice(s)
-                s.remove(das2)
-                das3 = random.choice(s)
+                das1, das2, das3 = random.sample(s, 3)
 
                 hinhve = ('''\\begin{center} \n'''
                     '''\\begin{tikzpicture}[line cap=round,line join=round,>=triangle 45,x=1.0cm,y=1.0cm]\n'''

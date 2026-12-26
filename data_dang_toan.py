@@ -5488,6 +5488,7 @@ dang_p4_b2_c4_ds11 = [
     (15, "[1D42DV15] Cực trị trong giới hạn: Cho giới hạn. Tìm GTNN của biểu thức"),
     (34, "[1D42DV34] Kỹ năng: Giới hạn hàm số phân thức hữu tỷ, bậc hai, bậc nhất"),
     (35, "[1D42DV35] Kỹ năng: Giới hạn hàm số phân thức vô tỷ nhân liên hợp"),
+    (36, "[1D42DV36] Kỹ năng: Giới hạn hàm số phân thức hữu tỷ, bậc nhất, bậc hai"),
 ]
 
 dang_p1_b3_c4_ds11 = [

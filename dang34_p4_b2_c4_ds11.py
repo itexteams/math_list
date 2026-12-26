@@ -147,8 +147,6 @@ def bt_dang34_p4_b2_c4_ds11(self):
             return 'x + ' + str(abs(r))
     def fix_signs(s):
         return s.replace('+ -', '- ').replace('+-', '-').replace('- -', '+ ').replace('--', '+')
-    lisdang=['1', '2']
-    dang=random.choice(lisdang)
     while True:
         x0 = random.choice([i for i in range(-6, 7) if i != 0])
         x1 = random.choice([i for i in range(-6, 7) if i != 0 and i != x0])
@@ -160,14 +158,9 @@ def bt_dang34_p4_b2_c4_ds11(self):
     lin0_str = fmt_lin_x(x0)
     lin1_str = fmt_lin_x(x1)
     sub_str = ('%s - %s' % (x0, x1)) if x1 > 0 else ('%s + %s' % (x0, abs(x1)))
-    if dang=='1':
-        kq = Integer(x0 - x1)
-        noidungcauhoi = fix_signs('Tìm giới hạn $\\lim\\limits_{x \\to %s} \\dfrac{%s}{%s}$.\n' % (x0, quad_str, lin0_str))
-        loigiai = fix_signs('Ta có $\\lim\\limits_{x \\to %s} \\dfrac{%s}{%s} = \\lim\\limits_{x \\to %s} \\dfrac{(%s)(%s)}{%s} = \\lim\\limits_{x \\to %s} (%s) = %s = %s$.' % (x0, quad_str, lin0_str, x0, lin0_str, lin1_str, lin0_str, x0, lin1_str, sub_str, latex(kq)))
-    else:
-        kq = Rational(1, x0 - x1)
-        noidungcauhoi = fix_signs('Tìm giới hạn $\\lim\\limits_{x \\to %s} \\dfrac{%s}{%s}$.\n' % (x0, lin0_str, quad_str))
-        loigiai = fix_signs('Ta có $\\lim\\limits_{x \\to %s} \\dfrac{%s}{%s} = \\lim\\limits_{x \\to %s} \\dfrac{%s}{(%s)(%s)} = \\lim\\limits_{x \\to %s} \\dfrac{1}{%s} = \\dfrac{1}{%s} = %s$.' % (x0, lin0_str, quad_str, x0, lin0_str, lin0_str, lin1_str, x0, lin1_str, sub_str, latex(kq)))
+    kq = Integer(x0 - x1)
+    noidungcauhoi = fix_signs('Tìm giới hạn $\\lim\\limits_{x \\to %s} \\dfrac{%s}{%s}$.\n' % (x0, quad_str, lin0_str))
+    loigiai = fix_signs('Ta có $\\lim\\limits_{x \\to %s} \\dfrac{%s}{%s} = \\lim\\limits_{x \\to %s} \\dfrac{(%s)(%s)}{%s} = \\lim\\limits_{x \\to %s} (%s) = %s = %s$.' % (x0, quad_str, lin0_str, x0, lin0_str, lin1_str, lin0_str, x0, lin1_str, sub_str, latex(kq)))
     content = ('\\begin{minipage}{\\textwidth} \n'
         '\\begin{ex}\n'+ str(noidungcauhoi)+
         '\\loigiai{ \n'
