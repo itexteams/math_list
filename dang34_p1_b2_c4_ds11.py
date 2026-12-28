@@ -150,7 +150,7 @@ def bt_dang34_p1_b2_c4_ds11(self):
 
             # --- Nội dung câu hỏi ---
             # Biểu thức tử số: ax + sqrt(x^2 + bx + c)
-            tu_so_bieuthuc = r'%s x + \\sqrt{x^2 %s x + %s}' % (
+            tu_so_bieuthuc = r'%s x + \sqrt{x^2 %s x + %s}' % (
                 'a', 
                 '+ ' + str(b_sqrt) if b_sqrt >= 0 else str(b_sqrt),
                 str(c_sqrt)
