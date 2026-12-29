@@ -127,7 +127,7 @@ from matplotlib.figure import Figure
 from mpl_toolkits.mplot3d import Axes3D  # Cần cho 3D
 
 
-def bt_dang8_p2_b2_c1_hh11():
+def bt_dang8_p2_b2_c1_hh11(self):
     # Khai báo và random tỉ số đáy AD = k * BC (k = 2 hoặc 3)
     k_val = random.choice([2, 3])
     if k_val == 2:
@@ -136,12 +136,16 @@ def bt_dang8_p2_b2_c1_hh11():
         ti_so_dien_tich_dung = Rational(4, 9)
         ti_so_dien_tich_sai = Rational(2, 3)
         loi_giai_ti_so_diem = "B, C \\text{ lần lượt là trung điểm của } KA \\text{ và } KD"
+        ti_so_BK_BA = "1"
+        ti_so_ME_MK = "\\dfrac{1}{2}"
     else:
         ti_so_day_str = "AD = 3BC"
         he_so_MN_EF = Rational(1, 2)
         ti_so_dien_tich_dung = Rational(1, 4)
         ti_so_dien_tich_sai = Rational(1, 2)
         loi_giai_ti_so_diem = "\\dfrac{KB}{KA} = \\dfrac{KC}{KD} = \\dfrac{1}{3}"
+        ti_so_BK_BA = "\\dfrac{1}{2}"
+        ti_so_ME_MK = "1"
 
     # Hình vẽ TikZ chuẩn
     hinh_ve = ('''\\begin{center}
@@ -263,12 +267,13 @@ Do đó ba đường thẳng này đồng quy tại $I$, không thể đôi mộ
     list_vdc_1 = [vdc_da_1]
 
     loigiai_vdc_1_d = ('''Khi $%s$, áp dụng định lí Ta-lét trong tam giác $KAD$ có $BC // AD$, ta có $%s$. \\\\
-Áp dụng định lý Menelaus cho tam giác $SAK$ với cát tuyến $EMB$: \\\\
-$\\dfrac{ES}{EA} \\cdot \\dfrac{BA}{BK} \\cdot \\dfrac{MK}{MS} = 1 \\Rightarrow 1 \\cdot \\dfrac{KA-KB}{BK} \\cdot \\dfrac{MK}{MS} = 1 \\Rightarrow \\dfrac{KM}{KE} = \\dfrac{KN}{KF} = %s$. \\\\
-Vì $\\Delta KMN \\backsim \\Delta KEF$ theo tỉ số đồng dạng $k_0 = %s$ nên tỉ số diện tích là: \\\\
+Áp dụng định lý Menelaus cho tam giác $KAE$ với cát tuyến $SMB$: \\\\
+$\\dfrac{SA}{SE} \\cdot \\dfrac{ME}{MK} \\cdot \\dfrac{BK}{BA} = 1 \\Rightarrow 2 \\cdot \\dfrac{ME}{MK} \\cdot %s = 1 \\Rightarrow \\dfrac{ME}{MK} = %s \\Rightarrow \\dfrac{KM}{KE} = %s$. \\\\
+Tương tự trong tam giác $KDF$ với cát tuyến $SNC$, ta có $\\dfrac{KN}{KF} = %s$. \\\\
+Vì $MN // EF$ nên $\\Delta KMN \\backsim \\Delta KEF$ theo tỉ số đồng dạng $k_0 = %s$, suy ra tỉ số diện tích là: \\\\
 $\\dfrac{S_{\\Delta KMN}}{S_{\\Delta KEF}} = k_0^2 = \\left(%s\\right)^2 = %s$.'''
-                       % (ti_so_day_str, loi_giai_ti_so_diem, latex(he_so_MN_EF),
-                          latex(he_so_MN_EF), latex(he_so_MN_EF), latex(ti_so_dien_tich_dung)))
+                       % (ti_so_day_str, loi_giai_ti_so_diem, ti_so_BK_BA, ti_so_ME_MK, latex(he_so_MN_EF),
+                          latex(he_so_MN_EF), latex(he_so_MN_EF), latex(he_so_MN_EF), latex(ti_so_dien_tich_dung)))
 
     loigiai_vdc_1_s = ('''Tỉ số đồng dạng giữa hai tam giác đồng dạng $KMN$ và $KEF$ là $k_0 = \\dfrac{KM}{KE} = %s$. \\\\
 Do đó tỉ số diện tích phải bằng bình phương tỉ số đồng dạng: \\\\
@@ -333,20 +338,20 @@ $\\dfrac{S_{\\Delta KMN}}{S_{\\Delta KEF}} = k_0^2 = \\left(%s\\right)^2 = %s \\
     content = ('\\begin{minipage}{\\textwidth} \n'
         '\\begin{ex}\n' +
         str(noidungcauhoi) + '\n' +
-        '\\choiceTF \n'
+        '\\choiceTFn \n'
         '{' + str(shuffled_answers_nb[0]) + '}\n'
         '{' + str(shuffled_answers_th[0]) + '}\n'
         '{' + str(shuffled_answers_vd[0]) + '}\n'
         '{' + str(shuffled_answers_vdc[0]) + '}\n'
         '\\loigiai{ \n' +
         str(hinh_ve) + '\n'
-        '\\begin{itemchoice} \n'
-        '\\itemch ' + str(shuffled_solutions_nb[0]) + '\n'
-        '\\itemch ' + str(shuffled_solutions_th[0]) + '\n'
-        '\\itemch ' + str(shuffled_solutions_vd[0]) + '\n'
-        '\\itemch ' + str(shuffled_solutions_vdc[0]) + '\n'
-        '\\end{itemchoice}} \n'
-        '\\end{ex}\n \\end{minipage}\n\n')
+        '\\begin{enumEX}[a)]{1} \n'
+        '\\item ' + str(shuffled_solutions_nb[0]) + '\n'
+        '\\item ' + str(shuffled_solutions_th[0]) + '\n'
+        '\\item ' + str(shuffled_solutions_vd[0]) + '\n'
+        '\\item ' + str(shuffled_solutions_vdc[0]) + '\n'
+        '\\end{enumEX}} \n'
+        '\\end{ex}\n \\end{minipage}\n\n').replace('\\frac', '\\dfrac')
 
     return content
 
