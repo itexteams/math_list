@@ -3177,6 +3177,7 @@ dang_p4_b4_c2_hh10 = [
     (20, "[0H24DV20] Kỹ năng: Cho hình tam giác, tìm tọa độ chân đường phân giác"),
     (21, "[0H24DV21] Kỹ năng: Cho hình vuông biết tọa độ đỉnh thuộc trục vecto cùng phương tìm điểm còn lại"),
     (22, "[0H24DV22] Kỹ năng: Tìm vị trí quân mã trên bàn cờ vua có thể đi được"),
+    (23, "[0H24DT23] Kỹ năng: Tìm tọa độ vectơ từ biểu diễn i, j và tổ hợp tuyến tính"),
 ]
 
 dang_p1_b5_c2_hh10 = [
