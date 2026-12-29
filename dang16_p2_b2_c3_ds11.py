@@ -315,8 +315,8 @@ def bt_dang16_p2_b2_c3_ds11(self):
 
                 ######################################################################## Nhận biết ############################################
                 # Các đáp án
-                nb_da_1_d = '\\True Giá trị đại diện của nhóm $[%s;%s)$ là $%s$' %(latex(v+2*k),latex(v+3*k),latex(xe3))
-                nb_da_1_s = 'Giá trị đại diện của nhóm $[%s;%s)$ là $%s$' %(latex(v+2*k),latex(v+3*k),latex(1+xe3))
+                nb_da_1_d = '\\True Giá trị đại diện của nhóm $[%s;%s)$ là $%s$' %(latex(v+2*k),latex(v+3*k),latex(x3))
+                nb_da_1_s = 'Giá trị đại diện của nhóm $[%s;%s)$ là $%s$' %(latex(v+2*k),latex(v+3*k),latex(x3+1))
                 list_nb_da_1=[nb_da_1_d,nb_da_1_s]
                 nb_da_1=random.choice(list_nb_da_1)
 
@@ -341,7 +341,7 @@ def bt_dang16_p2_b2_c3_ds11(self):
                 # Nội dung lời giải
                 loigiai_nb_1 = ('Áp dụng công thức $x_i=\\dfrac{a_i+a_{i+1}}{2}$ với $i=1,2,3,4,5$, ta có \\\\ \n'
                                 'Giá trị đại diện của nhóm $[%s;%s)$ là $%s$.'
-                                %(latex(v+2*k),latex(v+3*k),latex(xe3)
+                                %(latex(v+2*k),latex(v+3*k),latex(x3)
                                 ))
                 loigiai_nb_2 = ('Cỡ mẫu là \\\\ \n'
                                 '\\hspace*{1cm} $n=%s+%s+%s+%s+%s=%s$.'
@@ -670,8 +670,8 @@ def bt_dang16_p2_b2_c3_ds11(self):
 
                 ######################################################################## Nhận biết ############################################
                 # Các đáp án
-                nb_da_1_d = '\\True Giá trị đại diện của nhóm $[%s;%s)$ là $%s$' %(latex(v+2*k),latex(v+3*k),latex(xe3))
-                nb_da_1_s = 'Giá trị đại diện của nhóm $[%s;%s)$ là $%s$' %(latex(v+2*k),latex(v+3*k),latex(1+xe3))
+                nb_da_1_d = '\\True Giá trị đại diện của nhóm $[%s;%s)$ là $%s$' %(latex(v+2*k),latex(v+3*k),latex(x3))
+                nb_da_1_s = 'Giá trị đại diện của nhóm $[%s;%s)$ là $%s$' %(latex(v+2*k),latex(v+3*k),latex(x3+1))
                 list_nb_da_1=[nb_da_1_d,nb_da_1_s]
                 nb_da_1=random.choice(list_nb_da_1)
 
@@ -696,7 +696,7 @@ def bt_dang16_p2_b2_c3_ds11(self):
                 # Nội dung lời giải
                 loigiai_nb_1 = ('Áp dụng công thức $x_i=\\dfrac{a_i+a_{i+1}}{2}$ với $i=1,2,3,4,5$, ta có \\\\ \n'
                                 'Giá trị đại diện của nhóm $[%s;%s)$ là $%s$.'
-                                %(latex(v+2*k),latex(v+3*k),latex(xe3)
+                                %(latex(v+2*k),latex(v+3*k),latex(x3)
                                 ))
                 loigiai_nb_2 = ('Cỡ mẫu là \\\\ \n'
                                 '\\hspace*{1cm} $n=%s+%s+%s+%s+%s=%s$.'
@@ -1025,8 +1025,8 @@ def bt_dang16_p2_b2_c3_ds11(self):
 
                 ######################################################################## Nhận biết ############################################
                 # Các đáp án
-                nb_da_1_d = '\\True Giá trị đại diện của nhóm $[%s;%s)$ là $%s$' %(latex(v+2*k),latex(v+3*k),latex(xe3))
-                nb_da_1_s = 'Giá trị đại diện của nhóm $[%s;%s)$ là $%s$' %(latex(v+2*k),latex(v+3*k),latex(1+xe3))
+                nb_da_1_d = '\\True Giá trị đại diện của nhóm $[%s;%s)$ là $%s$' %(latex(v+2*k),latex(v+3*k),latex(x3))
+                nb_da_1_s = 'Giá trị đại diện của nhóm $[%s;%s)$ là $%s$' %(latex(v+2*k),latex(v+3*k),latex(x3+1))
                 list_nb_da_1=[nb_da_1_d,nb_da_1_s]
                 nb_da_1=random.choice(list_nb_da_1)
 
@@ -1051,7 +1051,7 @@ def bt_dang16_p2_b2_c3_ds11(self):
                 # Nội dung lời giải
                 loigiai_nb_1 = ('Áp dụng công thức $x_i=\\dfrac{a_i+a_{i+1}}{2}$ với $i=1,2,3,4,5$, ta có \\\\ \n'
                                 'Giá trị đại diện của nhóm $[%s;%s)$ là $%s$.'
-                                %(latex(v+2*k),latex(v+3*k),latex(xe3)
+                                %(latex(v+2*k),latex(v+3*k),latex(x3)
                                 ))
                 loigiai_nb_2 = ('Cỡ mẫu là \\\\ \n'
                                 '\\hspace*{1cm} $n=%s+%s+%s+%s+%s=%s$.'
@@ -1380,8 +1380,8 @@ def bt_dang16_p2_b2_c3_ds11(self):
 
                 ######################################################################## Nhận biết ############################################
                 # Các đáp án
-                nb_da_1_d = '\\True Giá trị đại diện của nhóm $[%s;%s)$ là $%s$' %(latex(v+2*k),latex(v+3*k),latex(xe3))
-                nb_da_1_s = 'Giá trị đại diện của nhóm $[%s;%s)$ là $%s$' %(latex(v+2*k),latex(v+3*k),latex(1+xe3))
+                nb_da_1_d = '\\True Giá trị đại diện của nhóm $[%s;%s)$ là $%s$' %(latex(v+2*k),latex(v+3*k),latex(x3))
+                nb_da_1_s = 'Giá trị đại diện của nhóm $[%s;%s)$ là $%s$' %(latex(v+2*k),latex(v+3*k),latex(x3+1))
                 list_nb_da_1=[nb_da_1_d,nb_da_1_s]
                 nb_da_1=random.choice(list_nb_da_1)
 
@@ -1406,7 +1406,7 @@ def bt_dang16_p2_b2_c3_ds11(self):
                 # Nội dung lời giải
                 loigiai_nb_1 = ('Áp dụng công thức $x_i=\\dfrac{a_i+a_{i+1}}{2}$ với $i=1,2,3,4,5$, ta có \\\\ \n'
                                 'Giá trị đại diện của nhóm $[%s;%s)$ là $%s$.'
-                                %(latex(v+2*k),latex(v+3*k),latex(xe3)
+                                %(latex(v+2*k),latex(v+3*k),latex(x3)
                                 ))
                 loigiai_nb_2 = ('Cỡ mẫu là \\\\ \n'
                                 '\\hspace*{1cm} $n=%s+%s+%s+%s+%s=%s$.'

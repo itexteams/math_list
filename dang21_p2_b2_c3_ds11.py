@@ -300,8 +300,8 @@ def bt_dang21_p2_b2_c3_ds11(self):
 
                 ######################################################################## Nhận biết ############################################
                 # Các đáp án
-                nb_da_1_d = '\\True Giá trị đại diện của nhóm $[%s;%s)$ là $%s$' %(latex(v+2*k),latex(v+3*k),latex(xe3))
-                nb_da_1_s = 'Giá trị đại diện của nhóm $[%s;%s)$ là $%s$' %(latex(v+2*k),latex(v+3*k),latex(1+xe3))
+                nb_da_1_d = '\\True Giá trị đại diện của nhóm $[%s;%s)$ là $%s$' %(latex(v+2*k),latex(v+3*k),latex(x3))
+                nb_da_1_s = 'Giá trị đại diện của nhóm $[%s;%s)$ là $%s$' %(latex(v+2*k),latex(v+3*k),latex(x3+1))
                 list_nb_da_1=[nb_da_1_d,nb_da_1_s]
                 nb_da_1=random.choice(list_nb_da_1)
 
@@ -321,7 +321,7 @@ def bt_dang21_p2_b2_c3_ds11(self):
                 # Nội dung lời giải
                 loigiai_nb_1 = ('Áp dụng công thức $x_i=\\dfrac{a_i+a_{i+1}}{2}$ với $i=1,2,3,4,5$, ta có \\\\ \n'
                                 'Giá trị đại diện của nhóm $[%s;%s)$ là $%s$.'
-                                %(latex(v+2*k),latex(v+3*k),latex(xe3)
+                                %(latex(v+2*k),latex(v+3*k),latex(x3)
                                 ))
                 loigiai_nb_2 = ('Tần số của nhóm $[%s;%s)$ là $m=%s$.'
                                 %(latex(v+2*k),latex(v+3*k),latex(xe3)
@@ -428,13 +428,36 @@ def bt_dang21_p2_b2_c3_ds11(self):
                 list_vdc_2 = [loigiai_vdc_1]
 
                 # Kết hợp các đáp án và lời giải vào cùng một danh sách
-                combined_vdc = list(zip(list_vdc_1, list_vdc_2))
+                while True:
+                    nb_da_1 = random.choice(list_nb_da_1)
+                    nb_da_2 = random.choice(list_nb_da_2)
+                    nb_da_3 = random.choice(list_nb_da_3)
+                    th_da_1 = random.choice(list_th_da_1)
+                    vd_da_1 = random.choice(list_vd_da_1)
+                    vdc_da_1 = random.choice(list_vdc_da_1)
 
-                # Xáo trộn danh sách kết hợp
-                random.shuffle(combined_vdc)
+                    list_nb_1 = [nb_da_1, nb_da_2, nb_da_3]
+                    list_th_1 = [th_da_1]
+                    list_vd_1 = [vd_da_1]
+                    list_vdc_1 = [vdc_da_1]
 
-                # Tách lại danh sách đã xáo trộn thành các danh sách đáp án và lời giải
-                shuffled_answers_vdc, shuffled_solutions_vdc = zip(*combined_vdc)
+                    combined_nb = list(zip(list_nb_1, list_nb_2))
+                    combined_th = list(zip(list_th_1, list_th_2))
+                    combined_vd = list(zip(list_vd_1, list_vd_2))
+                    combined_vdc = list(zip(list_vdc_1, list_vdc_2))
+
+                    random.shuffle(combined_nb)
+                    random.shuffle(combined_th)
+                    random.shuffle(combined_vd)
+                    random.shuffle(combined_vdc)
+
+                    shuffled_answers_nb, shuffled_solutions_nb = zip(*combined_nb)
+                    shuffled_answers_th, shuffled_solutions_th = zip(*combined_th)
+                    shuffled_answers_vd, shuffled_solutions_vd = zip(*combined_vd)
+                    shuffled_answers_vdc, shuffled_solutions_vdc = zip(*combined_vdc)
+
+                    if 1 <= sum('\\True' in a for a in (shuffled_answers_nb[0], shuffled_answers_th[0], shuffled_answers_vd[0], shuffled_answers_vdc[0])) <= 3:
+                        break
 
 
 

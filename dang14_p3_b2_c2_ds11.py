@@ -146,7 +146,7 @@ def bt_dang14_p3_b2_c2_ds11(self):
                 while m==k or m==h:
                     m=randint(2,10)
                 um=u1+(m-1)*d
-                sm=m*u1+Rational(m*(m-1),2)
+                sm=m*u1+Rational(m*(m-1),2)*d
 
                 # Nội dung câu hỏi
                 noidungcauhoi = ('Cho cấp số cộng $(u_n)$ với $u_{%s}=%s$ và $u_{%s}=%s$. Tổng $%s$ số hạng đầu của cấp số cộng bằng bao nhiêu? '

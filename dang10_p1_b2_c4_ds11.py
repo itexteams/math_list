@@ -129,63 +129,87 @@ from mpl_toolkits.mplot3d import Axes3D  # Cần cho 3D
 
 def bt_dang10_p1_b2_c4_ds11(self):
             # Khai báo biến
-            # Khai báo biến
             x = symbols('x')
 
-            # B3: Suy nghĩ tìm cách random
-            # Để đảm bảo tính toán ra số nguyên/hữu tỉ đẹp như đề bài:
-            x0 = random.randint(-5, -2) # Ví dụ x tiến về -2, -3, -4...
+            # Chọn x0 nguyên âm và k_sq > 0 sao cho x0^2 - d = k_sq^2 là số chính phương dương
+            x0 = random.choice([-5, -4, -3, -2])
+            k_sq = random.choice([k for k in [1, 2, 3, 4] if k < abs(x0)])
+            d = x0**2 - k_sq**2
+
             a = random.randint(2, 5)
             b = random.randint(1, 3)
             c = random.randint(2, 6)
-            # Đảm bảo x0^2 - d > 0 để căn thức có nghĩa
-            d = x0**2 - random.choice([1, 3, 5]) 
-            if d < 0: d = 1
-
             e = random.randint(1, 3)
-            # Đảm bảo mẫu số e*x0 + f != 0
-            f = random.randint(1, 10)
-            if e*x0 + f == 0: f += 1
+            f = random.choice([val for val in range(1, 11) if e * x0 + val != 0])
 
-            # Tính toán các giá trị tại x0
-            val_tu = a * abs(x0 + b) - c * int(sqrt(x0**2 - d))
+            # Tính giá trị giới hạn chính xác
+            val_abs = abs(x0 + b)
+            val_tu = a * val_abs - c * k_sq
             val_mau = e * x0 + f
-            ket_qua = Rational(val_tu , val_mau)
+            ket_qua = Rational(val_tu, val_mau)
+            mau_expr = e * x + f
 
-            # Tạo các phương án nhiễu
-            du = [f'${latex(ket_qua)}$']
-            da = du[0]
-
-            s = [
-                f'${latex(ket_qua + 1)}$',
-                f'${latex(ket_qua - 1)}$',
-                f'${latex(-ket_qua)}$',
-                f'${latex(ket_qua * 2)}$'
+            # Tạo các phương án nhiễu phân biệt hoàn toàn với ket_qua
+            candidates = [
+                ket_qua + 1,
+                ket_qua - 1,
+                -ket_qua,
+                ket_qua * 2,
+                ket_qua + Rational(1, abs(val_mau)),
+                ket_qua - Rational(1, abs(val_mau)),
+                Rational(a * val_abs + c * k_sq, val_mau),
+                ket_qua + 2,
             ]
-            random.shuffle(s)
-            das1, das2, das3 = s[:3]
+            wrong_vals = []
+            for v in candidates:
+                if v != ket_qua and v not in wrong_vals:
+                    wrong_vals.append(v)
+            das1_val, das2_val, das3_val = random.sample(wrong_vals, 3)
 
-            # B2: Viết lại nội dung theo mẫu
-            noidungcauhoi = (r'Giới hạn $\lim_{x \to %s} \frac{%s|x + %s| - %s\sqrt{x^2 - %s}}{%sx + %s}$ bằng' 
-                             % (latex(x0), latex(a), latex(b), latex(c), latex(d), latex(e), latex(f)))
+            da = '$%s$' % latex(ket_qua)
+            das1 = '$%s$' % latex(das1_val)
+            das2 = '$%s$' % latex(das2_val)
+            das3 = '$%s$' % latex(das3_val)
 
+            # Nội dung câu hỏi
+            noidungcauhoi = (
+                'Giới hạn $\\lim\\limits_{x \\to %s} \\dfrac{%s|x + %s| - %s\\sqrt{x^2 - %s}}{%s}$ bằng \n'
+                % (latex(x0), latex(a), latex(b), latex(c), latex(d), latex(mau_expr))
+            )
+
+            # Các đáp án
             da_d = '\\True ' + str(da)
-            list_1 = [da_d, str(das1), str(das2), str(das3)]
+            da_s1 = str(das1)
+            da_s2 = str(das2)
+            da_s3 = str(das3)
+
+            # Đưa các đáp án vào 1 danh sách và xáo trộn ngẫu nhiên
+            list_1 = [da_d, da_s1, da_s2, da_s3]
             random.shuffle(list_1)
 
-            loigiai = (r'Ta có $\lim_{x \to %s} \frac{%s|x + %s| - %s\sqrt{x^2 - %s}}{%sx + %s} = \frac{%s - %s}{%s} = %s$.'
-                       % (latex(x0), latex(a), latex(b), latex(c), latex(d), latex(e), latex(f),
-                          latex(a * abs(x0 + b)), latex(c * int(sqrt(x0**2 - d))), latex(val_mau), latex(ket_qua)))
+            # Nội dung lời giải chi tiết
+            loigiai = (
+                'Hàm số xác định tại $x = %s$ nên thay $x = %s$ vào biểu thức, ta có:\\\\ \n'
+                '$\\lim\\limits_{x \\to %s} \\dfrac{%s|x + %s| - %s\\sqrt{x^2 - %s}}{%s} = '
+                '\\dfrac{%s \\cdot |%s + %s| - %s\\sqrt{(%s)^2 - %s}}{%s \\cdot (%s) + %s} = '
+                '\\dfrac{%s - %s}{%s} = %s$.'
+                % (
+                    latex(x0), latex(x0),
+                    latex(x0), latex(a), latex(b), latex(c), latex(d), latex(mau_expr),
+                    latex(a), latex(x0), latex(b), latex(c), latex(x0), latex(d), latex(e), latex(x0), latex(f),
+                    latex(a * val_abs), latex(c * k_sq), latex(val_mau), latex(ket_qua),
+                )
+            )
 
-            # Xuất nội dung theo định dạng LaTeX
+            # Xuất câu trắc nghiệm
             content = ('\\begin{minipage}{\\textwidth} \n'
-                       '\\begin{ex}\n' + str(noidungcauhoi) + '\n'
-                       '\\choice \n'
-                       '{' + str(list_1[0]) + '}\n'
-                       '{' + str(list_1[1]) + '}\n'
-                       '{' + str(list_1[2]) + '}\n'
-                       '{' + str(list_1[3]) + '}\n'
-                       '\\loigiai{' + str(loigiai) + '}\n'
-                       '\\end{ex}\n \\end{minipage} \n\n')
+                '\\begin{ex}\n'+ str(noidungcauhoi)+
+                '\\choice \n'
+                '{'+str(list_1[1])+'}\n'
+                '{'+str(list_1[2])+'}\n'
+                '{'+str(list_1[3])+'}\n'
+                '{'+str(list_1[0])+'}\n'
+                '\\loigiai{'+str(loigiai)+'}\n'
+                '\\end{ex}\n \\end{minipage} \n\n').replace('\\frac', '\\dfrac')
             return content
 
