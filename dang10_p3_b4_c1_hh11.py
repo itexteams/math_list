@@ -128,104 +128,98 @@ from mpl_toolkits.mplot3d import Axes3D  # Cần cho 3D
 
 
 def bt_dang10_p3_b4_c1_hh11(self):
-    # Khai báo biến
-    lisdang = ['1']
-    dang = random.choice(lisdang)
+    # Chọn tỉ số SM/SB = SN/SD = p/q sao cho SK/SC = p/(2q - p) là số thập phân hữu hạn
+    configs = [
+        (1, 3),
+        (2, 5),
+        (4, 7),
+        (2, 3),
+        (3, 4),
+        (6, 7),
+    ]
+    p_val, q_val = random.choice(configs)
 
-    if dang == '1':
-        val = Decimal('0.5')
-        kq = val.quantize(Decimal('0.1'), rounding=ROUND_HALF_UP)
-        kq_str = str(val).replace('.', ',')
+    # Tỉ số IO/IS = (q - p)/p và SK/SC = p/(2q - p)
+    io_is = Rational(q_val - p_val, p_val)
+    kc_ks = 2 * io_is
+    sk_sc = Rational(p_val, 2 * q_val - p_val)
 
-        # Hình vẽ TikZ vẽ đúng 100% như ảnh cung cấp, bỏ lưới ô vuông, nét 1pt, điểm 1pt, màu black
-        hinhve = (
-            "\\begin{center}\n"
-            "        \\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]\n"
-            "        \\coordinate (S) at (1.8, 4.2);\n"
-            "        \\coordinate (D) at (1.0, 0.0);\n"
-            "        \\coordinate (C) at (4.5, 0.0);\n"
-            "        \\coordinate (A) at (2.5, 1.2);\n"
-            "        \\coordinate (B) at (6.0, 1.2);\n"
-            "        \\coordinate (O) at (3.5, 0.6);\n"
-            "        \\coordinate (M) at ($(S)!0.5!(B)$);\n"
-            "        \\coordinate (N) at ($(S)!0.5!(D)$);\n"
-            "        \\coordinate (I) at ($(S)!0.5!(O)$);\n"
-            "        \\coordinate (K) at ($(S)!0.5!(C)$);\n"
-            "        \\coordinate (E) at ($(A)!0.6!(I)$);\n"
-            "        \\draw[line width=1pt] (S)--(D)--(C)--(B)--(S) (S)--(C) (M)--(K);\n"
-            "        \\draw[line width=1pt, dashed] (D)--(A)--(B) (S)--(A) (A)--(C) (B)--(D) (S)--(O) (M)--(N)--(A) (A)--(K) (O)--(E);\n"
-            "        \\fill (S) circle (1pt) node[above left] {$S$};\n"
-            "        \\fill (D) circle (1pt) node[below left] {$D$};\n"
-            "        \\fill (C) circle (1pt) node[below right] {$C$};\n"
-            "        \\fill (A) circle (1pt) node[left] {$A$};\n"
-            "        \\fill (B) circle (1pt) node[above right] {$B$};\n"
-            "        \\fill (O) circle (1pt) node[above right] {$O$};\n"
-            "        \\fill (M) circle (1pt) node[above right] {$M$};\n"
-            "        \\fill (N) circle (1pt) node[left] {$N$};\n"
-            "        \\fill (I) circle (1pt) node[above right] {$I$};\n"
-            "        \\fill (K) circle (1pt) node[above right] {$K$};\n"
-            "        \\fill (E) circle (1pt) node[left] {$E$};\n"
-            "        \\end{tikzpicture}\n"
-            "        \\end{center}"
+    dec_val = (Decimal(sk_sc.p) / Decimal(sk_sc.q)).normalize()
+    kq_str = format(dec_val, 'f').replace('.', ',')
+
+    # Hình vẽ TikZ chuẩn hóa (không random tọa độ, màu black, nét 1pt, điểm 1pt)
+    hinhve = (
+        '\\begin{center}\n'
+        '\\begin{tikzpicture}[scale=1, font=\\footnotesize, line join=round, line cap=round, >=stealth]\n'
+        '\\coordinate (S) at (1.8,4.2);\n'
+        '\\coordinate (D) at (1.0,0.0);\n'
+        '\\coordinate (C) at (4.5,0.0);\n'
+        '\\coordinate (A) at (2.5,1.2);\n'
+        '\\coordinate (B) at (6.0,1.2);\n'
+        '\\coordinate (O) at (3.5,0.6);\n'
+        '\\coordinate (M) at (3.9,2.7);\n'
+        '\\coordinate (N) at (1.4,2.1);\n'
+        '\\coordinate (I) at (2.65,2.4);\n'
+        '\\coordinate (K) at (2.7,2.8);\n'
+        '\\coordinate (E) at (2.6,2.0);\n'
+        '\\draw[line width=1pt] (S)--(D)--(C)--(B)--(S) (S)--(C);\n'
+        '\\draw[line width=1pt, dashed] (D)--(A)--(B) (S)--(A) (A)--(C) (B)--(D) (S)--(O) (M)--(N) (A)--(M) (A)--(N) (A)--(K) (O)--(E);\n'
+        '\\fill (S) circle (1pt) node[above left] {$S$};\n'
+        '\\fill (D) circle (1pt) node[below left] {$D$};\n'
+        '\\fill (C) circle (1pt) node[below right] {$C$};\n'
+        '\\fill (A) circle (1pt) node[left] {$A$};\n'
+        '\\fill (B) circle (1pt) node[above right] {$B$};\n'
+        '\\fill (O) circle (1pt) node[below] {$O$};\n'
+        '\\fill (M) circle (1pt) node[above right] {$M$};\n'
+        '\\fill (N) circle (1pt) node[left] {$N$};\n'
+        '\\fill (I) circle (1pt) node[above left] {$I$};\n'
+        '\\fill (K) circle (1pt) node[above right] {$K$};\n'
+        '\\fill (E) circle (1pt) node[left] {$E$};\n'
+        '\\end{tikzpicture}\n'
+        '\\end{center}'
+    )
+
+    # Nội dung câu hỏi
+    noidungcauhoi = (
+        'Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. '
+        'Trên các cạnh $SB, SD$ lần lượt lấy các điểm $M, N$ sao cho $\\dfrac{SM}{SB} = \\dfrac{SN}{SD} = \\dfrac{%s}{%s}$; '
+        '$K$ là giao điểm của mặt phẳng $(AMN)$ và đường thẳng $SC$. '
+        'Tỉ số $\\dfrac{SK}{SC}$ bằng bao nhiêu? \n'
+        % (p_val, q_val)
+    )
+
+    # Nội dung lời giải chi tiết
+    loigiai = (
+        '%s\n'
+        'Gọi $O = AC \\cap BD$. \\\\ \n'
+        'Trong $(SBD)$, vì $\\dfrac{SM}{SB} = \\dfrac{SN}{SD} = \\dfrac{%s}{%s}$ nên theo định lí Thales đảo ta có $MN // BD$. \\\\ \n'
+        'Gọi $I = SO \\cap MN$, khi đó $\\dfrac{SI}{SO} = \\dfrac{SM}{SB} = \\dfrac{%s}{%s} \\Rightarrow \\dfrac{IO}{IS} = \\dfrac{%s - %s}{%s} = %s$. \\\\ \n'
+        'Trong $(SAC)$, gọi $K = AI \\cap SC$. Vì $K \\in AI \\subset (AMN)$ và $K \\in SC$ nên $K = SC \\cap (AMN)$. \\\\ \n'
+        'Trong $(SAC)$, qua $O$ kẻ $OE // SC$ ($E \\in AK$). Theo định lí Thales, ta có: \\\\ \n'
+        '\\hspace*{1cm} $\\dfrac{AC}{AO} = \\dfrac{KC}{OE}$ (1) và $\\dfrac{IO}{IS} = \\dfrac{OE}{KS}$ (2). \\\\ \n'
+        'Nhân vế với vế của (1) và (2), ta được: \\\\ \n'
+        '\\hspace*{1cm} $\\dfrac{AC}{AO} \\cdot \\dfrac{IO}{IS} = \\dfrac{KC}{OE} \\cdot \\dfrac{OE}{KS} \\Rightarrow \\dfrac{KC}{KS} = 2 \\cdot %s = %s$. \\\\ \n'
+        'Vì $K$ nằm giữa $S$ và $C$ nên $SC = SK + KC$, suy ra: \\\\ \n'
+        '\\hspace*{1cm} $\\dfrac{SC}{SK} = 1 + \\dfrac{KC}{KS} = 1 + %s = %s \\Rightarrow \\dfrac{SK}{SC} = %s = %s$. \\\\ \n'
+        'Vậy tỉ số $\\dfrac{SK}{SC} = %s$.'
+        % (
+            hinhve,
+            p_val, q_val,
+            p_val, q_val, q_val, p_val, p_val, latex(io_is),
+            latex(io_is), latex(kc_ks),
+            latex(kc_ks), latex(1 + kc_ks), latex(sk_sc), kq_str,
+            kq_str,
         )
+    )
 
-        # Nội dung câu hỏi
-        noidungcauhoi = ('''Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Gọi $M, N$ lần lượt là trung điểm của các $SB, SD$; $K$ là giao điểm của mặt phẳng $(AMN)$ và đường thẳng $SC$. Tỉ số $\\frac{SK}{SC}$ bằng bao nhiêu? ''')
+    # Đáp án
+    dapan = ' \\shortans[0]{$%s$} ' % kq_str
 
-        # Nội dung lời giải
-        loigiai = ('''\\begin{center}
-        	\\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
-        		\\draw [line width=1]    (345.97,240.67) -- (209.97,240.67) ;
-        		\\draw [line width=1]  [dash pattern={on 5.63pt off 4.5pt}]  (384.98,189.65) -- (248.98,189.65) ;
-        		\\draw [line width=1]    (345.97,240.67) -- (384.98,189.65) ;
-        		\\draw [line width=1]  [dash pattern={on 5.63pt off 4.5pt}]  (209.97,240.67) -- (248.98,189.65) ;
-        		\\draw [line width=1]  [dash pattern={on 5.63pt off 4.5pt}]  (209.97,240.67) -- (384.98,189.65) ;
-        		\\draw [line width=1]  [dash pattern={on 5.63pt off 4.5pt}]  (345.97,240.67) -- (248.98,189.65) ;
-        		\\draw [line width=1]  [dash pattern={on 5.63pt off 4.5pt}]  (225.6,64.9) -- (248.98,189.65) ;
-        		\\draw [line width=1]    (225.6,64.9) -- (209.97,240.67) ;
-        		\\draw [line width=1]    (384.98,189.65) -- (225.6,64.9) ;
-        		\\draw [line width=1]    (345.97,240.67) -- (225.6,64.9) ;
-        		\\draw [line width=1]  [dash pattern={on 5.63pt off 4.5pt}]  (225.6,64.9) -- (297.48,215.16) ;
-        		\\draw [line width=1]  [dash pattern={on 5.63pt off 4.5pt}]  (217.79,152.78) -- (305.29,127.28) ;
-        		\\draw [line width=1]  [dash pattern={on 5.63pt off 4.5pt}]  (248.98,189.65) -- (264.6,121.9) ;
-        		\\draw [line width=1]  [dash pattern={on 5.63pt off 4.5pt}]  (297.48,215.16) -- (254.1,165.4) ;
-        		\\draw (231.5,179.67) node [anchor=north west][inner sep=0.75pt]  [font=\\scriptsize]  {$A$};
-        		\\draw (385.83,179) node [anchor=north west][inner sep=0.75pt]  [font=\\scriptsize]  {$B$};
-        		\\draw (344.33,238) node [anchor=north west][inner sep=0.75pt]  [font=\\scriptsize]  {$C$};
-        		\\draw (194.83,236) node [anchor=north west][inner sep=0.75pt]  [font=\\scriptsize]  {$D$};
-        		\\draw (287.83,215.33) node [anchor=north west][inner sep=0.75pt]  [font=\\scriptsize]  {$O$};
-        		\\draw (215.67,52) node [anchor=north west][inner sep=0.75pt]  [font=\\scriptsize]  {$S$};
-        		\\draw (303.33,113) node [anchor=north west][inner sep=0.75pt]  [font=\\scriptsize]  {$M$};
-        		\\draw (202.83,145) node [anchor=north west][inner sep=0.75pt]  [font=\\scriptsize]  {$N$};
-        		\\draw (247.33,127.5) node [anchor=north west][inner sep=0.75pt]  [font=\\scriptsize]  {$I$};
-        		\\draw (261.33,107) node [anchor=north west][inner sep=0.75pt]  [font=\\scriptsize]  {$K$};
-        		\\draw (243.83,154.5) node [anchor=north west][inner sep=0.75pt]  [font=\\scriptsize]  {$E$};
-        	\\end{tikzpicture}
-        \\end{center} Gọi $O = AC \\cap BD$.\\\\
-    Trong $(SBD)$, gọi $I = SO \\cap MN$.\\\\
-    Trong $(SAC)$:\\\\
-    $\\begin{cases} K = AI \\cap SC \\\\ K \\in AI \\subset (AMN) \\Rightarrow K \\in (AMN) \\\\ K \\in SC \\end{cases}$\\\\
-    $\\Rightarrow K = SC \\cap (AMN)$.\\\\
-    Kẻ $OE // SC$. Theo định lý Thales, ta có:\\\\
-    $\\frac{AC}{AO} = \\frac{KC}{OE}$. (1)\\\\
-    $\\frac{IO}{IS} = \\frac{OE}{KS}$. (2)\\\\
-    Ta có (1) $\\cdot$ (2):\\\\
-    $\\frac{AC}{AO} \\cdot \\frac{IO}{IS} = \\frac{KC}{OE} \\cdot \\frac{OE}{KS}$\\\\
-    $\\Leftrightarrow \\frac{AC}{AO} \\cdot \\frac{IO}{IS} = \\frac{KC}{KS}$\\\\
-    $\\Leftrightarrow 2 \\cdot 1 = \\frac{KC}{KS}$\\\\
-    $\\Leftrightarrow \\frac{SK}{SC} = \\frac{1}{2} = %s$.\\\\
-    Vậy tỉ số $\\frac{SK}{SC} = %s$.'''
-                   % (kq_str, kq_str)
-                   )
-
-        # Đáp án
-        dapan = '\\shortans[0]{$%s$}\n' % (str(kq_str))
-
-    # Xuất câu hỏi với đáp án và lời giải đã được xáo trộn
-    content = (
-        '\\begin{minipage}{\\textwidth} \n'
-        '\\begin{ex}\n' + str(noidungcauhoi) + str(dapan) +
-        '\\loigiai{ \n' + str(loigiai) + '}\n'
-        '\\end{ex}\n \\end{minipage} \n\n' )
+    # Xuất câu hỏi chuẩn cấu trúc dang1_p3_b1_c1_ds12.py
+    content = ('\\begin{minipage}{\\textwidth} \n'
+               '\\begin{ex}\n' + str(noidungcauhoi) + str(dapan) +
+               '\\loigiai{ \n'
+               + str(loigiai) + '}\n'
+               '\\end{ex}\n \\end{minipage} \n\n').replace('\\frac', '\\dfrac')
     return content
 
